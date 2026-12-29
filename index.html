@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11005,8 +11005,8 @@
         </div>
         <span data-i18n="title">LAUFRAD SPEICHENKALKULATOR</span>
         <div class="lang-switcher">
-          <button type="button" class="lang-btn active" id="lang_de" onclick="setLang('de')">DE</button>
-          <button type="button" class="lang-btn" id="lang_en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="lang_de" onclick="setLang('de')">DE</button>
+          <button type="button" class="lang-btn active" id="lang_en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" id="lang_uk" onclick="setLang('uk')">UA</button>
         </div>
       </td>
@@ -12528,7 +12528,7 @@ const I18N = {
     "set_unit_lbl": "Spannungseinheit",
     "set_round_lbl": "Standard-Rundung (Bestellliste / Cockpit)",
     "set_rimlim_lbl": "Standard-Felgenlimit (N)",
-    "set_rimlim_desc": "Wird beim Start, bei „Alles löschen“ und als Basis-Limit genutzt, wenn die Felge kein bekanntes Werkslimit hat (im Cockpit wird das Ziel automatisch auf 95 % gesetzt).",
+    "set_rimlim_desc": "Wird beim Start, bei „Alles löschen“ und als Basis-Limit genutzt, wenn die Felge kein bekanntes Werkslimit hat (im Cockpit gilt automatisch 95 % des Systemlimits).",
     "set_tensio_lbl": "Standard-Tensiometer (Cockpit)",
     "set_tips_title": "Hilfe-Tooltips & rote Info-Ecken anzeigen",
     "set_tips_desc": "Zeigt Erklärungen beim Überfahren von Beschriftungen an.",
@@ -13578,7 +13578,7 @@ const I18N = {
     "ck_w_inc_tape": "inkl. Felgenband / Tubeless",
     "ck_w_inc_both": "inkl. Ventil & Felgenband/Tubeless",
     "set_def_tgt_lbl": "Standard-Zielspannung (N)",
-    "set_def_tgt_desc": "Wird im Hauptrechner beim Start und bei „Alles löschen“ gesetzt (im Cockpit gelten automatisch 95 % des Felgenlimits).",
+    "set_def_tgt_desc": "Wird im Hauptrechner beim Start und bei „Alles löschen“ gesetzt (im Cockpit gelten automatisch 95 % des Systemlimits min(Felge, Nabe)).",
     "g_s6_t": "6. 9-Schritte-Einspeichalgorithmus & Nabenlogo am Ventil",
     "g_s6_b": "<ol><li><b>Schritte 1–2 (1. Speiche &amp; 1. Lage gerade):</b> Mit der stärkeren Seite (HR rechts / VR Disc links) beginnen — erste Speiche (#1) von oben (●) neben das Ventil setzen, danach jedes 2. Flanschloch und jedes 4. Felgenloch rundherum bestücken. Optional unter <b>☸️ Einspeichmuster (2D) → 🎯 Logo → Ventil</b> das exakte Startloch wählen, damit das Nabenlogo später mittig unter dem Ventil steht.</li><li><b>Schritt 3 (Nabe drehen ↺ / ↻):</b> Felge festhalten und Nabe in Zugrichtung drehen (Standard ↺ Links nach DT Swiss/Schraner; alternativ ↻ Rechts unter ⚙ Optionen), bis alle Speichen der 1. Lage tangential gespannt anliegen und das Ventil-Fenster frei bleibt.</li><li><b>Schritte 4–5 (1. Kreuzung mit Unterkreuzen &amp; 1. Seite fertig):</b> Gegenläufige Speichen von unten (○) einsetzen — bei 3×-Kreuzung zweimal <b>über</b> und an der letzten Kreuzung <b>unter</b> der kreuzenden Speiche hindurchfädeln (<i>1↑ 2↑ 3↓ Weave</i>) und die 1. Seite komplett schließen.</li><li><b>Schritt 6 (🔄 Rad wenden &amp; „V“-Orientierung):</b> Laufrad umdrehen, den ½-Loch-Flanschversatz per „V“-Linie finden und die erste Speiche der 2. Seite versetzt ins passende Felgenloch setzen.</li><li><b>Schritte 7–9 (2. Seite komplettieren &amp; Endkontrolle):</b> Restliche Speichen der 1. Lage, anschließend alle kreuzenden Speichen (inkl. Unterkreuzen) der 2. Seite einbauen und zum Schluss Ventil-Fenster, parallele Speichenpaare sowie gleichmäßigen Nippel-Anfangssitz prüfen.</li></ol>",
     "g_s7_t": "7. Abdrücken (Stress-Relieving), Zentrier-Reihenfolge & Toleranzen",
@@ -13606,7 +13606,9 @@ const I18N = {
     "tb_dish_pitch_unit": "mm/U",
     "exp_lst_ideal": "ideal",
     "btn_download_exe": "⬇ Windows (.exe)",
-    "btn_check_update_exe": "↻ Update prüfen (.exe)"
+    "btn_check_update_exe": "↻ Update prüfen (.exe)",
+    "set_hublim_lbl": "Standard-Nabenlimit (N)",
+    "set_hublim_desc": "Wird beim Start, bei „Alles löschen“ und als Basis-Limit für Standard-Naben genutzt, wenn kein spezielles Werkslimit (z. B. Rohloff, Ultralight, Cargo/Motor) erkannt wird."
   },
   "en": {
     "page_title": "Wheel Spoke Calculator Pro v2.67 — ProXend",
@@ -14576,7 +14578,7 @@ const I18N = {
     "set_unit_lbl": "Tension unit",
     "set_round_lbl": "Default spoke rounding (Order / Cockpit)",
     "set_rimlim_lbl": "Default rim tension limit (N)",
-    "set_rimlim_desc": "Applied on startup, on Clear All, and as fallback limit when the rim has no known factory rating (in Cockpit, target tension auto-sets to 95% of this limit).",
+    "set_rimlim_desc": "Applied on startup, on Clear All, and as fallback limit when the rim has no known factory rating (in Cockpit, target tension auto-sets to 95% of the system limit).",
     "set_tensio_lbl": "Default tensiometer (Cockpit)",
     "set_tips_title": "Show help tooltips & red corner markers",
     "set_tips_desc": "Displays technical hints when hovering labels.",
@@ -15626,7 +15628,7 @@ const I18N = {
     "ck_w_inc_tape": "incl. Rim Tape / Tubeless",
     "ck_w_inc_both": "incl. Valve & Rim Tape/Tubeless",
     "set_def_tgt_lbl": "Default target tension (N)",
-    "set_def_tgt_desc": "Applied in the main calculator on startup and Clear All (in Cockpit, 95% of the rim limit is applied automatically).",
+    "set_def_tgt_desc": "Applied in the main calculator on startup and Clear All (in Cockpit, 95% of the system limit min(Rim, Hub) is applied automatically).",
     "g_s6_t": "6. 9-Step Wheel Lacing Algorithm & Hub Logo → Valve Alignment",
     "g_s6_b": "<ol><li><b>Steps 1–2 (Spoke #1 &amp; 1st Layer Straight):</b> Start on the high-tension side (Rear right / Front disc left) — drop Spoke #1 from above (●) next to the valve, then lace every 2nd flange hole into every 4th rim hole around the wheel. Optionally open <b>☸️ 2D Lacing → 🎯 Logo → Valve</b> to pick the exact start hole so the hub logo reads centered through the valve window.</li><li><b>Step 3 (Twist Hub ↺ / ↻):</b> Hold the rim and twist the hub in the pulling direction (default ↺ Left per DT Swiss/Schraner, or ↻ Right under ⚙ Options) until all 1st-layer spokes seat tangentially and keep the valve window clear.</li><li><b>Steps 4–5 (1st Cross with Weave &amp; Finish Side 1):</b> Insert opposite-direction spokes from below (○) — on 3× lacing pass <b>over</b> the first two crossings and <b>under</b> the final crossing (<i>1↑ 2↑ 3↓ weave</i>), then complete Side 1.</li><li><b>Step 6 (🔄 Flip Wheel &amp; “V” Reference):</b> Flip the wheel, locate the ½-hole flange stagger using the “V” guide, and place the first Side 2 spoke into its offset rim hole.</li><li><b>Steps 7–9 (Complete Side 2 &amp; Final Check):</b> Finish the 1st layer and crossing layer (with weave) on Side 2, then verify the open valve window, parallel spoke pairs, and even starting nipple depth.</li></ol>",
     "g_s7_t": "7. Stress-Relieving, Truing Sequence & Tension Tolerance Grades",
@@ -15654,7 +15656,9 @@ const I18N = {
     "tb_dish_pitch_unit": "mm/turn",
     "exp_lst_ideal": "ideal",
     "btn_download_exe": "⬇ Windows (.exe)",
-    "btn_check_update_exe": "↻ Check updates (.exe)"
+    "btn_check_update_exe": "↻ Check updates (.exe)",
+    "set_hublim_lbl": "Default hub tension limit (N)",
+    "set_hublim_desc": "Applied on startup, on Clear All, and as fallback limit for standard hubs without a special factory rating (e.g. Rohloff, Ultralight, Cargo/Motor)."
   },
   "uk": {
     "page_title": "Калькулятор спиць колеса Pro v2.67 — ProXend",
@@ -16624,7 +16628,7 @@ const I18N = {
     "set_unit_lbl": "Одиниці натягу",
     "set_round_lbl": "Округлення спиць (Замовлення / Кокпіт)",
     "set_rimlim_lbl": "Ліміт обода за замовчуванням (N)",
-    "set_rimlim_desc": "Використовується при старті, після «Очистити все» та як базовий ліміт, якщо для обода немає заводського обмеження (у Кокпіті ціль автоматично стає 95 % від ліміту).",
+    "set_rimlim_desc": "Використовується при старті, після «Очистити все» та як базовий ліміт, якщо для обода немає заводського обмеження (у Кокпіті ціль автоматично стає 95 % від системного ліміту).",
     "set_tensio_lbl": "Тензометр за замовчуванням (Кокпіт)",
     "set_tips_title": "Показувати підказки та червоні кутики",
     "set_tips_desc": "Відображає довідку при наведенні на підписи полів.",
@@ -17674,7 +17678,7 @@ const I18N = {
     "ck_w_inc_tape": "вкл. ободну стрічку / Tubeless",
     "ck_w_inc_both": "вкл. вентиль та ободну стрічку/Tubeless",
     "set_def_tgt_lbl": "Цільовий натяг за замовч. (N)",
-    "set_def_tgt_desc": "Встановлюється в головному калькуляторі при старті та після «Очистити все» (у Кокпіті автоматично діє 95 % від ліміту обода).",
+    "set_def_tgt_desc": "Встановлюється в головному калькуляторі при старті та після «Очистити все» (у Кокпіті автоматично діє 95 % від системного ліміту min(Обід, Втулка)).",
     "g_s6_t": "6. 9-кроковий алгоритм спицювання та логотип втулки на ніпель",
     "g_s6_b": "<ol><li><b>Кроки 1–2 (1-ша спиця та 1-ша лава прямо):</b> Починай із сильнішої сторони (заднє — справа / переднє Disc — зліва): встав 1-шу спицю (#1) зверху (●) біля ніпеля, далі — кожен 2-й отвір фланця і кожен 4-й отвір обода. За потреби у вкладці <b>☸️ Схема спицювання (2D) → 🎯 Лого → Ніпель</b> обери точний стартовий отвір, щоб логотип втулки опинився рівно під ніпелем.</li><li><b>Крок 3 (Проворот втулки ↺ / ↻):</b> Притримай обід і проверни втулку в напрямку тяги (стандартно ↺ ліворуч за DT Swiss/Schraner або ↻ праворуч у ⚙ Опціях), поки всі спиці 1-ї лави не ляжуть по дотичній із вільним вікном під ніпель.</li><li><b>Кроки 4–5 (1-й хрест із переплетенням і фініш 1-ї сторони):</b> Зустрічні спиці вставляй знизу (○) — при 3× проходь двічі <b>зверху</b>, а на останньому перехресті <b>під</b> зустрічною спицею (<i>1↑ 2↑ 3↓ Weave</i>) і повністю заспицюй 1-шу сторону.</li><li><b>Крок 6 (🔄 Переворот колеса та орієнтир «V»):</b> Переверни колесо, знайди півкроковий зсув отворів фланця за лінією «V» і постав 1-шу спицю 2-ї сторони у зміщений отвір обода.</li><li><b>Кроки 7–9 (2-га сторона та фінальна перевірка):</b> Закінчи 1-шу лаву і зустрічні спиці (з переплетенням) на 2-й стороні, після чого перевір вільне вікно ніпеля, паралельність пар спиць і рівномірну початкову посадку ніпелів.</li></ol>",
     "g_s7_t": "7. Обтискання (Stress-Relieving), порядок правки та класи допусків",
@@ -17702,14 +17706,16 @@ const I18N = {
     "tb_dish_pitch_unit": "мм/об",
     "exp_lst_ideal": "ідеал.",
     "btn_download_exe": "⬇ Windows (.exe)",
-    "btn_check_update_exe": "↻ Перевірити оновлення (.exe)"
+    "btn_check_update_exe": "↻ Перевірити оновлення (.exe)",
+    "set_hublim_lbl": "Ліміт втулки за замовчуванням (N)",
+    "set_hublim_desc": "Використовується при старті, після «Очистити все» та як базовий ліміт для стандартних втулок без окремого заводського рейтингу (напр., Rohloff, Ultralight, Cargo/Motor)."
   }
 };
 
 
 
 
-let currentLang = "de";
+let currentLang = "en";
 let lastRimManual = false;
 let lastHubManual = false;
 let editingCustomRim = null;
@@ -19326,6 +19332,7 @@ function exportCustomDB() {
     _appSettings.rememberSession === false ||
     _appSettings.defaultRoundMode !== "1mm" ||
     Number(_appSettings.defaultRimLimitN) !== 1200 ||
+    Number(_appSettings.defaultHubLimitN || 1200) !== 1200 ||
     Number(_appSettings.defaultTargetN || 1140) !== 1140 ||
     _appSettings.defaultTensioMode !== "tm1" ||
     _appSettings.hideCockpitWeight === true
@@ -19350,7 +19357,7 @@ function exportCustomDB() {
   const hasInvExtras = invExtrasExport.VR.length > 0 || invExtrasExport.HR.length > 0;
   const tbMenuHiddenPref = (typeof _tbState === "object" && !!_tbState.menuHidden);
   const hasNonDefPrefs = (tensionUnit !== "N")
-    || (currentLang && currentLang !== "de")
+    || (currentLang && currentLang !== "en")
     || document.body.classList.contains("dark-mode")
     || document.body.classList.contains("tips-off")
     || isInvDelConfirmSkipped()
@@ -19674,6 +19681,8 @@ function handleImportCustomDB(event) {
           if (as.defaultRoundMode === "1mm" || as.defaultRoundMode === "2mm") _appSettings.defaultRoundMode = as.defaultRoundMode;
           const limV = parseInt(as.defaultRimLimitN, 10);
           if (!isNaN(limV) && limV >= 500 && limV <= 2500) _appSettings.defaultRimLimitN = limV;
+          const hLimV = parseInt(as.defaultHubLimitN, 10);
+          if (!isNaN(hLimV) && hLimV >= 500 && hLimV <= 2500) _appSettings.defaultHubLimitN = hLimV;
           const tgtV = parseInt(as.defaultTargetN, 10);
           if (!isNaN(tgtV) && tgtV >= 300 && tgtV <= 2500) _appSettings.defaultTargetN = tgtV;
           if (typeof as.defaultTensioMode === "string" && typeof TENSIO_METERS === "object" && TENSIO_METERS[as.defaultTensioMode]) {
@@ -19690,6 +19699,7 @@ function handleImportCustomDB(event) {
             _ckState.tensioMode = _appSettings.defaultTensioMode;
             if (!_impHasActiveW) {
               _ckState.rimLimitN = String(_appSettings.defaultRimLimitN);
+              _ckState.hubLimitN = String(_appSettings.defaultHubLimitN);
               _ckState.lastRimSig = "";
               _ckState.lastHubSig = "";
             }
@@ -19702,14 +19712,16 @@ function handleImportCustomDB(event) {
             }
           }
           if (!_impHasActiveW) {
+            const _impSysLim = Math.min(_appSettings.defaultRimLimitN, _appSettings.defaultHubLimitN);
             const _impOptN = (typeof calcOptimalTargetFromLimitN === "function")
-              ? calcOptimalTargetFromLimitN(_appSettings.defaultRimLimitN)
-              : Math.max(300, Math.floor((_appSettings.defaultRimLimitN * 0.95) / 10) * 10);
+              ? calcOptimalTargetFromLimitN(_impSysLim)
+              : Math.max(300, Math.floor((_impSysLim * 0.95) / 10) * 10);
             if (typeof _ckState === "object") {
               _ckState.manualTarget = (Math.abs(Number(_appSettings.defaultTargetN) - _impOptN) > 2);
             }
             const _effImpRimLim = (typeof getCockpitRimLimitN === "function") ? getCockpitRimLimitN() : _appSettings.defaultRimLimitN;
-            if (typeof getCockpitHubLimitN === "function") _ckState.hubLimitN = String(Math.round(getCockpitHubLimitN()));
+            const _effImpHubLim = (typeof getCockpitHubLimitN === "function") ? getCockpitHubLimitN() : _appSettings.defaultHubLimitN;
+            if (typeof syncHubLimitEverywhere === "function") syncHubLimitEverywhere(_effImpHubLim, "settings");
             if (typeof syncRimLimitEverywhere === "function") syncRimLimitEverywhere(_effImpRimLim, "settings");
             if (typeof syncTargetTensionEverywhere === "function") syncTargetTensionEverywhere(_appSettings.defaultTargetN, "settings");
           }
@@ -20004,7 +20016,7 @@ function initApp() {
   populateSelect("d28", [], "opt_choose", "spokes");
   populateSelect("c34", [], "opt_choose", "nipples");
   populateSelect("d34", [], "opt_choose", "nipples");
-  let savedLang = "de";
+  let savedLang = "en";
   try {
     const l = localStorage.getItem(LS_LANG_KEY);
     if (l && I18N[l]) savedLang = l;
@@ -21852,10 +21864,12 @@ async function resetAll(skipConfirm = false) {
   updateSideLinkUI();
   updateWasherUI();
   const defLimN = (typeof getDefaultRimLimitN === "function") ? getDefaultRimLimitN() : 1200;
+  const defHubLimN = (typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200;
+  const defSysLimN = Math.min(defLimN, defHubLimN);
   const defTgtN = (typeof getDefaultTargetTensionN === "function") ? getDefaultTargetTensionN() : 1140;
   const _optDefN = (typeof calcOptimalTargetFromLimitN === "function")
-    ? calcOptimalTargetFromLimitN(defLimN)
-    : Math.max(300, Math.floor((defLimN * 0.95) / 10) * 10);
+    ? calcOptimalTargetFromLimitN(defSysLimN)
+    : Math.max(300, Math.floor((defSysLimN * 0.95) / 10) * 10);
   const _hasCustomDefTgt = (Math.abs(defTgtN - _optDefN) > 2);
   const initTgtN = _hasCustomDefTgt
     ? defTgtN
@@ -21869,7 +21883,7 @@ async function resetAll(skipConfirm = false) {
   if (typeof _ckState === "object") {
     _ckState.rimLimitN = String(defLimN);
     _ckState.lastRimSig = "";
-    _ckState.hubLimitN = "1200";
+    _ckState.hubLimitN = String(defHubLimN);
     _ckState.lastHubSig = "";
     _ckState.manualTarget = _hasCustomDefTgt;
     _ckState.fitTestL = null;
@@ -21889,7 +21903,7 @@ async function resetAll(skipConfirm = false) {
     const resetTmLim = clearSpider || (_tbState.tmLinkWheel !== false && (typeof hasTensionMapValues !== "function" || !hasTensionMapValues(_tbState)));
     _tbState.corLimit = String(defLimN);
     if (resetTmLim) {
-      const _rstSysLim = String(Math.round(Math.min(defLimN, 1200)));
+      const _rstSysLim = String(Math.round(defSysLimN));
       _tbState.tmLimitN = _rstSysLim;
       _tbState.tmLimNL = _rstSysLim;
       _tbState.tmLimNR = _rstSysLim;
@@ -21907,7 +21921,7 @@ async function resetAll(skipConfirm = false) {
     const ckLimIn = document.getElementById("ck_rim_lim_in");
     if (ckLimIn) ckLimIn.value = String(defLimN);
     const ckHubLimIn = document.getElementById("ck_hub_lim_in");
-    if (ckHubLimIn) ckHubLimIn.value = "1200";
+    if (ckHubLimIn) ckHubLimIn.value = String(defHubLimN);
     const corLimIn = document.getElementById("tb_cor_lim");
     if (corLimIn) corLimIn.value = String(defLimN);
   }
@@ -25171,6 +25185,7 @@ function getCockpitRimLimitN(snap) {
 }
 
 function getCockpitHubLimitN(snap) {
+  const defHubLim = (typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200;
   if (snap) {
     const snapCk = (snap.cockpit && typeof snap.cockpit === "object") ? snap.cockpit : null;
     if (snapCk && snapCk.hubLimitN !== undefined && String(snapCk.hubLimitN).trim() !== "") {
@@ -25185,13 +25200,13 @@ function getCockpitHubLimitN(snap) {
     if (sameActiveWheelH && snap.c19 && snap.c19 === curC19 && (!snap.c18 || snap.c18 === curC18) && String(snap.c7 || "") === String(curC7 || "")) {
       return getCockpitHubLimitN();
     }
-    return (typeof guessHubMaxTensionN === "function") ? guessHubMaxTensionN(snap.c19 || "", snap.c18 || "", snap.c7 || "") : 1200;
+    return (typeof guessHubMaxTensionN === "function") ? guessHubMaxTensionN(snap.c19 || "", snap.c18 || "", snap.c7 || "") : defHubLim;
   }
   const c18 = (document.getElementById("c18") || {}).value || "";
   const c19 = (document.getElementById("c19") || {}).value || "";
   const c7 = (document.getElementById("c7") || {}).value || "";
   const hubSig = getCockpitHubSig();
-  const guessedHub = (typeof guessHubMaxTensionN === "function") ? guessHubMaxTensionN(c19, c18, c7) : 1200;
+  const guessedHub = (typeof guessHubMaxTensionN === "function") ? guessHubMaxTensionN(c19, c18, c7) : defHubLim;
   if (hubSig !== _ckState.lastHubSig) {
     _ckState.lastHubSig = hubSig;
     _ckState.hubLimitN = String(guessedHub);
@@ -25207,8 +25222,8 @@ function getCockpitSystemLimitN(snap) {
 }
 
 function evaluateTensionLimitState(strongN, rimLimN, hubLimN, unitOverride) {
-  const rLim = (!isNaN(rimLimN) && rimLimN > 0) ? rimLimN : 1200;
-  const hLim = (!isNaN(hubLimN) && hubLimN > 0) ? hubLimN : 1200;
+  const rLim = (!isNaN(rimLimN) && rimLimN > 0) ? rimLimN : ((typeof getDefaultRimLimitN === "function") ? getDefaultRimLimitN() : 1200);
+  const hLim = (!isNaN(hubLimN) && hubLimN > 0) ? hubLimN : ((typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200);
   const sysLimN = Math.min(rLim, hLim);
   const overRim = strongN > rLim + 1;
   const overHub = strongN > hLim + 1;
@@ -25306,6 +25321,45 @@ function syncRimLimitEverywhere(limNVal, source) {
   }
 }
 
+function syncHubLimitEverywhere(limNVal, source) {
+  const num = parseFloat(String(limNVal).replace(",", "."));
+  if (isNaN(num) || num < 500 || num > 2500) return;
+  const rounded = String(Math.round(num));
+  if (typeof _ckState === "object") {
+    _ckState.hubLimitN = rounded;
+    if (source !== "settings") _ckState.lastHubSig = getCockpitHubSig();
+  }
+  const _tmLinkedLim = (source !== "reset_keep_tm") && (typeof _tbState !== "object" || _tbState.tmLinkWheel !== false);
+  const _preserveVerifiedTm = (source !== "tm" && source !== "reset" && typeof _tbState === "object" && _tbState.tmLimSource === "verified");
+  const _preserveAsymTm = (source !== "tm" && source !== "reset" && typeof _tbState === "object" && _tbState.tmLimNL && _tbState.tmLimNR && _tbState.tmLimNL !== _tbState.tmLimNR);
+  const _tmSysRounded = (typeof getCockpitRimLimitN === "function")
+    ? String(Math.round(Math.min(num, getCockpitRimLimitN())))
+    : rounded;
+  if (typeof _tbState === "object" && _tmLinkedLim && !_preserveVerifiedTm) {
+    _tbState.tmLimitN = _tmSysRounded;
+    if (!_preserveAsymTm) {
+      _tbState.tmLimNL = _tmSysRounded;
+      _tbState.tmLimNR = _tmSysRounded;
+    }
+  }
+  if (source !== "cockpit") {
+    const ckHubIn = document.getElementById("ck_hub_lim_in");
+    if (ckHubIn) ckHubIn.value = rounded;
+    if (typeof updateCockpitLiveFields === "function" && _activeVizTab === "cockpit") updateCockpitLiveFields();
+  }
+  if (typeof _tbState === "object" && _tbState.tool === "corridor" && document.getElementById("tb_cor_lim") && typeof updateTbCorridor === "function") {
+    updateTbCorridor();
+  }
+  if (_tmLinkedLim && !_preserveAsymTm && !_preserveVerifiedTm) {
+    const limU = (typeof _tbState === "object" && _tbState.tmLimUnit === "kgf") ? "kgf" : "N";
+    const dispLim = (typeof fmtTmInputDispFromN === "function") ? fmtTmInputDispFromN(_tmSysRounded, limU) : _tmSysRounded;
+    const tmLIn = document.getElementById("tm_lim_n_l");
+    const tmRIn = document.getElementById("tm_lim_n_r");
+    if (tmLIn) tmLIn.value = dispLim;
+    if (tmRIn) tmRIn.value = dispLim;
+  }
+}
+
 function syncTargetTensionEverywhere(targetNVal, source) {
   const num = parseFloat(String(targetNVal).replace(",", "."));
   if (isNaN(num) || num <= 0) return;
@@ -25341,7 +25395,10 @@ function calcOptimalTargetFromLimitN(limN) {
   const lim = parseFloat(String(limN || "").replace(",", "."));
   const safeLim = (!isNaN(lim) && lim >= 500 && lim <= 2500)
     ? lim
-    : ((typeof getDefaultRimLimitN === "function") ? getDefaultRimLimitN() : 1200);
+    : Math.min(
+        (typeof getDefaultRimLimitN === "function") ? getDefaultRimLimitN() : 1200,
+        (typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200
+      );
   return Math.max(300, Math.floor((safeLim * 0.95) / 10) * 10);
 }
 
@@ -25583,19 +25640,8 @@ function onCockpitHubLimitInput(val) {
   const _hStr = String(val || "").trim().replace(",", ".");
   const num = /^\d+(?:\.\d+)?$/.test(_hStr) ? parseFloat(_hStr) : NaN;
   if (!isNaN(num) && num >= 500 && num <= 2500) {
+    syncHubLimitEverywhere(num, "cockpit");
     const sysLimN = getCockpitSystemLimitN();
-    const sysRounded = String(Math.round(sysLimN));
-    if (typeof _tbState === "object" && _tbState.tmLinkWheel !== false && _tbState.tmLimSource === "unverified") {
-      _tbState.tmLimitN = sysRounded;
-      _tbState.tmLimNL = sysRounded;
-      _tbState.tmLimNR = sysRounded;
-      const limU = (_tbState.tmLimUnit === "kgf") ? "kgf" : "N";
-      const dispLim = (typeof fmtTmInputDispFromN === "function") ? fmtTmInputDispFromN(sysRounded, limU) : sysRounded;
-      const tmLIn = document.getElementById("tm_lim_n_l");
-      const tmRIn = document.getElementById("tm_lim_n_r");
-      if (tmLIn) tmLIn.value = dispLim;
-      if (tmRIn) tmRIn.value = dispLim;
-    }
     if (!_ckState.manualTarget) {
       applyAuto95TargetForLimit(sysLimN, { source: "cockpit_auto", skipRebuild: true });
     } else {
@@ -26925,7 +26971,7 @@ function applyFormSnapshot(snap) {
         if (typeof getCockpitHubLimitN === "function") _ckState.hubLimitN = String(Math.round(getCockpitHubLimitN()));
       }
       const ckHubInAp = document.getElementById("ck_hub_lim_in");
-      if (ckHubInAp) ckHubInAp.value = String(_ckState.hubLimitN || "1200");
+      if (ckHubInAp) ckHubInAp.value = String(_ckState.hubLimitN || (typeof getDefaultHubLimitN === "function" ? getDefaultHubLimitN() : 1200));
       const savedLim = parseFloat(String(ck.rimLimitN || "").replace(",", "."));
       if (!isNaN(savedLim) && savedLim >= 500 && savedLim <= 2500) {
         _ckState.rimLimitN = String(Math.round(savedLim));
@@ -26947,7 +26993,7 @@ function applyFormSnapshot(snap) {
       _ckState.lastHubSig = "";
       if (typeof getCockpitHubLimitN === "function") _ckState.hubLimitN = String(Math.round(getCockpitHubLimitN()));
       const ckHubInDef = document.getElementById("ck_hub_lim_in");
-      if (ckHubInDef) ckHubInDef.value = String(_ckState.hubLimitN || "1200");
+      if (ckHubInDef) ckHubInDef.value = String(_ckState.hubLimitN || (typeof getDefaultHubLimitN === "function" ? getDefaultHubLimitN() : 1200));
       if (typeof _orderState === "object" && typeof getCockpitOrderWeightKeys === "function") {
         const wkAp = getCockpitOrderWeightKeys({ wheelPos: snap.c5 || (document.getElementById("c5") || {}).value });
         _orderState[wkAp.rKey] = "";
@@ -27025,10 +27071,12 @@ function switchWheelSlot(targetSlot) {
     showToast(targetSlot === "HR" ? t("ws_copied_defaults") : t("ws_copied_defaults_vr"), "ok");
   } else {
     const defLimSw = (typeof getDefaultRimLimitN === "function") ? getDefaultRimLimitN() : 1200;
+    const defHubLimSw = (typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200;
+    const defSysLimSw = Math.min(defLimSw, defHubLimSw);
     const defTgtN = (typeof getDefaultTargetTensionN === "function") ? getDefaultTargetTensionN() : 1140;
     const optSwN = (typeof calcOptimalTargetFromLimitN === "function")
-      ? calcOptimalTargetFromLimitN(defLimSw)
-      : Math.max(300, Math.floor((defLimSw * 0.95) / 10) * 10);
+      ? calcOptimalTargetFromLimitN(defSysLimSw)
+      : Math.max(300, Math.floor((defSysLimSw * 0.95) / 10) * 10);
     const isCustomDefSw = (Math.abs(defTgtN - optSwN) > 2);
     const defCt = (tensionUnit === "kgf") ? (defTgtN / 9.80665).toFixed(1) : String(defTgtN);
     applyFormSnapshot({ c5: targetWheelVal, c6: "J-Bend", ct: defCt, ctu: tensionUnit, _autoTarget: !isCustomDefSw });
@@ -28510,7 +28558,7 @@ function applyPreset(pr) {
       if (typeof getCockpitHubLimitN === "function") _ckState.hubLimitN = String(Math.round(getCockpitHubLimitN()));
     }
     const ckHubInPr = document.getElementById("ck_hub_lim_in");
-    if (ckHubInPr) ckHubInPr.value = String(_ckState.hubLimitN || "1200");
+    if (ckHubInPr) ckHubInPr.value = String(_ckState.hubLimitN || (typeof getDefaultHubLimitN === "function" ? getDefaultHubLimitN() : 1200));
     const savedLim = parseFloat(String(ck.rimLimitN || "").replace(",", "."));
     if (!isNaN(savedLim) && savedLim >= 500 && savedLim <= 2500) {
       _ckState.rimLimitN = String(Math.round(savedLim));
@@ -28571,7 +28619,7 @@ async function saveCurrentAsPreset() {
     : ((typeof _ckState === "object" && _ckState.rimLimitN) ? String(_ckState.rimLimitN) : "1200");
   const curHubLimN = (typeof getCockpitHubLimitN === "function")
     ? String(Math.round(getCockpitHubLimitN()))
-    : ((typeof _ckState === "object" && _ckState.hubLimitN) ? String(_ckState.hubLimitN) : "1200");
+    : ((typeof _ckState === "object" && _ckState.hubLimitN) ? String(_ckState.hubLimitN) : String(typeof getDefaultHubLimitN === "function" ? getDefaultHubLimitN() : 1200));
   userPresets.unshift({
     id: "pr_" + Date.now(),
     name: name.trim(),
@@ -31872,6 +31920,7 @@ let _appSettings = {
   rememberSession: true,
   defaultRoundMode: "1mm",
   defaultRimLimitN: 1200,
+  defaultHubLimitN: 1200,
   defaultTargetN: 1140,
   defaultTensioMode: "tm1",
   hideCockpitWeight: false
@@ -31886,6 +31935,8 @@ function loadAppSettings(opts) {
       if (raw.defaultRoundMode === "1mm" || raw.defaultRoundMode === "2mm") _appSettings.defaultRoundMode = raw.defaultRoundMode;
       const lim = parseInt(raw.defaultRimLimitN, 10);
       if (!isNaN(lim) && lim >= 500 && lim <= 2500) _appSettings.defaultRimLimitN = lim;
+      const hlim = parseInt(raw.defaultHubLimitN, 10);
+      if (!isNaN(hlim) && hlim >= 500 && hlim <= 2500) _appSettings.defaultHubLimitN = hlim;
       const dtgt = parseInt(raw.defaultTargetN, 10);
       if (!isNaN(dtgt) && dtgt >= 300 && dtgt <= 2500) _appSettings.defaultTargetN = dtgt;
       if (typeof raw.defaultTensioMode === "string" && raw.defaultTensioMode && (typeof TENSIO_METERS === "undefined" || TENSIO_METERS[raw.defaultTensioMode])) _appSettings.defaultTensioMode = raw.defaultTensioMode;
@@ -31900,7 +31951,9 @@ function loadAppSettings(opts) {
       _ckState.tensioMode = _appSettings.defaultTensioMode;
     }
     _ckState.rimLimitN = String(_appSettings.defaultRimLimitN);
+    _ckState.hubLimitN = String(_appSettings.defaultHubLimitN);
   }
+  const _defSysLimLoad = Math.min(_appSettings.defaultRimLimitN, _appSettings.defaultHubLimitN);
   if (typeof _tbState === "object") {
     if (typeof TENSIO_METERS === "undefined" || TENSIO_METERS[_appSettings.defaultTensioMode]) {
       _tbState.tmMode = _appSettings.defaultTensioMode;
@@ -31914,13 +31967,13 @@ function loadAppSettings(opts) {
     }
     _tbState.tmTargetN = String(_appSettings.defaultTargetN);
     _tbState.corLimit = String(_appSettings.defaultRimLimitN);
-    _tbState.tmLimitN = String(_appSettings.defaultRimLimitN);
-    _tbState.tmLimNL = String(_appSettings.defaultRimLimitN);
-    _tbState.tmLimNR = String(_appSettings.defaultRimLimitN);
+    _tbState.tmLimitN = String(_defSysLimLoad);
+    _tbState.tmLimNL = String(_defSysLimLoad);
+    _tbState.tmLimNR = String(_defSysLimLoad);
   }
   const _optFromDefLim = (typeof calcOptimalTargetFromLimitN === "function")
-    ? calcOptimalTargetFromLimitN(_appSettings.defaultRimLimitN)
-    : Math.max(300, Math.floor((_appSettings.defaultRimLimitN * 0.95) / 10) * 10);
+    ? calcOptimalTargetFromLimitN(_defSysLimLoad)
+    : Math.max(300, Math.floor((_defSysLimLoad * 0.95) / 10) * 10);
   if (typeof _ckState === "object") {
     _ckState.manualTarget = (Math.abs(Number(_appSettings.defaultTargetN) - _optFromDefLim) > 2);
   }
@@ -31937,6 +31990,11 @@ function saveAppSettings() {
 
 function getDefaultRimLimitN() {
   const v = parseInt(_appSettings.defaultRimLimitN, 10);
+  return (!isNaN(v) && v >= 500 && v <= 2500) ? v : 1200;
+}
+
+function getDefaultHubLimitN() {
+  const v = parseInt(_appSettings.defaultHubLimitN, 10);
   return (!isNaN(v) && v >= 500 && v <= 2500) ? v : 1200;
 }
 
@@ -39274,6 +39332,9 @@ function guessHubMaxTensionN(hubName, hubBrand, spokeCount) {
   const s = String(hubName || "");
   const b = String(hubBrand || "");
   const full = (b + " " + s).trim();
+  const defHub = (typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200;
+  const hasCatHub = !!(s && s !== "(Bitte Werte unten eintragen)" && s !== "- Keine passenden Modelle -" && s !== "+ Neues Modell hinzufügen...");
+  if (!hasCatHub) return defHub;
   const n = parseInt(String(spokeCount || "").replace(/_.*/, ""), 10) || 32;
   const is36Plus = n >= 36;
   // Rohloff Speedhub official max spoke tension: 1000 N
@@ -39286,7 +39347,8 @@ function guessHubMaxTensionN(hubName, hubBrand, spokeCount) {
   if (/\b(?:hybrid|cargo|kargo|tandem|3x3|enviolo|nuvinci|bafang|steel|stahl|e-?bike|ebike|motor|hub\s*drive|heavy\s*duty|mahle|neodrives)\b/i.test(full)) {
     return is36Plus ? 1300 : 1350;
   }
-  // Standard alloy hubs (Shimano QC/MT/Deore/XT, Formula, DT 240/350, Koozer, Novatec, manual)
+  // Standard alloy hubs: honor customized user default, otherwise 1200 N (1150 N for 36H+)
+  if (defHub !== 1200) return defHub;
   return is36Plus ? 1150 : 1200;
 }
 
@@ -39518,7 +39580,7 @@ function loadTensionMapFromSlot(slot, force = false) {
     const hasCkLim = (!isNaN(ckLimRaw) && ckLimRaw >= 500 && ckLimRaw <= 2500);
     const guessedLim = slotRim ? guessRimMaxTensionN(slotSnap.c12 || slotRim, (slotSnap && slotSnap.c11) || "") : defLim;
     const rimLimSlot = hasCkLim ? ckLimRaw : ((slotRim && guessedLim !== 1200) ? guessedLim : defLim);
-    const hubLimSlot = (typeof getCockpitHubLimitN === "function") ? getCockpitHubLimitN(slotSnap || null) : 1200;
+    const hubLimSlot = (typeof getCockpitHubLimitN === "function") ? getCockpitHubLimitN(slotSnap || null) : ((typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200);
     const lim = String(Math.round(Math.min(rimLimSlot, hubLimSlot)));
     _tbState.tmLimitN = lim;
     _tbState.tmLimNL = lim;
@@ -39690,6 +39752,26 @@ function onSettingRimLimitChange(val, inputEl) {
   }
   if (typeof recalc === "function") recalc();
   else if (typeof renderDishDiagram === "function") renderDishDiagram();
+  if (typeof syncCurrentSlotSnapshot === "function") syncCurrentSlotSnapshot();
+  showToast(t("set_saved_toast"), "ok");
+}
+
+function onSettingHubLimitChange(val, inputEl) {
+  const num = parseInt(val, 10);
+  if (isNaN(num) || num < 500 || num > 2500) {
+    if (inputEl) inputEl.value = String(getDefaultHubLimitN());
+    showToast(t("msg_invalid_input"), "err");
+    return;
+  }
+  _appSettings.defaultHubLimitN = num;
+  saveAppSettings();
+  if (typeof syncHubLimitEverywhere === "function") syncHubLimitEverywhere(num, "settings");
+  if (typeof _ckState === "object") {
+    _ckState.lastHubSig = (typeof getCockpitHubSig === "function") ? getCockpitHubSig() : "";
+  }
+  if (typeof recalc === "function") recalc();
+  else if (typeof renderDishDiagram === "function") renderDishDiagram();
+  if (typeof syncCurrentSlotSnapshot === "function") syncCurrentSlotSnapshot();
   showToast(t("set_saved_toast"), "ok");
 }
 
@@ -39702,13 +39784,14 @@ function onSettingDefaultTargetChange(val, inputEl) {
   }
   _appSettings.defaultTargetN = num;
   saveAppSettings();
-  const _curSysLimS = (typeof getCockpitSystemLimitN === "function") ? getCockpitSystemLimitN() : getDefaultRimLimitN();
+  const _curSysLimS = (typeof getCockpitSystemLimitN === "function") ? getCockpitSystemLimitN() : Math.min(getDefaultRimLimitN(), getDefaultHubLimitN());
   const _optDefN = (typeof calcOptimalTargetFromLimitN === "function")
     ? calcOptimalTargetFromLimitN(_curSysLimS)
     : Math.max(300, Math.floor((_curSysLimS * 0.95) / 10) * 10);
   if (typeof _ckState === "object") _ckState.manualTarget = (Math.abs(num - _optDefN) > 2);
   if (typeof syncTargetTensionEverywhere === "function") syncTargetTensionEverywhere(num, "settings");
   if (typeof recalc === "function") recalc();
+  if (typeof syncCurrentSlotSnapshot === "function") syncCurrentSlotSnapshot();
   showToast(t("set_saved_toast"), "ok");
 }
 
@@ -39748,6 +39831,7 @@ function renderMainExtraModalBody() {
   const curUnit = (typeof tensionUnit !== "undefined" && tensionUnit === "kgf") ? "kgf" : "N";
   const curRound = _appSettings.defaultRoundMode === "2mm" ? "2mm" : "1mm";
   const curRimLim = getDefaultRimLimitN();
+  const curHubLim = getDefaultHubLimitN();
   const curTensio = _appSettings.defaultTensioMode || "tm1";
 
   const tabsHtml = `<div class="modal-tabs" style="margin-bottom:10px;">
@@ -39827,6 +39911,13 @@ function renderMainExtraModalBody() {
         <span class="app-set-desc">${escapeHtml(t("set_rimlim_desc"))}</span>
       </span>
       <input type="number" step="50" min="500" max="2500" class="app-set-num" value="${curRimLim}" onchange="onSettingRimLimitChange(this.value,this)">
+    </div>
+    <div class="app-set-row">
+      <span class="app-set-txt">
+        <span class="app-set-title">${escapeHtml(t("set_hublim_lbl"))}</span>
+        <span class="app-set-desc">${escapeHtml(t("set_hublim_desc"))}</span>
+      </span>
+      <input type="number" step="50" min="500" max="2500" class="app-set-num" value="${curHubLim}" onchange="onSettingHubLimitChange(this.value,this)">
     </div>
     <div class="app-set-row">
       <span class="app-set-txt">
@@ -39910,7 +40001,7 @@ function _hasStoredToolboxData() {
 
 function _hasStoredSettingsData() {
   try {
-    if (localStorage.getItem(LS_LANG_KEY) && localStorage.getItem(LS_LANG_KEY) !== "de") return true;
+    if (localStorage.getItem(LS_LANG_KEY) && localStorage.getItem(LS_LANG_KEY) !== "en") return true;
     if (localStorage.getItem(LS_THEME_KEY) === "dark") return true;
     if (localStorage.getItem(LS_TIPS_KEY) === "off") return true;
     if (localStorage.getItem(LS_TENSION_UNIT_KEY) === "kgf") return true;
@@ -40262,13 +40353,15 @@ async function executeFactoryReset(selectedIds, isFullReset) {
     _tbState.tmCustomIdxR = 0;
     _tbState.tmDiffLR = false;
     _tbState.tmCountKey = "16_16";
-    const _frDefLim = has("settings") ? "1200" : String(typeof getDefaultRimLimitN === "function" ? getDefaultRimLimitN() : 1200);
+    const _frDefRimN = has("settings") ? 1200 : (typeof getDefaultRimLimitN === "function" ? getDefaultRimLimitN() : 1200);
+    const _frDefHubN = has("settings") ? 1200 : (typeof getDefaultHubLimitN === "function" ? getDefaultHubLimitN() : 1200);
+    const _frDefLim = String(Math.min(_frDefRimN, _frDefHubN));
     const _frDefTgt = has("settings") ? "1140" : String(typeof getDefaultTargetTensionN === "function" ? getDefaultTargetTensionN() : 1140);
     _tbState.tmTargetN = _frDefTgt;
     _tbState.tmLimitN = _frDefLim;
     _tbState.tmLimNL = _frDefLim;
     _tbState.tmLimNR = _frDefLim;
-    _tbState.corLimit = _frDefLim;
+    _tbState.corLimit = String(_frDefRimN);
     _tbState.corQuickRead = "";
     _tbState.corDiffLR = false;
     _tbState.corZttoKey = "2.0";
@@ -40347,7 +40440,7 @@ async function executeFactoryReset(selectedIds, isFullReset) {
 
   if (has("settings")) {
     [LS_LANG_KEY, LS_THEME_KEY, LS_TIPS_KEY, LS_TENSION_UNIT_KEY, LS_PRINT_CFG_KEY, LS_APP_SETTINGS_KEY].forEach(rmKey);
-    _appSettings = { rememberSession: true, defaultRoundMode: "1mm", defaultRimLimitN: 1200, defaultTargetN: 1140, defaultTensioMode: "tm1", hideCockpitWeight: false };
+    _appSettings = { rememberSession: true, defaultRoundMode: "1mm", defaultRimLimitN: 1200, defaultHubLimitN: 1200, defaultTargetN: 1140, defaultTensioMode: "tm1", hideCockpitWeight: false };
     if (typeof _orderState === "object") _orderState.roundMode = "1mm";
     const _frKeepActiveWheel = (!has("session") && typeof hasActiveWheelInputs === "function" && hasActiveWheelInputs());
     if (typeof _ckState === "object") {
@@ -40361,6 +40454,7 @@ async function executeFactoryReset(selectedIds, isFullReset) {
         _ckState.manualTarget = false;
       }
     }
+    if (!_frKeepActiveWheel && typeof syncHubLimitEverywhere === "function") syncHubLimitEverywhere(1200, "settings");
     if (!_frKeepActiveWheel && typeof syncRimLimitEverywhere === "function") syncRimLimitEverywhere(1200, "settings");
     ALL_SKIP_CONFIRM_KEYS.forEach(rmKey);
     _printCfg = {
@@ -40383,7 +40477,7 @@ async function executeFactoryReset(selectedIds, isFullReset) {
     if (typeof applyTensionUnitUI === "function") applyTensionUnitUI("N", !has("session"), false);
     const cTen = document.getElementById("c_tension");
     if (cTen && has("session")) cTen.value = "1140";
-    setLang("de", false);
+    setLang("en", false);
     if (!has("session") && typeof recalc === "function") recalc();
   }
 
@@ -40406,7 +40500,7 @@ async function executeFactoryReset(selectedIds, isFullReset) {
     wheelsetSlots = { VR: null, HR: null };
     _slotTensionMaps.VR = null;
     _slotTensionMaps.HR = null;
-    const _frSessLim = (typeof getDefaultRimLimitN === "function") ? getDefaultRimLimitN() : 1200;
+    const _frSessLim = Math.min((typeof getDefaultRimLimitN === "function") ? getDefaultRimLimitN() : 1200, (typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200);
     const _frDefTgt = (typeof getDefaultTargetTensionN === "function") ? getDefaultTargetTensionN() : 1140;
     const _frOptTgt = (typeof calcOptimalTargetFromLimitN === "function")
       ? calcOptimalTargetFromLimitN(_frSessLim)
@@ -40518,7 +40612,7 @@ function openWorkshopToolbox(tool) {
     _tbState.tmRimModel = ctx.rimTitle || ctx.c12;
   }
   if (!_tbState.tmRimModel && !String(_tbState.tmLimNL || "").trim() && !String(_tbState.tmLimNR || "").trim()) {
-    const _defLimStr = String(typeof getDefaultRimLimitN === "function" ? getDefaultRimLimitN() : 1200);
+    const _defLimStr = String(Math.min(typeof getDefaultRimLimitN === "function" ? getDefaultRimLimitN() : 1200, typeof getDefaultHubLimitN === "function" ? getDefaultHubLimitN() : 1200));
     _tbState.tmLimitN = _defLimStr;
     _tbState.tmLimNL = _defLimStr;
     _tbState.tmLimNR = _defLimStr;
@@ -40673,7 +40767,9 @@ function renderWorkshopToolbox() {
 }
 
 function performResetTensionMapToDefault() {
-  const defLim = String(typeof getDefaultRimLimitN === "function" ? getDefaultRimLimitN() : 1200);
+  const defRimN = (typeof getDefaultRimLimitN === "function") ? getDefaultRimLimitN() : 1200;
+  const defHubN = (typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200;
+  const defLim = String(Math.min(defRimN, defHubN));
   const defTgt = String(typeof getDefaultTargetTensionN === "function" ? getDefaultTargetTensionN() : 1140);
   const defTensio = (typeof getDefaultTensioMode === "function") ? getDefaultTensioMode() : "ztto";
   if (typeof commitPendingTmInputUndo === "function") commitPendingTmInputUndo();
@@ -40710,7 +40806,7 @@ function performResetTensionMapToDefault() {
     saveActiveTensionMapToSlot(activeWheelSlot);
   }
   if (typeof saveTmCertPrefs === "function") saveTmCertPrefs();
-  if (_tbState.tmLinkWheel !== false && typeof syncRimLimitEverywhere === "function") syncRimLimitEverywhere(defLim, "tm");
+  if (_tbState.tmLinkWheel !== false && defHubN >= defRimN && typeof syncRimLimitEverywhere === "function") syncRimLimitEverywhere(String(defRimN), "tm");
   if (typeof scheduleSessionAutoSave === "function") scheduleSessionAutoSave();
   renderTbTensionMap();
 }
@@ -42016,7 +42112,7 @@ function updateTbTensionCorridor() {
   const _corThr = (typeof getWeakSideTensionThresholds === "function")
     ? getWeakSideTensionThresholds({ nL: ctx.spCnt ? ctx.spCnt.nL : 0, nR: ctx.spCnt ? ctx.spCnt.nR : 0, wheelSize: ctx.c8 || "", erd: (!isNaN(ctx.erd) && ctx.erd > 0) ? ctx.erd : 0 })
     : { minWarnN: 600 };
-  const _corHubLimN = (typeof getCockpitHubLimitN === "function") ? getCockpitHubLimitN() : 1200;
+  const _corHubLimN = (typeof getCockpitHubLimitN === "function") ? getCockpitHubLimitN() : ((typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200);
   const hubWarnHtml = (hasTgt && maxN > _corHubLimN + 1)
     ? `<div class="helper-chk-line ${Math.round(maxN - _corHubLimN) > 80 ? "err" : "warn"}">${escapeHtml(repCorU(repCorU(t("tb_cor_hub_warn"), 0, maxN), 1, _corHubLimN))}</div>`
     : "";
@@ -44437,7 +44533,7 @@ function renderTbTensionMap() {
 
   const tgtDispVal = fmtTmInputDispFromN(_tbState.tmTargetN, dispU);
   if (!String(_tbState.tmRimModel || "").trim() && !String(_tbState.tmLimNL || "").trim() && !String(_tbState.tmLimNR || "").trim()) {
-    const _defLimTm = String(typeof getDefaultRimLimitN === "function" ? getDefaultRimLimitN() : 1200);
+    const _defLimTm = String(Math.min(typeof getDefaultRimLimitN === "function" ? getDefaultRimLimitN() : 1200, typeof getDefaultHubLimitN === "function" ? getDefaultHubLimitN() : 1200));
     _tbState.tmLimNL = _defLimTm;
     _tbState.tmLimNR = _defLimTm;
     _tbState.tmLimitN = _defLimTm;
