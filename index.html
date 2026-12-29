@@ -501,8 +501,16 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
+    gap: 8px;
     margin-top: 6px;
     padding: 0 2px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
   }
   .sig-proxend {
     font-family: 'Segoe Script', 'Ink Free', 'Lucida Handwriting', 'Brush Script MT', cursive;
@@ -510,6 +518,7 @@
     font-style: italic;
     color: #BDC3C7;
     user-select: none;
+    flex-shrink: 0;
   }
   .ver-tag {
     font-family: 'Segoe UI', sans-serif;
@@ -517,6 +526,7 @@
     font-style: italic;
     color: #BDC3C7;
     user-select: none;
+    flex-shrink: 0;
   }
 
   .inline-btn-erd {
@@ -3351,7 +3361,7 @@
     .ver-tag {
       font-size: 9.5px !important;
     }
-    .legal-link, .modal-backdrop, .app-toast {
+    .legal-link, .footer-links, .modal-backdrop, .app-toast {
       display: none !important;
     }
     .disclaimer-strip {
@@ -11479,7 +11489,10 @@ Zeigt den realen Eintrittswinkel der Speiche in das Nippelloch.
 
   <div class="footer-bar">
     <span class="sig-proxend">ProXend</span>
-    <button type="button" class="legal-link" onclick="openLegalModal()" data-i18n="btn_legal">ℹ️ Über das Projekt &amp; Rechtliches</button>
+    <div class="footer-links" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:center;">
+      <button type="button" class="legal-link" onclick="openLegalModal()" data-i18n="btn_legal">ℹ️ Über das Projekt &amp; Rechtliches</button>
+      <a href="https://github.com/proxend332/speichenrechner/releases/latest" id="link_download_exe" class="legal-link" target="_blank" rel="noopener" data-i18n="btn_download_exe">⬇ Windows (.exe)</a>
+    </div>
     <span class="ver-tag">v2.67</span>
   </div>
 </div>
@@ -13587,7 +13600,9 @@ const I18N = {
     "tm_gauge_direct_kgf": "Direktmessung (kgf)",
     "tm_gauge_custom": "Eigenes Tensiometer",
     "tb_dish_pitch_unit": "mm/U",
-    "exp_lst_ideal": "ideal"
+    "exp_lst_ideal": "ideal",
+    "btn_download_exe": "⬇ Windows (.exe)",
+    "btn_check_update_exe": "↻ Update prüfen (.exe)"
   },
   "en": {
     "page_title": "Wheel Spoke Calculator Pro v2.67 — ProXend",
@@ -15633,7 +15648,9 @@ const I18N = {
     "tm_gauge_direct_kgf": "Direct Reading (kgf)",
     "tm_gauge_custom": "Custom Tensiometer",
     "tb_dish_pitch_unit": "mm/turn",
-    "exp_lst_ideal": "ideal"
+    "exp_lst_ideal": "ideal",
+    "btn_download_exe": "⬇ Windows (.exe)",
+    "btn_check_update_exe": "↻ Check updates (.exe)"
   },
   "uk": {
     "page_title": "Калькулятор спиць колеса Pro v2.67 — ProXend",
@@ -17679,7 +17696,9 @@ const I18N = {
     "tm_gauge_direct_kgf": "Прямий замір (kgf)",
     "tm_gauge_custom": "Власний тензометр",
     "tb_dish_pitch_unit": "мм/об",
-    "exp_lst_ideal": "ідеал."
+    "exp_lst_ideal": "ідеал.",
+    "btn_download_exe": "⬇ Windows (.exe)",
+    "btn_check_update_exe": "↻ Перевірити оновлення (.exe)"
   }
 };
 
@@ -19860,6 +19879,11 @@ function setLang(lang, savePref = true) {
     const btn = document.getElementById("lang_" + l);
     if (btn) btn.classList.toggle("active", l === lang);
   });
+
+  const dlExeLink = document.getElementById("link_download_exe");
+  if (dlExeLink) {
+    dlExeLink.setAttribute("data-i18n", (window.location.protocol === "file:") ? "btn_check_update_exe" : "btn_download_exe");
+  }
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const k = el.getAttribute("data-i18n");
