@@ -1,4 +1,35 @@
+[English](#laufrad-speichenkalkulator-pro--proxend) | [Deutsch](#deutsch)
+
 # Laufrad Speichenkalkulator Pro — ProXend
+
+A free, ad-free **spoke calculator** for wheelbuilders and home mechanics. Runs completely locally in your browser — no cookies, no tracking, no sign-up, and no server uploads.
+
+🌐 **Launch online in your browser:** https://proxend332.github.io/speichenrechner/  
+💻 **Download Windows PC version:** [Latest Release (.exe)](https://github.com/proxend332/speichenrechner/releases/latest)
+
+## Core Features (Spoke Calculation)
+- **Database:** 4,432 rims and 3,370 hubs (all values provided without warranty — measure yourself before ordering)
+- **Spoke types & sizes:** J-Bend & Straight-Pull, 16" to 29", 16 to 48H
+- **Special geometries:** 2:1 Triplet (21 / 24 / 27H), rim offset & direction, spoke-hole stagger (L↔R), drilling patterns (Standard, Campagnolo G3, Paired Spokes), and optional flange thickness (e.g., Rohloff / e-bike motors)
+- **Practical helpers:** ERD measurement helper (SON / 2-spoke method), hub measurement helper (OLD / A / B / T), OEM rim warning, and automatic protection against double-counting washers already factored into catalog ERDs
+- **Languages & usability:** Deutsch / English / Українська, dark mode, undo/redo, live quick search, favorites & custom database
+
+## Optional Workshop Extras
+Alongside pure spoke calculation, the tool also includes a **9-step 2D lacing guide**, a **tensiometer tool (11 devices, spider chart & PDF certificate)**, **inventory & order list**, **presets / projects**, and **15 workshop tools**.
+
+## Notes on the Windows `.exe` & Local Data
+- The `.exe` is a lightweight wrapper file that is not signed with a paid certificate, and it extracts the same interface locally into `%LOCALAPPDATA%\LaufradSpeichenkalkulator\`. As a result, Windows SmartScreen may show a warning on first launch. If you prefer not to run an `.exe`, simply use the browser link above.
+- The online version and `.exe` store local data (`localStorage`: custom database, projects, inventory) separately. To move data between them, use the built-in backup export/import.
+
+## Feedback & Missing Models
+Missing a rim or hub, or spotted a bug? Feel free to open an **Issue** with the measured dimensions.
+
+---
+*Private, non-commercial hobby project · All calculations and catalog data provided without warranty.*
+
+---
+
+# Deutsch
 
 Ein kostenloser, werbefreier **Speichenkalkulator** für Laufradbauer und Schrauber. Läuft vollständig lokal im Browser — ohne Cookies, ohne Tracking, ohne Registrierung und ohne Server-Upload.
 
