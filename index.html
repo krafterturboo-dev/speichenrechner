@@ -19358,7 +19358,7 @@ function exportCustomDB() {
   const hasInvExtras = invExtrasExport.VR.length > 0 || invExtrasExport.HR.length > 0;
   const tbMenuHiddenPref = (typeof _tbState === "object" && !!_tbState.menuHidden);
   const hasNonDefPrefs = (tensionUnit !== "N")
-    || (currentLang && currentLang !== "en")
+    || (currentLang && currentLang !== detectBrowserLang())
     || document.body.classList.contains("dark-mode")
     || document.body.classList.contains("tips-off")
     || isInvDelConfirmSkipped()
@@ -19892,6 +19892,32 @@ function onDrillPatternChange() {
   recalc();
 }
 
+function detectBrowserLang() {
+  const list = [];
+  try {
+    if (typeof navigator !== "undefined" && navigator) {
+      try {
+        const langs = navigator.languages;
+        if (langs && langs.length) {
+          for (let i = 0; i < langs.length; i++) list.push(langs[i]);
+        }
+      } catch (e) {}
+      try { if (navigator.language) list.push(navigator.language); } catch (e) {}
+      try { if (navigator.userLanguage) list.push(navigator.userLanguage); } catch (e) {}
+      try { if (navigator.browserLanguage) list.push(navigator.browserLanguage); } catch (e) {}
+    }
+    for (let i = 0; i < list.length; i++) {
+      const raw = String(list[i] || "").trim().toLowerCase().replace(/_/g, "-");
+      if (!raw) continue;
+      const base = raw.split("-")[0];
+      if ((base === "de" || base === "gsw") && I18N.de) return "de";
+      if ((base === "uk" || base === "ua") && I18N.uk) return "uk";
+      if (base === "en" && I18N.en) return "en";
+    }
+  } catch (e) {}
+  return "en";
+}
+
 function setLang(lang, savePref = true) {
   if (!I18N[lang]) return;
   const _prevTmDefGauge = (typeof _tbState === "object" && _tbState && typeof getTmDefaultGaugeLabel === "function") ? getTmDefaultGaugeLabel(_tbState.tmMode) : null;
@@ -20019,7 +20045,7 @@ function initApp() {
   populateSelect("d28", [], "opt_choose", "spokes");
   populateSelect("c34", [], "opt_choose", "nipples");
   populateSelect("d34", [], "opt_choose", "nipples");
-  let savedLang = "en";
+  let savedLang = detectBrowserLang();
   try {
     const l = localStorage.getItem(LS_LANG_KEY);
     if (l && I18N[l]) savedLang = l;
@@ -29574,9 +29600,9 @@ function openCrossCompareModal() {
     let a = (2.0 * Math.PI * crossVal) / nSide;
     if (dPat_cc === "g3" && rRim_cc > 0 && nSide > nOther && crossVal > 0) {
       a = Math.min(Math.PI * 0.95, a + Math.max(0, (Math.PI / nSide) - (effPitch_cc / rRim_cc)));
-    } else if ((dPat_cc === "paired" || dPat_cc === "paired_in") && rRim_cc > 0 && crossVal > 0) {
+    } else if ((dPat_cc === "paired" || dPat_cc === "paired_in") && rRim_cc > 0) {
       const dP = Math.max(0, (Math.PI / (nSide + nOther)) - (effPitch_cc / (2.0 * rRim_cc)));
-      a = Math.max(0, Math.min(Math.PI * 0.95, a + ((dPat_cc === "paired_in") ? -dP : dP)));
+      a = (crossVal > 0) ? Math.max(0, Math.min(Math.PI * 0.95, a + ((dPat_cc === "paired_in") ? -dP : dP))) : dP;
     }
     return a;
   };
@@ -30225,6 +30251,20 @@ function loadPrintCfg() {
       if (typeof raw.includeCockpit === "boolean") _printCfg.includeCockpit = raw.includeCockpit;
       if (typeof raw.includeLacing === "boolean") _printCfg.includeLacing = raw.includeLacing;
       if (typeof raw.includeSpider === "boolean") _printCfg.includeSpider = raw.includeSpider;
+    } else {
+      _printCfg.scope = "single";
+      _printCfg.format = "pdf";
+      _printCfg.includeDish = false;
+      _printCfg.includeCockpit = false;
+      _printCfg.includeLacing = false;
+      _printCfg.includeSpider = false;
+      _printCfg.headerEnabled = false;
+      _printCfg.customer = "";
+      _printCfg.orderNo = "";
+      _printCfg.bike = "";
+      _printCfg.builder = "";
+      _printCfg.date = "";
+      _printCfg.note = "";
     }
   } catch (e) {}
 }
@@ -31771,7 +31811,7 @@ function matchInvWasher(invItem, targetTitle) {
   if ((aHead && bNip && !aNip) || (aNip && bHead && !bNip)) return false;
   const dims = ["2.2", "2.5", "2.7"];
   for (let i = 0; i < dims.length; i++) {
-    const rx = new RegExp("(?<!\\d)" + dims[i].replace(".", "\\.") + "(?!\\d)");
+    const rx = new RegExp("(?:^|[^\\d.])" + dims[i].replace(".", "\\.") + "(?![\\d.])");
     if (rx.test(a) && rx.test(b)) return true;
   }
   const wStop = new Set(["washer", "washers", "scheibe", "scheiben", "unterlegscheibe", "nippel", "nipple", "nipples", "felge", "rim", "speiche", "spoke", "mm", "alu", "messing", "brass", "edelstahl", "steel", "stahl", "sapim", "dt", "swiss"]);
@@ -32009,6 +32049,14 @@ function loadAppSettings(opts) {
       if (!isNaN(dtgt) && dtgt >= 300 && dtgt <= 2500) _appSettings.defaultTargetN = dtgt;
       if (typeof raw.defaultTensioMode === "string" && raw.defaultTensioMode && (typeof TENSIO_METERS === "undefined" || TENSIO_METERS[raw.defaultTensioMode])) _appSettings.defaultTensioMode = raw.defaultTensioMode;
       if (typeof raw.hideCockpitWeight === "boolean") _appSettings.hideCockpitWeight = raw.hideCockpitWeight;
+    } else {
+      _appSettings.rememberSession = true;
+      _appSettings.defaultRoundMode = "1mm";
+      _appSettings.defaultRimLimitN = 1200;
+      _appSettings.defaultHubLimitN = 1200;
+      _appSettings.defaultTargetN = 1140;
+      _appSettings.defaultTensioMode = "tm1";
+      _appSettings.hideCockpitWeight = false;
     }
   } catch (e) {}
   if (preserveActive) return;
@@ -32872,7 +32920,7 @@ function handleImportInventoryCsv(event) {
       if (rawLines.length < 2) { showToast(t("inv_csv_in_err"), "err"); return; }
       const cSemi = _parseCsvLine(rawLines[0], ";").length, cComma = _parseCsvLine(rawLines[0], ",").length, cTab = _parseCsvLine(rawLines[0], "\t").length;
       const sep = (cTab > 1 && cTab >= cSemi && cTab >= cComma) ? "\t" : (cSemi > 1 ? ";" : ",");
-      const unescCell = v => String(v || "").trim().replace(/^'(?=[=+\-@\t\r])/, "");
+      const unescCell = v => String(v || "").trim();
       const imp = { rims: [], hubs: [], spokes: [], nipples: [], washers: [], misc: [] };
       const mapKind = s => {
         const l = String(s || "").toLowerCase();
@@ -32947,8 +32995,8 @@ function handleImportInventoryCsv(event) {
             else if (mH[2]) hNorm = mH[1] + mH[2].replace(/\s+/g, "");
             else hNorm = mH[1];
           }
-          const axle = spec.replace(_posRx, " ").replace(_hRx, "").replace(/·/g, " ").replace(/\s+/g, " ").trim();
-          imp.hubs.push({ model, pos: posNorm, holes: hNorm, axle: axle === "—" ? "" : axle, color, cond, qty, minQty, price, loc, supplier, note });
+          const axle = spec.replace(_posRx, " ").replace(_hRx, "").replace(/[·—]/g, " ").replace(/\s+/g, " ").trim();
+          imp.hubs.push({ model, pos: posNorm, holes: hNorm, axle, color, cond, qty, minQty, price, loc, supplier, note });
         } else if (kind === "nipple") {
           imp.nipples.push({ model, color, cond, qty, minQty, price, loc, supplier, note });
         } else if (kind === "washer") {
@@ -40183,7 +40231,8 @@ function _hasStoredToolboxData() {
 
 function _hasStoredSettingsData() {
   try {
-    if (localStorage.getItem(LS_LANG_KEY) && localStorage.getItem(LS_LANG_KEY) !== "en") return true;
+    const _storedLang = localStorage.getItem(LS_LANG_KEY);
+    if (_storedLang && _storedLang !== detectBrowserLang()) return true;
     if (localStorage.getItem(LS_THEME_KEY) === "dark") return true;
     if (localStorage.getItem(LS_TIPS_KEY) === "off") return true;
     if (localStorage.getItem(LS_TENSION_UNIT_KEY) === "kgf") return true;
@@ -40663,7 +40712,7 @@ async function executeFactoryReset(selectedIds, isFullReset) {
       cTen.value = "1140";
       if (typeof syncTargetTensionEverywhere === "function") syncTargetTensionEverywhere(1140, "settings");
     }
-    setLang("en", false);
+    setLang(detectBrowserLang(), false);
   }
 
   if (isFullReset) {
@@ -40714,6 +40763,9 @@ async function executeFactoryReset(selectedIds, isFullReset) {
   updateInventoryBtnLabel();
   if (typeof renderRimHubStockBadges === "function") renderRimHubStockBadges();
   updatePinButtons();
+  if ((has("session") || has("toolbox") || has("settings") || isFullReset) && typeof pushMainCalcStateToPopout === "function" && typeof _getLivePopoutCount === "function" && _getLivePopoutCount() > 0) {
+    pushMainCalcStateToPopout(has("session") || has("toolbox") || isFullReset);
+  }
 
   showToast(isFullReset ? t("fr_toast_done_all") : t("fr_toast_done_part").replace("{0}", String(selectedIds.length)), "ok");
 }
@@ -41234,8 +41286,11 @@ function updateTbReverseErd() {
     // Use pure hub flange distances + Reverse ERD's own offset (never leak old main-form rim offset/washer/drillPattern!)
     let wlEff = ctx.wl, wrEff = ctx.wr;
     if (revOff > 0) {
-      if (_tbState.revOffDir === "Nach Links") { wlEff -= revOff; wrEff += revOff; }
-      else if (_tbState.revOffDir === "Nach Rechts") { wlEff += revOff; wrEff -= revOff; }
+      const effRevDir = (_tbState.revOffDir === "Nach Links" || _tbState.revOffDir === "Nach Rechts")
+        ? _tbState.revOffDir
+        : (ctx.c5 === "Vorderrad" ? "Nach Rechts" : "Nach Links");
+      if (effRevDir === "Nach Links") { wlEff -= revOff; wrEff += revOff; }
+      else if (effRevDir === "Nach Rechts") { wlEff += revOff; wrEff -= revOff; }
     }
     if (wlEff > 0.5 && wrEff > 0.5) {
       const pureP = { ...ctx.p, aa22: wlEff, ab22: wrEff, washerAdd: 0, drillPattern: "std" };
@@ -43210,7 +43265,11 @@ function handleImportTmCsv(event) {
           targetIdx = parseInt(cols[0], 10) - 1;
           const rawL5 = cleanRaw(cols[1]), kgL5 = parseFloat(cleanPos(cols[2]));
           const rawR5 = cleanRaw(cols[3]), kgR5 = parseFloat(cleanPos(cols[4]));
-          const looksPair5 = (Number.isFinite(kgL5) && kgL5 >= 25) || (Number.isFinite(kgR5) && kgR5 >= 25);
+          const vL5 = parseFloat(rawL5), vR5 = parseFloat(rawR5);
+          const hdrPair5 = hasHeader && hdrCols.length >= 5 && (/(?:kgf|kg\b)/i.test(String(hdrCols[2] || "")) || /(?:kgf|kg\b)/i.test(String(hdrCols[4] || "")));
+          const hdrIsLR5 = hasHeader && hdrCols.length >= 3 && /(?:^|\b)(?:r|right|rechts|прав)/i.test(String(hdrCols[2] || "")) && !/(?:kgf|kg\b)/i.test(String(hdrCols[2] || ""));
+          const isPairNum5 = (rv, kv) => Number.isFinite(rv) && Number.isFinite(kv) && kv >= 25 && kv <= 350 && (rv < 12 || (rv < 80 && kv > rv * 1.4));
+          const looksPair5 = !hdrIsLR5 && (hdrPair5 || isPairNum5(vL5, kgL5) || isPairNum5(vR5, kgR5));
           if (looksPair5 && _tbState.tmMode === "kgf") {
             lVal = Number.isFinite(kgL5) ? cleanPos(cols[2]) : "";
             rVal = Number.isFinite(kgR5) ? cleanPos(cols[4]) : "";
@@ -47040,9 +47099,12 @@ function updateTbDishHelper() {
   document.querySelectorAll("#tb_dish_pills .old-pill").forEach(b => {
     b.classList.toggle("active", Math.abs(parseFloat(b.getAttribute("data-v")) - rawVal) < 0.01);
   });
-  const pitch = parseDecNum(_tbState.dishPitch) || 0.454;
-  const angL = parseDecNum(_tbState.dishAngL) || 6.5;
-  const angR = parseDecNum(_tbState.dishAngR) || 4.5;
+  const _pitchRaw = parseDecNum(_tbState.dishPitch);
+  const pitch = (!isNaN(_pitchRaw) && _pitchRaw > 0) ? Math.max(0.1, _pitchRaw) : 0.454;
+  const _angLRaw = parseDecNum(_tbState.dishAngL);
+  const _angRRaw = parseDecNum(_tbState.dishAngR);
+  const angL = (!isNaN(_angLRaw) && _angLRaw > 0) ? Math.max(0.5, Math.min(45, _angLRaw)) : 6.5;
+  const angR = (!isNaN(_angRRaw) && _angRRaw > 0) ? Math.max(0.5, Math.min(45, _angRRaw)) : 4.5;
   const toLeft = (_tbState.dishDir === "Nach Links");
   if (svgHost) svgHost.innerHTML = buildDishCorrectionSvg(shift > 0 ? shift : 1.0, toLeft);
   if (shift <= 0) { host.innerHTML = ""; return; }
@@ -49886,6 +49948,7 @@ function _buildPopoutTransferPayload(fromRole, forceActive = false) {
     v: 1,
     ts: Date.now(),
     from: fromRole || "main",
+    lang: currentLang,
     passive: (!forceActive && fromRole === "popout" && !_popoutDidMutateCalc && typeof _isPassiveNonCalcPopout === "function") ? _isPassiveNonCalcPopout() : false,
     activeSlot: activeWheelSlot || (hasHR ? "HR" : (hasVR ? "VR" : tmSlotFallback)),
     activeProjectId: (typeof _activeProjectId !== "undefined") ? _activeProjectId : null,
@@ -49910,6 +49973,10 @@ function _buildPopoutTransferPayload(fromRole, forceActive = false) {
 
 function _applyPopoutTransferPayload(payload) {
   if (!payload || payload.v !== 1) return false;
+  const _isPopCtx = document.body.classList.contains("popout-mode") || !!(window.location.hash && window.location.hash.startsWith("#popout="));
+  if (_isPopCtx && payload.from === "main" && payload.lang && I18N[payload.lang] && payload.lang !== currentLang) {
+    setLang(payload.lang, false);
+  }
   wheelsetSlots = {
     VR: payload.VR ? JSON.parse(JSON.stringify(payload.VR)) : null,
     HR: payload.HR ? JSON.parse(JSON.stringify(payload.HR)) : null
@@ -49967,10 +50034,11 @@ function restorePopoutTransferState() {
   } catch (e) { return false; }
 }
 
-function pushMainCalcStateToPopout() {
+function pushMainCalcStateToPopout(forceReset = false) {
   if (document.body.classList.contains("popout-mode")) return;
   try {
     const payload = _buildPopoutTransferPayload("main");
+    if (forceReset) payload.forceReset = true;
     localStorage.setItem(LS_POPOUT_STATE_KEY, JSON.stringify(payload));
     localStorage.setItem(LS_POPOUT_SYNC_KEY, JSON.stringify(payload));
   } catch (e) {}
@@ -50316,8 +50384,10 @@ window.addEventListener("storage", function(ev) {
       applyTheme(ev.newValue === "dark", false);
       return;
     }
-    if (ev.key === LS_LANG_KEY && document.body.classList.contains("popout-mode") && ev.newValue && I18N[ev.newValue]) {
-      setLang(ev.newValue, false);
+    if (ev.key === LS_LANG_KEY && document.body.classList.contains("popout-mode")) {
+      const _syncLang = (ev.newValue && I18N[ev.newValue]) ? ev.newValue : detectBrowserLang();
+      if (!_syncLang || !I18N[_syncLang]) return;
+      setLang(_syncLang, false);
       const _lSpec = (_modalHeaderCfg && _modalHeaderCfg.popout) ? String(_modalHeaderCfg.popout) : "";
       if (_lSpec) {
         openModalBySpec(_lSpec);
@@ -50333,15 +50403,19 @@ window.addEventListener("storage", function(ev) {
       if (pl && pl.v === 1) {
         if (document.body.classList.contains("popout-mode") && pl.from === "main") {
           const _prevSlotPop = activeWheelSlot;
+          const _prevLangPop = currentLang;
           const _popSpecPre = (_modalHeaderCfg && _modalHeaderCfg.popout) ? String(_modalHeaderCfg.popout) : "";
-          const _savedOrdPop = (_popSpecPre === "order" && typeof _orderState === "object")
+          const _savedOrdPop = (!pl.forceReset && _popSpecPre === "order" && typeof _orderState === "object")
             ? { scope: _orderState.scope, addSpares: _orderState.addSpares, costOpen: _orderState.costOpen, pRimF: _orderState.pRimF, pRimR: _orderState.pRimR, pHubF: _orderState.pHubF, pHubR: _orderState.pHubR, pSpoke: _orderState.pSpoke, pNipple: _orderState.pNipple, pMisc: _orderState.pMisc, pLabor: _orderState.pLabor }
             : null;
           const _tmActiveNow = (typeof isTmMapActive === "function" && isTmMapActive());
-          const _keepLocalTm = _tmActiveNow && typeof _tbState === "object" && (_tbState.tmLinkWheel === false || (typeof hasTensionMapValues === "function" && hasTensionMapValues(_tbState)));
+          const _keepLocalTm = !pl.forceReset && _tmActiveNow && typeof _tbState === "object" && (_tbState.tmLinkWheel === false || (typeof hasTensionMapValues === "function" && hasTensionMapValues(_tbState)));
           const _localTmSnap = _keepLocalTm && typeof captureActiveTensionMapSnapshot === "function" ? captureActiveTensionMapSnapshot() : null;
           const _localTmLink = (typeof _tbState === "object") ? _tbState.tmLinkWheel : true;
           _applyPopoutTransferPayload(pl);
+          if (pl.forceReset && typeof _tbState === "object" && !pl.rawTm && !pl.tmVR && !pl.tmHR) {
+            _tbState.tmL = []; _tbState.tmR = []; _tbState.tmBeforeL = []; _tbState.tmBeforeR = []; _tbState.tmBeforeMeta = null; _tbState.tmLatMm = ""; _tbState.tmRadMm = "";
+          }
           if (_savedOrdPop && typeof _orderState === "object") {
             Object.assign(_orderState, _savedOrdPop);
           }
@@ -50390,6 +50464,12 @@ window.addEventListener("storage", function(ev) {
             if (_ob && typeof renderOrderModalBody === "function") renderOrderModalBody(_ob);
           } else if (_popSpec === "cross") {
             if (typeof openCrossCompareModal === "function") openCrossCompareModal();
+          }
+          if (currentLang !== _prevLangPop) {
+            const _tElP = document.getElementById("modal_title");
+            if (_tElP && _tElP.textContent) document.title = _tElP.textContent + " — ProXend";
+            const _dkBtnP = document.getElementById("btn_modal_dock");
+            if (_dkBtnP) { _dkBtnP.textContent = t("modal_dock_btn"); _dkBtnP.title = t("modal_dock_tip"); }
           }
         } else if (!document.body.classList.contains("popout-mode") && pl.from !== "main") {
           receivePopoutCalcSync(pl);
@@ -50517,7 +50597,7 @@ window.addEventListener("storage", function(ev) {
         _tbState.tmLimUnit = "N";
         _tbState.tmLimSource = "unverified";
         _tbState.tmLimDoc = "";
-        if (typeof getTmDefaultGaugeLabel === "function") _tbState.tmGaugeInfo = getTmDefaultGaugeLabel(_tbState.tmMode || "ztto");
+        if (typeof getTmDefaultGaugeLabel === "function") _tbState.tmGaugeInfo = getTmDefaultGaugeLabel(_tbState.tmMode || "tm1");
       }
       if (typeof isTmMapActive === "function" && isTmMapActive() && typeof renderTbTensionMap === "function") renderTbTensionMap();
     } else if (ev.key === LS_APP_SETTINGS_KEY) {
@@ -50535,8 +50615,9 @@ window.addEventListener("storage", function(ev) {
       if (typeof loadPrintCfg === "function") loadPrintCfg();
     } else if (ev.key === LS_TIPS_KEY && document.body.classList.contains("popout-mode")) {
       if (typeof applyTips === "function") applyTips(ev.newValue !== "off", false);
-    } else if (ev.key === LS_TENSION_UNIT_KEY && (ev.newValue === "N" || ev.newValue === "kgf")) {
-      if (typeof applyTensionUnitUI === "function") applyTensionUnitUI(ev.newValue, true, false);
+    } else if (ev.key === LS_TENSION_UNIT_KEY) {
+      const _syncUnit = (ev.newValue === "kgf") ? "kgf" : "N";
+      if (typeof applyTensionUnitUI === "function") applyTensionUnitUI(_syncUnit, true, false);
       if (typeof recalc === "function") recalc();
       if (document.body.classList.contains("popout-mode")) {
         const _uSpec = (_modalHeaderCfg && _modalHeaderCfg.popout) ? String(_modalHeaderCfg.popout) : "";
@@ -50679,4 +50760,4 @@ window.onload = initApp;
 </script>
 </body>
 </html>
-<!-- ProXend v2.67 -->
+<!-- ProXend v2.67 final -->
