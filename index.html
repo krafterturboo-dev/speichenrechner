@@ -11100,7 +11100,7 @@
     <tr>
       <td class="lbl has-tip"><span data-i18n="lbl_model">Modell</span><span class="tip-box" data-i18n="tip_model_search">Schnellsuche, freie Werte-Bearbeitung &amp; Eigene Datenbank:
 • Schnellsuche (🔍): Tippe direkt Marke oder Modell (für Felge, Nabe, Speiche &amp; Nippel) — Größe/Laufrad werden automatisch passend gesetzt.
-• Freie Bearbeitung: Katalogwerte (ERD, Offset, Stagger, Teilkreis, Flanschabstand) können nach Auswahl direkt überschrieben werden (orange markiert; „↺“ setzt zurück, „💾“ speichert als eigenes Modell).
+• Freie Bearbeitung &amp; Direkteingabe: ERD, Offset, Stagger, Teilkreis &amp; Flanschabstand können jederzeit direkt eingetippt werden (springt automatisch auf „Manuelle Eingabe“; gewählte Katalogwerte werden orange markiert — „↺“ setzt zurück, „💾“ speichert als eigenes Modell).
 • Favoriten (☆/★) &amp; Eigene Datenbank: Mit „☆“ oben anheften oder über „⋯ Mehr → Backup exportieren / importieren“ komplett sichern.</span></td>
       <td colspan="2" class="val" id="td_c12">
         <div class="cell-flex">
@@ -11124,9 +11124,9 @@
 
 Hinweis zur Datenbank:
 Die ERD-Werte in unserer Datenbank sind offizielle Herstellerangaben, die je nach Marke unterschiedlich gemessen sein können (z. B. geben Giant, Mavic oder OEM-Felgen oft den reinen Nippelsitz ohne +3 mm an). Es wird daher empfohlen, den ERD immer selbst zu messen (Messgerät SON: Nippelsitz + 3 mm).</span></td>
-      <td colspan="2" class="val val-ro" id="td_c13">
+      <td colspan="2" class="val" id="td_c13">
         <div class="cell-flex">
-          <input type="number" step="0.1" min="0" id="c13" readonly oninput="onRimGeoInput()">
+          <input type="number" step="0.1" min="0" id="c13" oninput="onRimGeoInput()">
           <span id="oem_erd_badge" class="oem-erd-badge" data-i18n="badge_oem_erd" title="OEM-Hersteller geben ERD teils ohne +3 mm an — bitte nachmessen!">⚠ OEM</span>
           <button type="button" id="btn_erd_help" class="inline-btn inline-btn-erd" onclick="openErdHelper()" title="ERD-Messhilfe (SON / 2-Speichen)">📏</button>
         </div>
@@ -11137,8 +11137,8 @@ Die ERD-Werte in unserer Datenbank sind offizielle Herstellerangaben, die je nac
 Sobald Offset > 0 eingetragen wird, wählt das Programm automatisch die Standard-Richtung:
 • Hinterrad: „Nach Links“ (lange/flache Felgenseite zeigt nach rechts zum Antrieb).
 • Vorderrad (Disc): „Nach Rechts“ (lange/flache Felgenseite zeigt nach links zur Bremsscheibe).</span></td>
-      <td colspan="2" class="val val-ro" id="td_c14">
-        <input type="number" step="0.1" min="0" id="c14" value="" placeholder="-" readonly oninput="onOffsetInput()">
+      <td colspan="2" class="val" id="td_c14">
+        <input type="number" step="0.1" min="0" id="c14" value="" placeholder="-" oninput="onOffsetInput()">
       </td>
     </tr>
     <tr>
@@ -11157,8 +11157,8 @@ Sobald Offset > 0 eingetragen wird, wählt das Programm automatisch die Standard
     <tr>
       <td class="lbl has-tip"><span data-i18n="lbl_stagger">Lochversatz L↔R (Stagger)</span><span class="tip-box" data-i18n="tip_stagger">Speichenloch-Stagger (Zickzack-Bohrung): Gesamtabstand (Mitte-zu-Mitte in mm) zwischen linker und rechter Speichenloch-Reihe bei breiten Felgen (z. B. Fatbike, Cargo, breite MTB-Felgen). Bei mittig gebohrten Felgen = 0.
 Im Unterschied zum einseitigen Offset rücken beim Stagger beide Lochreihen um jeweils ½ Stagger näher an die Nabenflansche.</span></td>
-      <td colspan="2" class="val val-ro" id="td_c14b">
-        <input type="number" step="0.1" min="0" id="c14b" value="" placeholder="-" readonly oninput="recalc()">
+      <td colspan="2" class="val" id="td_c14b">
+        <input type="number" step="0.1" min="0" id="c14b" value="" placeholder="-" oninput="onRimGeoInput()">
       </td>
     </tr>
     <tr>
@@ -11210,7 +11210,7 @@ Im Unterschied zum einseitigen Offset rücken beim Stagger beide Lochreihen um j
     <tr>
       <td class="lbl has-tip"><span data-i18n="lbl_model">Modell</span><span class="tip-box" data-i18n="tip_model_search">Schnellsuche, freie Werte-Bearbeitung &amp; Eigene Datenbank:
 • Schnellsuche (🔍): Tippe direkt Marke oder Modell (für Felge, Nabe, Speiche &amp; Nippel) — Größe/Laufrad werden automatisch passend gesetzt.
-• Freie Bearbeitung: Katalogwerte (ERD, Offset, Stagger, Teilkreis, Flanschabstand) können nach Auswahl direkt überschrieben werden (orange markiert; „↺“ setzt zurück, „💾“ speichert als eigenes Modell).
+• Freie Bearbeitung &amp; Direkteingabe: ERD, Offset, Stagger, Teilkreis &amp; Flanschabstand können jederzeit direkt eingetippt werden (springt automatisch auf „Manuelle Eingabe“; gewählte Katalogwerte werden orange markiert — „↺“ setzt zurück, „💾“ speichert als eigenes Modell).
 • Favoriten (☆/★) &amp; Eigene Datenbank: Mit „☆“ oben anheften oder über „⋯ Mehr → Backup exportieren / importieren“ komplett sichern.</span></td>
       <td colspan="2" class="val" id="td_c19">
         <div class="cell-flex">
@@ -11234,18 +11234,18 @@ Im Unterschied zum einseitigen Offset rücken beim Stagger beide Lochreihen um j
     </tr>
     <tr>
       <td class="lbl has-tip"><span data-i18n="lbl_pcd">Teilkreis</span><span class="tip-box" data-i18n="tip_pcd">Lochkreisdurchmesser (PCD): Der exakte Durchmesser von der Mitte eines Speichenlochs zum gegenüberliegenden Loch am Nabenflansch.</span></td>
-      <td class="val val-ro" id="td_c21"><input type="number" step="0.1" min="0" id="c21" readonly oninput="recalc()"></td>
-      <td class="val val-ro" id="td_d21"><input type="number" step="0.1" min="0" id="d21" readonly oninput="recalc()"></td>
+      <td class="val" id="td_c21"><input type="number" step="0.1" min="0" id="c21" oninput="onHubGeoInput()"></td>
+      <td class="val" id="td_d21"><input type="number" step="0.1" min="0" id="d21" oninput="onHubGeoInput()"></td>
     </tr>
     <tr>
       <td class="lbl has-tip"><div class="lbl-flex"><span data-i18n="lbl_flange">Flanschabstand</span><button type="button" id="btn_hub_help" class="lbl-mini-btn" onclick="event.stopPropagation();openHubMeasureHelper()" title="Naben-Messhilfe (OLD / A / B / T)">📏</button></div><span class="tip-box" data-i18n="tip_flange">Mitte-Flansch-Abstand: Die Distanz von der absoluten Einbaumitte der Nabe bis zum linken bzw. rechten Flansch.</span></td>
-      <td class="val val-ro" id="td_c22"><input type="number" step="0.1" min="0" id="c22" readonly oninput="recalc()"></td>
-      <td class="val val-ro" id="td_d22"><input type="number" step="0.1" min="0" id="d22" readonly oninput="recalc()"></td>
+      <td class="val" id="td_c22"><input type="number" step="0.1" min="0" id="c22" oninput="onHubGeoInput()"></td>
+      <td class="val" id="td_d22"><input type="number" step="0.1" min="0" id="d22" oninput="onHubGeoInput()"></td>
     </tr>
     <tr>
       <td class="lbl has-tip"><span id="lbl_row23">Spoke Hole Ø</span><span id="tip_row23" class="tip-box">Spoke Hole Ø: Diameter of the spoke holes in the hub flange (typically 2.4 to 2.6 mm; dynamo and heavy-duty e-bike/cargo hubs often 2.8 to 3.0 mm).</span></td>
-      <td class="val val-ro" id="td_c23"><input type="number" step="0.1" min="0" id="c23" readonly oninput="recalc()" onchange="onSpokeHoleChange('L')"></td>
-      <td class="val val-ro" id="td_d23"><input type="number" step="0.1" min="0" id="d23" readonly oninput="recalc()"></td>
+      <td class="val" id="td_c23"><input type="number" step="0.1" min="0" id="c23" oninput="onHubGeoInput()" onchange="onSpokeHoleChange('L')"></td>
+      <td class="val" id="td_d23"><input type="number" step="0.1" min="0" id="d23" oninput="onHubGeoInput()"></td>
     </tr>
     <tr id="row_flange_thick">
       <td class="lbl has-tip"><span data-i18n="lbl_flange_thick">Flanschdicke (optional)</span><span class="tip-box" data-i18n="tip_flange_thick">Flanschdicke in mm (nur J-Bend, Standard - = Katalog-Standard ~3 mm):
@@ -11578,7 +11578,7 @@ const I18N = {
     "sec_rim": "FELGE",
     "lbl_brand": "Marke",
     "lbl_model": "Modell",
-    "tip_model_search": "Schnellsuche, freie Werte-Bearbeitung & Eigene Datenbank:\n• Schnellsuche (🔍): Tippe direkt Marke oder Modell (für Felge, Nabe, Speiche & Nippel) — Größe/Laufrad werden automatisch passend gesetzt.\n• Freie Bearbeitung: Katalogwerte (ERD, Offset, Stagger, Teilkreis, Flanschabstand) können nach Auswahl direkt überschrieben werden (orange markiert; „↺“ setzt zurück, „💾“ speichert als eigenes Modell).\n• Favoriten (☆/★) & Eigene Datenbank: Mit „☆“ oben anheften oder über „⋯ Mehr → Backup exportieren / importieren“ komplett sichern.",
+    "tip_model_search": "Schnellsuche, freie Werte-Bearbeitung & Eigene Datenbank:\n• Schnellsuche (🔍): Tippe direkt Marke oder Modell (für Felge, Nabe, Speiche & Nippel) — Größe/Laufrad werden automatisch passend gesetzt.\n• Freie Bearbeitung & Direkteingabe: ERD, Offset, Stagger, Teilkreis & Flanschabstand können jederzeit direkt eingetippt werden (springt automatisch auf „Manuelle Eingabe“; gewählte Katalogwerte werden orange markiert — „↺“ setzt zurück, „💾“ speichert als eigenes Modell).\n• Favoriten (☆/★) & Eigene Datenbank: Mit „☆“ oben anheften oder über „⋯ Mehr → Backup exportieren / importieren“ komplett sichern.",
     "btn_save_item": "💾 In Eigene Datenbank speichern",
     "opt_add_custom_model": "+ Neues Modell eintragen & rechts speichern...",
     "lbl_erd": "ERD",
@@ -13630,7 +13630,7 @@ const I18N = {
     "sec_rim": "RIM",
     "lbl_brand": "Brand",
     "lbl_model": "Model",
-    "tip_model_search": "Quick Search, Free Editing & Custom Database:\n• Quick Search (🔍): Type any brand or model (for rims, hubs, spokes & nipples) — wheel type & size are auto-adjusted.\n• Free Editing: Catalog geometry (ERD, Offset, Stagger, PCD, Flange distance) can be freely edited right after selection (highlighted amber; click '↺' to restore or '💾' to save as custom model).\n• Favorites (☆/★) & Custom DB: Pin favorites with '☆' or back up everything via '⋯ More → Export / Import Backup'.",
+    "tip_model_search": "Quick Search, Free Editing & Custom Database:\n• Quick Search (🔍): Type any brand or model (for rims, hubs, spokes & nipples) — wheel type & size are auto-adjusted.\n• Free Editing & Direct Input: ERD, Offset, Stagger, PCD & Flange distances can be typed directly at any time (auto-switches to 'Manual Entry'; edited catalog values highlight amber — click '↺' to restore or '💾' to save as custom model).\n• Favorites (☆/★) & Custom DB: Pin favorites with '☆' or back up everything via '⋯ More → Export / Import Backup'.",
     "btn_save_item": "💾 Save to Custom DB",
     "opt_add_custom_model": "+ Enter new model & save on the right...",
     "lbl_erd": "ERD",
@@ -15682,7 +15682,7 @@ const I18N = {
     "sec_rim": "ОБІД",
     "lbl_brand": "Бренд",
     "lbl_model": "Модель",
-    "tip_model_search": "Швидкий пошук, вільне редагування та Власна база:\n• Швидкий пошук (🔍): Вводьте бренд або модель (для ободів, втулок, спиць і ніпелів) — тип колеса та розмір підставляться автоматично.\n• Вільне редагування: Каталожні значення (ERD, Offset, Stagger, PCD, фланці) можна редагувати одразу після вибору (підсвічуються помаранчевим; «↺» скидає до каталогу, «💾» зберігає як власну модель).\n• Обране (☆/★) та Власна база: Закріплюйте «☆» або робіть резервну копію через «⋯ Ще → Експорт / Імпорт бекапу».",
+    "tip_model_search": "Швидкий пошук, вільне редагування та Власна база:\n• Швидкий пошук (🔍): Вводьте бренд або модель (для ободів, втулок, спиць і ніпелів) — тип колеса та розмір підставляться автоматично.\n• Вільне редагування та прямий ввід: ERD, Offset, Stagger, PCD і фланці можна вводити напряму в будь-який момент (автоперехід на «Ручне введення»; змінені каталожні значення підсвічуються помаранчевим — «↺» скидає до каталогу, «💾» зберігає як власну модель).\n• Обране (☆/★) та Власна база: Закріплюйте «☆» або робіть резервну копію через «⋯ Ще → Експорт / Імпорт бекапу».",
     "btn_save_item": "💾 Зберегти у власну базу",
     "opt_add_custom_model": "+ Ввести нову модель та зберегти праворуч...",
     "lbl_erd": "ERD",
@@ -17741,7 +17741,7 @@ const LS_PRESETS_KEY = "proxend_presets_v1";
 
 function hasSlotContent(snap) {
   if (!snap) return false;
-  return !!(snap.c7 || snap.c8 || snap.c11 || snap.c13 || snap.c18 || snap.c21 || snap.c28 || snap.c34);
+  return !!(snap.c7 || snap.c8 || snap.c11 || snap.c13 || snap.c14 || snap.c14b || snap.c18 || snap.c21 || snap.d21 || snap.c22 || snap.d22 || snap.c23 || snap.d23 || snap.c23b || snap.d23b || snap.c28 || snap.c34);
 }
 
 function getMaxCrossings(nSide) {
@@ -19864,6 +19864,7 @@ function updateRow23UI() {
 
 let _lastFlangeThickAutoL = "";
 function onFlangeThickInput(side) {
+  ensureManualHubOnInput();
   if (side === "L") {
     const vL = document.getElementById("c23b").value;
     const dEl = document.getElementById("d23b");
@@ -20360,6 +20361,9 @@ function onRimModelChange() {
   const isManualEntry = (brand === "Manuelle Eingabe" || (brand === "Eigene Datenbank" && model === "+ Neues Modell hinzufügen..."));
 
   if (isManualEntry) {
+    if (brand === "Manuelle Eingabe" && model !== "(Bitte Werte unten eintragen)") {
+      document.getElementById("c12").value = "(Bitte Werte unten eintragen)";
+    }
     if (!lastRimManual) {
       c13.value = "";
       c14.value = "";
@@ -20414,12 +20418,12 @@ function onRimModelChange() {
       c13.value = "";
       c14.value = "";
       c14b.value = "";
-      c13.readOnly = true;
-      c14.readOnly = true;
-      c14b.readOnly = true;
-      td13.classList.add("val-ro");
-      td14.classList.add("val-ro");
-      td14b.classList.add("val-ro");
+      c13.readOnly = false;
+      c14.readOnly = false;
+      c14b.readOnly = false;
+      td13.classList.remove("val-ro");
+      td14.classList.remove("val-ro");
+      td14b.classList.remove("val-ro");
       document.getElementById("c15").value = "Symmetrisch";
   if (document.getElementById("c15b")) document.getElementById("c15b").value = "std";
   if (document.getElementById("c15c")) document.getElementById("c15c").value = "18";
@@ -20435,17 +20439,90 @@ function onRimModelChange() {
   recalc();
 }
 
+function ensureManualRimOnInput() {
+  const c11 = document.getElementById("c11");
+  const c12 = document.getElementById("c12");
+  if (!c11 || !c12) return;
+  const brand = c11.value;
+  const model = c12.value;
+  const isManual = ((brand === "Manuelle Eingabe" && model === "(Bitte Werte unten eintragen)") || (brand === "Eigene Datenbank" && model === "+ Neues Modell hinzufügen..."));
+  if (isManual) return;
+  const hasCatalog = !!(brand && model && model !== "- Keine passenden Modelle -" && findRimByContext(brand, model));
+  if (hasCatalog) return;
+  const hasAnyVal = ["c13", "c14", "c14b"].some(id => {
+    const el = document.getElementById(id);
+    return el && el.value.trim() !== "";
+  });
+  if (!hasAnyVal) return;
+  editingCustomRim = null;
+  _erdBakedWasherSig = "";
+  c11.value = "Manuelle Eingabe";
+  populateSelect("c12", getFilteredRims(), "opt_choose", "rims");
+  c12.value = "(Bitte Werte unten eintragen)";
+  lastRimManual = true;
+  clearSearch("rim");
+  const btnSave = document.getElementById("btn_save_rim");
+  const btnDel = document.getElementById("btn_del_rim");
+  const btnEdit = document.getElementById("btn_edit_rim");
+  const noteRow = document.getElementById("row_rim_note");
+  if (btnSave) btnSave.style.display = "inline-block";
+  if (btnDel) btnDel.style.display = "none";
+  if (btnEdit) btnEdit.style.display = "none";
+  if (noteRow) noteRow.style.display = "none";
+  updatePinButtons();
+}
+
+function ensureManualHubOnInput() {
+  const c18 = document.getElementById("c18");
+  const c19 = document.getElementById("c19");
+  if (!c18 || !c19) return;
+  const brand = c18.value;
+  const model = c19.value;
+  const isManual = ((brand === "Manuelle Eingabe" && model === "(Bitte Werte unten eintragen)") || (brand === "Eigene Datenbank" && model === "+ Neues Modell hinzufügen..."));
+  if (isManual) return;
+  const hasCatalog = !!(brand && model && model !== "- Keine passenden Modelle -" && findHubByContext(brand, model));
+  if (hasCatalog) return;
+  const hasAnyVal = ["c21", "d21", "c22", "d22", "c23", "d23", "c23b", "d23b"].some(id => {
+    const el = document.getElementById(id);
+    return el && el.value.trim() !== "";
+  });
+  if (!hasAnyVal) return;
+  editingCustomHub = null;
+  c18.value = "Manuelle Eingabe";
+  populateSelect("c19", getFilteredHubs(), "opt_choose", "hubs");
+  c19.value = "(Bitte Werte unten eintragen)";
+  lastHubManual = true;
+  clearSearch("hub");
+  const btnSave = document.getElementById("btn_save_hub");
+  const btnDel = document.getElementById("btn_del_hub");
+  const btnEdit = document.getElementById("btn_edit_hub");
+  const noteRow = document.getElementById("row_hub_note");
+  if (btnSave) btnSave.style.display = "inline-block";
+  if (btnDel) btnDel.style.display = "none";
+  if (btnEdit) btnEdit.style.display = "none";
+  if (noteRow) noteRow.style.display = "none";
+  updatePinButtons();
+}
+
 function onRimGeoInput() {
+  ensureManualRimOnInput();
   updateWasherUI();
   recalc();
 }
 
 function onOffsetInput() {
+  ensureManualRimOnInput();
   autoSetOffsetDirection(false);
   recalc();
 }
 
+function onHubGeoInput() {
+  ensureManualHubOnInput();
+  recalc();
+}
+
 function onSpokeHoleChange(side) {
+  ensureManualHubOnInput();
   if (side === "L" && (document.getElementById("c6").value || "J-Bend") !== "Straight-Pull") {
     const vL = document.getElementById("c23").value;
     const d23 = document.getElementById("d23");
@@ -20499,6 +20576,9 @@ function onHubModelChange() {
   const isManualEntry = (brand === "Manuelle Eingabe" || (brand === "Eigene Datenbank" && model === "+ Neues Modell hinzufügen..."));
 
   if (isManualEntry) {
+    if (brand === "Manuelle Eingabe" && model !== "(Bitte Werte unten eintragen)") {
+      document.getElementById("c19").value = "(Bitte Werte unten eintragen)";
+    }
     if (!lastHubManual) {
       ids.forEach(id => { document.getElementById(id).value = ""; });
       if (document.getElementById("c23b")) document.getElementById("c23b").value = "";
@@ -20576,8 +20656,8 @@ function onHubModelChange() {
     } else {
       ids.forEach(id => {
         document.getElementById(id).value = "";
-        document.getElementById(id).readOnly = true;
-        document.getElementById("td_" + id).classList.add("val-ro");
+        document.getElementById(id).readOnly = false;
+        document.getElementById("td_" + id).classList.remove("val-ro");
       });
       if (document.getElementById("c23b")) document.getElementById("c23b").value = "";
       if (document.getElementById("d23b")) document.getElementById("d23b").value = "";
@@ -21447,12 +21527,14 @@ function recalc() {
     const ratioL = Math.round(rawRatioLR * 100);
     const ratioR = Math.round(rawRatioRL * 100);
 
-    const tensionNL = hasTargetN ? Math.round(targetNVal * tensionFactorL) : null;
-    const tensionNR = hasTargetN ? Math.round(targetNVal * tensionFactorR) : null;
+    const exactNLRec = hasTargetN ? (targetNVal * tensionFactorL) : null;
+    const exactNRRec = hasTargetN ? (targetNVal * tensionFactorR) : null;
+    const tensionNL = hasTargetN ? Math.round(exactNLRec) : null;
+    const tensionNR = hasTargetN ? Math.round(exactNRRec) : null;
     const tensionDispL = hasTargetN ? (tensionUnit === "kgf" ? Math.round(targetRaw * tensionFactorL * 10) / 10 : tensionNL) : null;
     const tensionDispR = hasTargetN ? (tensionUnit === "kgf" ? Math.round(targetRaw * tensionFactorR * 10) / 10 : tensionNR) : null;
     const minTensionN = hasTargetN ? Math.min(tensionNL, tensionNR) : null;
-    const minTensionDisp = hasTargetN ? ((tensionUnit === "kgf" ? Math.min(tensionDispL, tensionDispR).toFixed(1) : String(Math.min(tensionDispL, tensionDispR))) + " " + tensionUnit) : "";
+    const minTensionDisp = hasTargetN ? ((tensionUnit === "kgf" ? fmtDec(Math.min(tensionDispL, tensionDispR), 1) : String(Math.min(tensionDispL, tensionDispR))) + " " + tensionUnit) : "";
 
     const hubObj = hubObjLive;
     const discHub = isDiscOrBrakeHub(hubObj, c19, c5, c22, d22);
@@ -21526,7 +21608,7 @@ function recalc() {
     let limEvalRecalc = null;
     if (hasTargetN && typeof evaluateTensionLimitState === "function" && typeof getCockpitRimLimitN === "function" && typeof getCockpitHubLimitN === "function") {
       const strongNRec = Math.max(targetNVal * tensionFactorL, targetNVal * tensionFactorR);
-      const fmtTU = (nV) => (tensionUnit === "kgf") ? ((nV / 9.80665).toFixed(1) + " kgf") : (Math.round(nV) + " N");
+      const fmtTU = (nV) => (tensionUnit === "kgf") ? (fmtDec(nV / 9.80665, 1) + " kgf") : (Math.round(nV) + " N");
       limEvalRecalc = evaluateTensionLimitState(strongNRec, getCockpitRimLimitN(), getCockpitHubLimitN());
       if (limEvalRecalc.overRim && limEvalRecalc.overHub) {
         warnings.push(t("st_warn_both_limit").replace("{0} N", fmtTU(strongNRec)).replace("{0}", fmtTU(strongNRec)).replace("{1} N", fmtTU(limEvalRecalc.rimLimN)).replace("{1}", fmtTU(limEvalRecalc.rimLimN)).replace("{2} N", fmtTU(limEvalRecalc.hubLimN)).replace("{2}", fmtTU(limEvalRecalc.hubLimN)));
@@ -21629,18 +21711,18 @@ function recalc() {
       const pctR = Math.round(tensionFactorR * 100);
       const rLimR = limEvalRecalc ? limEvalRecalc.rimLimN : 99999;
       const hLimR = limEvalRecalc ? limEvalRecalc.hubLimN : 99999;
-      const overErrL = (tensionNL > rLimR + 1) || (tensionNL > hLimR + 1 && Math.round(tensionNL - hLimR) > 80);
-      const overWarnL = !overErrL && (tensionNL > hLimR + 1);
-      const overErrR = (tensionNR > rLimR + 1) || (tensionNR > hLimR + 1 && Math.round(tensionNR - hLimR) > 80);
-      const overWarnR = !overErrR && (tensionNR > hLimR + 1);
+      const overErrL = (exactNLRec > rLimR + 1) || (exactNLRec > hLimR + 1 && Math.round(exactNLRec - hLimR) > 80);
+      const overWarnL = !overErrL && (exactNLRec > hLimR + 1);
+      const overErrR = (exactNRRec > rLimR + 1) || (exactNRRec > hLimR + 1 && Math.round(exactNRRec - hLimR) > 80);
+      const overWarnR = !overErrR && (exactNRRec > hLimR + 1);
       const lowErrL = tensionNL < weakThrRecalc.minErrN;
       const lowWarnL = !lowErrL && tensionNL < weakThrRecalc.minWarnN;
       const lowErrR = tensionNR < weakThrRecalc.minErrN;
       const lowWarnR = !lowErrR && tensionNR < weakThrRecalc.minWarnN;
       const anyFlagL = lowErrL || lowWarnL || overErrL || overWarnL;
       const anyFlagR = lowErrR || lowWarnR || overErrR || overWarnR;
-      const dispStrL = (tensionUnit === "kgf") ? tensionDispL.toFixed(1) : String(tensionDispL);
-      const dispStrR = (tensionUnit === "kgf") ? tensionDispR.toFixed(1) : String(tensionDispR);
+      const dispStrL = (tensionUnit === "kgf") ? fmtDec(tensionDispL, 1) : String(tensionDispL);
+      const dispStrR = (tensionUnit === "kgf") ? fmtDec(tensionDispR, 1) : String(tensionDispR);
       c47El.textContent = pctL + " % · " + dispStrL + " " + tensionUnit + (anyFlagL ? " ⚠" : "");
       d47El.textContent = pctR + " % · " + dispStrR + " " + tensionUnit + (anyFlagR ? " ⚠" : "");
       if (lowErrL || overErrL) c47El.classList.add("res-warn-angle");
@@ -21756,7 +21838,7 @@ function recalc() {
 
 function hasActiveWheelInputs() {
   const g = id => { const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
-  const nonEmptyIds = ["c7","c8","c11","c12","c13","c18","c19","c21","d21","c22","d22","c23","d23","c23b","d23b","c27","d27","c28","d28","c29","d29","c33","d33","c34","d34"];
+  const nonEmptyIds = ["c7","c8","c11","c12","c13","c14","c14b","c18","c19","c21","d21","c22","d22","c23","d23","c23b","d23b","c27","d27","c28","d28","c29","d29","c33","d33","c34","d34"];
   if (nonEmptyIds.some(id => g(id) !== "")) return true;
   if (g("c15b") && g("c15b") !== "std") return true;
   if (g("c35") && g("c35") !== "0") return true;
@@ -21898,8 +21980,8 @@ async function resetAll(skipConfirm = false) {
   ["c13","c14","c14b","c21","d21","c22","d22","c23","d23"].forEach(id => {
     const el = document.getElementById(id);
     el.value = "";
-    el.readOnly = true;
-    document.getElementById("td_" + id).classList.add("val-ro");
+    el.readOnly = false;
+    document.getElementById("td_" + id).classList.remove("val-ro");
   });
   sideLinks.spokes = true;
   sideLinks.cross = true;
@@ -22896,13 +22978,13 @@ function updateErdHelperCalc() {
   if (!box) return;
 
   const addRaw = ((document.getElementById("erd_in_son_add") || {}).value || "").trim();
-  const addNum = addRaw !== "" ? parseFloat(addRaw) : NaN;
+  const addNum = addRaw !== "" ? parseDecNum(addRaw) : NaN;
   document.querySelectorAll("#erd_son_pills .old-pill").forEach(b => {
     const pv = parseFloat(b.getAttribute("data-v"));
     b.classList.toggle("active", !isNaN(addNum) && Math.abs(addNum - pv) < 0.01);
   });
-  const s1Num = parseFloat(((document.getElementById("erd_in_sp1") || {}).value || "").trim());
-  const s2Num = parseFloat(((document.getElementById("erd_in_sp2") || {}).value || "").trim());
+  const s1Num = parseDecNum(((document.getElementById("erd_in_sp1") || {}).value || "").trim());
+  const s2Num = parseDecNum(((document.getElementById("erd_in_sp2") || {}).value || "").trim());
   document.querySelectorAll("#erd_sp_pills .old-pill, #erd_gap_mode_pills .old-pill[data-v]").forEach(b => {
     const pv = parseFloat(b.getAttribute("data-v"));
     b.classList.toggle("active", !isNaN(s1Num) && !isNaN(s2Num) && Math.abs(s1Num - pv) < 0.01 && Math.abs(s2Num - pv) < 0.01);
@@ -23155,7 +23237,7 @@ function buildExportSpecText() {
     const patShort = (snap.c15b && snap.c15b !== "std") ? formatDrillPatternShort(snap.c15b) : "";
     const patStr = patShort ? (" · " + patShort) : "";
     const expUnit = (tensionUnit === "kgf") ? "kgf" : "N";
-    const fmtExpForce = (nVal) => (expUnit === "kgf") ? ((nVal / 9.80665).toFixed(1) + " kgf") : (Math.round(nVal) + " N");
+    const fmtExpForce = (nVal) => (expUnit === "kgf") ? (fmtDec(nVal / 9.80665, 1) + " kgf") : (Math.round(nVal) + " N");
     const tensStr = (st.targetN && st.targetN > 0)
       ? ("L " + fmtExpForce(st.targetN * st.tensionFactorL) + " (" + Math.round(st.tensionFactorL * 100) + "%) / R " + fmtExpForce(st.targetN * st.tensionFactorR) + " (" + Math.round(st.tensionFactorR * 100) + "%)")
       : ("L " + st.ratioL + "% / R " + st.ratioR + "%");
@@ -25282,7 +25364,7 @@ function evaluateTensionLimitState(strongN, rimLimN, hubLimN, unitOverride) {
   const near = !overRim && !overHub && loadPct > 95;
   const cls = (overRim || hubSevere) ? "err" : ((overHub || near) ? "warn" : "ok");
   const uEff = (unitOverride === "kgf" || unitOverride === "N") ? unitOverride : (typeof tensionUnit === "string" ? tensionUnit : "N");
-  const fmtF = (nV) => (uEff === "kgf") ? ((nV / 9.80665).toFixed(1) + " kgf") : (Math.round(nV) + " N");
+  const fmtF = (nV) => (uEff === "kgf") ? (fmtDec(nV / 9.80665, 1) + " kgf") : (Math.round(nV) + " N");
   const repU = (s, idx, nV) => {
     const valStr = fmtF(nV);
     return s.replace("{" + idx + "} N", valStr).replace("{" + idx + "}", valStr);
@@ -25337,12 +25419,12 @@ function syncRimLimitEverywhere(limNVal, source) {
     : rounded;
   if (typeof _tbState === "object") {
     _tbState.corLimit = rounded;
-    if (source === "tm" || (_tmLinkedLim && !_preserveVerifiedTm)) {
-      _tbState.tmLimitN = (source === "tm") ? rounded : _tmSysRounded;
-      if (source !== "tm" && !_preserveAsymTm) {
-        _tbState.tmLimNL = _tmSysRounded;
-        _tbState.tmLimNR = _tmSysRounded;
-      }
+    if (source === "tm") {
+      _tbState.tmLimitN = rounded;
+    } else if (_tmLinkedLim && !_preserveVerifiedTm && !_preserveAsymTm) {
+      _tbState.tmLimitN = _tmSysRounded;
+      _tbState.tmLimNL = _tmSysRounded;
+      _tbState.tmLimNR = _tmSysRounded;
     }
   }
   if (source !== "cockpit") {
@@ -25384,12 +25466,10 @@ function syncHubLimitEverywhere(limNVal, source) {
   const _tmSysRounded = (typeof getCockpitRimLimitN === "function")
     ? String(Math.round(Math.min(num, getCockpitRimLimitN())))
     : rounded;
-  if (typeof _tbState === "object" && _tmLinkedLim && !_preserveVerifiedTm) {
+  if (typeof _tbState === "object" && _tmLinkedLim && !_preserveVerifiedTm && !_preserveAsymTm) {
     _tbState.tmLimitN = _tmSysRounded;
-    if (!_preserveAsymTm) {
-      _tbState.tmLimNL = _tmSysRounded;
-      _tbState.tmLimNR = _tmSysRounded;
-    }
+    _tbState.tmLimNL = _tmSysRounded;
+    _tbState.tmLimNR = _tmSysRounded;
   }
   if (source !== "cockpit") {
     const ckHubIn = document.getElementById("ck_hub_lim_in");
@@ -25570,7 +25650,7 @@ function applyCockpitOptimalTarget() {
   const sysLimN = getCockpitSystemLimitN();
   const optN = applyAuto95TargetForLimit(sysLimN, { source: "cockpit_opt", recalc: true });
   if (typeof commitCalcHistoryNow === "function") commitCalcHistoryNow();
-  const fmtU = (nV) => (tensionUnit === "kgf") ? ((nV / 9.80665).toFixed(1) + " kgf") : (Math.round(nV) + " N");
+  const fmtU = (nV) => (tensionUnit === "kgf") ? (fmtDec(nV / 9.80665, 1) + " kgf") : (Math.round(nV) + " N");
   showToast(t("ck_opt_tgt_applied").replace("{0} N", fmtU(optN)).replace("{0}", fmtU(optN)).replace("{1} N", fmtU(sysLimN)).replace("{1}", fmtU(sysLimN)), "ok");
 }
 
@@ -25618,7 +25698,7 @@ function buildCockpitSummaryText(st, snap) {
     ? (Math.round(wTot) + " " + _gUCk + (extTxt ? (" (" + extTxt + ")") : ""))
     : ((wRim > 0 || wHub > 0) ? ("~" + fullW + " " + _gUCk + (extTxt ? (" (" + extTxt + ")") : "")) : ("~" + fullW + " " + _gUCk + " (Sp+Nip)"));
   const sumU = (tensionUnit === "kgf") ? "kgf" : "N";
-  const fmtSumT = (nv) => (sumU === "kgf") ? ((nv / 9.80665).toFixed(1) + " kgf") : (Math.round(nv) + " N");
+  const fmtSumT = (nv) => (sumU === "kgf") ? (fmtDec(nv / 9.80665, 1) + " kgf") : (Math.round(nv) + " N");
   return slotTag + (c8 ? (' ' + c8 + '"') : "") + " " + totH + "H"
     + " | L: " + st.nL + "×" + lenL + " mm" + (hasTgtSum ? (" (" + fmtSumT(exactNL) + (mL ? (" · " + mL) : "") + ")") : "")
     + " | R: " + st.nR + "×" + lenR + " mm" + (hasTgtSum ? (" (" + fmtSumT(exactNR) + (mR ? (" · " + mR) : "") + ")") : "")
@@ -25977,8 +26057,8 @@ function updateCockpitLiveFields() {
   const exactNR = baseN * st.tensionFactorR;
   const nL = Math.round(exactNL);
   const nR = Math.round(exactNR);
-  const kgfL = (exactNL / 9.80665).toFixed(1);
-  const kgfR = (exactNR / 9.80665).toFixed(1);
+  const kgfL = fmtDec(exactNL / 9.80665, 1);
+  const kgfR = fmtDec(exactNR / 9.80665, 1);
   const strongN = Math.max(exactNL, exactNR);
   const weakN = Math.min(nL, nR);
   const weakPct = Math.min(Math.round(st.tensionFactorL * 100), Math.round(st.tensionFactorR * 100));
@@ -26007,7 +26087,7 @@ function updateCockpitLiveFields() {
   const limEl = document.getElementById("ck_lim_badge");
   if (limEl) {
     limEl.className = "ck-pill " + (hasLiveTgt ? limEval.cls : "info");
-    limEl.textContent = hasLiveTgt ? limEval.badgeTxt : (tensionUnit === "kgf" ? ("max. " + (limEval.sysLimN / 9.80665).toFixed(1) + " kgf") : ("max. " + Math.round(limEval.sysLimN) + " N"));
+    limEl.textContent = hasLiveTgt ? limEval.badgeTxt : (tensionUnit === "kgf" ? ("max. " + fmtDec(limEval.sysLimN / 9.80665, 1) + " kgf") : ("max. " + Math.round(limEval.sysLimN) + " N"));
   }
   const sPos = hasLiveTgt ? calcCockpitLoadSliderPos(limEval.loadPctExact) : { fillPct: 0, thumbPct: 2 };
   const barFill = document.getElementById("ck_lim_bar_fill");
@@ -26189,8 +26269,8 @@ function buildDishQuickStripMarkup(st) {
   const mR = hasLiveTgtQs ? getCockpitTensioReading(nR, spR, _ckState.tensioMode) : "";
   const maxAng = Math.max(st.angle3DL, st.angle3DR);
   const angCls = maxAng >= 12 ? "err" : (maxAng >= 9 ? "warn" : "ok");
-  const lTxt = hasLiveTgtQs ? (((tensionUnit === "kgf") ? ((exactNL_qs / 9.80665).toFixed(1) + " kgf") : (nL + " N")) + (mL ? (" · " + escapeHtml(mL)) : "")) : "—";
-  const rTxt = hasLiveTgtQs ? (((tensionUnit === "kgf") ? ((exactNR_qs / 9.80665).toFixed(1) + " kgf") : (nR + " N")) + (mR ? (" · " + escapeHtml(mR)) : "")) : "—";
+  const lTxt = hasLiveTgtQs ? (((tensionUnit === "kgf") ? (fmtDec(exactNL_qs / 9.80665, 1) + " kgf") : (nL + " N")) + (mL ? (" · " + escapeHtml(mL)) : "")) : "—";
+  const rTxt = hasLiveTgtQs ? (((tensionUnit === "kgf") ? (fmtDec(exactNR_qs / 9.80665, 1) + " kgf") : (nR + " N")) + (mR ? (" · " + escapeHtml(mR)) : "")) : "—";
   return `<div class="dish-quick-strip no-print-viz">
     <div class="dish-qs-pills">
       <span class="ck-pill ${balCls}">${escapeHtml(t(balKey).replace("{0}", String(weakPct)))}</span>
@@ -26219,8 +26299,8 @@ function buildCockpitMarkup(st, snap, forPrint) {
   const exactNR = baseN * st.tensionFactorR;
   const nL = Math.round(exactNL);
   const nR = Math.round(exactNR);
-  const kgfL = (exactNL / 9.80665).toFixed(1);
-  const kgfR = (exactNR / 9.80665).toFixed(1);
+  const kgfL = fmtDec(exactNL / 9.80665, 1);
+  const kgfR = fmtDec(exactNR / 9.80665, 1);
   const pctL = Math.round(st.tensionFactorL * 100);
   const pctR = Math.round(st.tensionFactorR * 100);
   const weakPct = Math.min(pctL, pctR);
@@ -26526,7 +26606,7 @@ function buildCockpitMarkup(st, snap, forPrint) {
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
         <span${ckId("ck_bal_badge")} class="ck-pill ${balCls}">${escapeHtml(balTxt)}</span>
-        <span${ckId("ck_lim_badge")} class="ck-pill ${limStateCls}">${escapeHtml(hasTgtCk ? limEval.badgeTxt : (snapUnit === "kgf" ? ("max. " + (limEval.sysLimN / 9.80665).toFixed(1) + " kgf") : ("max. " + Math.round(limEval.sysLimN) + " N")))}</span>
+        <span${ckId("ck_lim_badge")} class="ck-pill ${limStateCls}">${escapeHtml(hasTgtCk ? limEval.badgeTxt : (snapUnit === "kgf" ? ("max. " + fmtDec(limEval.sysLimN / 9.80665, 1) + " kgf") : ("max. " + Math.round(limEval.sysLimN) + " N")))}</span>
       </div>
       <div class="ck-lr-row">
         <div class="ck-side-box l">
@@ -26764,7 +26844,7 @@ function captureFormSnapshot() {
     c18: (g("c18") === "Favoriten" && hubObj) ? hubObj.b : g("c18"),
     c19: g("c19"),
     c21: g("c21"), d21: g("d21"), c22: g("c22"), d22: g("d22"), c23: g("c23"), d23: g("d23"),
-    c23b: (g("c23b") === "0" ? "" : g("c23b")), d23b: (g("d23b") === "0" ? "" : g("d23b")),
+    c23b: (g("c23b") === "" || parseFloat(g("c23b")) === 0) ? (hubObj && hubObj.ftl > 0 ? "0" : "") : g("c23b"), d23b: (g("d23b") === "" || parseFloat(g("d23b")) === 0) ? (hubObj && hubObj.ftr > 0 ? "0" : "") : g("d23b"),
     c27: (g("c27") === "Favoriten" && spLObj) ? spLObj.b : g("c27"),
     d27: (g("d27") === "Favoriten" && spRObj) ? spRObj.b : g("d27"),
     c28: g("c28"), d28: g("d28"), c29: g("c29"), d29: g("d29"),
@@ -26815,8 +26895,8 @@ function applyFormSnapshot(snap) {
   ["c13","c14","c14b","c21","d21","c22","d22","c23","d23"].forEach(id => {
     const el = document.getElementById(id);
     el.value = "";
-    el.readOnly = true;
-    document.getElementById("td_" + id).classList.add("val-ro");
+    el.readOnly = false;
+    document.getElementById("td_" + id).classList.remove("val-ro");
   });
   ["btn_save_rim","btn_del_rim","btn_edit_rim","btn_reset_rim","btn_save_hub","btn_del_hub","btn_edit_hub","btn_reset_hub"].forEach(id => {
     const b = document.getElementById(id);
@@ -26906,7 +26986,7 @@ function applyFormSnapshot(snap) {
       rimSel = true;
     }
   }
-  if (!rimSel && (snap.c11 === "Manuelle Eingabe" || snap.c13)) {
+  if (!rimSel && (snap.c11 === "Manuelle Eingabe" || snap.c13 || snap.c14 || snap.c14b)) {
     document.getElementById("c11").value = "Manuelle Eingabe";
     onRimBrandChange();
   }
@@ -26931,7 +27011,7 @@ function applyFormSnapshot(snap) {
       hubSel = true;
     }
   }
-  if (!hubSel && (snap.c18 === "Manuelle Eingabe" || snap.c21)) {
+  if (!hubSel && (snap.c18 === "Manuelle Eingabe" || snap.c21 || snap.d21 || snap.c22 || snap.d22 || snap.c23 || snap.d23 || snap.c23b || snap.d23b)) {
     document.getElementById("c18").value = "Manuelle Eingabe";
     onHubBrandChange();
   }
@@ -26940,8 +27020,8 @@ function applyFormSnapshot(snap) {
   });
   ["c23b","d23b"].forEach(id => {
     const el = document.getElementById(id);
-    if (!el) return;
-    const sv = (snap[id] !== undefined && snap[id] !== null) ? String(snap[id]).trim() : "";
+    if (!el || snap[id] === undefined) return;
+    const sv = (snap[id] !== null) ? String(snap[id]).trim() : "";
     el.value = (sv !== "" && parseFloat(sv) > 0) ? sv : "";
   });
   {
@@ -28312,7 +28392,7 @@ function loadSavedProjectById(id) {
   const _projHasSlotTm = !!((proj.data.tmVR && hasTensionMapValues(proj.data.tmVR)) || (proj.data.tmHR && hasTensionMapValues(proj.data.tmHR)));
   if (_projHasRawTm && typeof _tbState === "object") {
     _tbState.tmLinkWheel = false;
-    _TM_KEYS.forEach(k => { if (proj.data.rawTm[k] !== undefined) _tbState[k] = _cloneTmVal(proj.data.rawTm[k]); });
+    _applyTmSnapToLiveState(proj.data.rawTm, proj.data.rawTm.tmWheelType || slotToOpen);
   } else {
     if (_projHasSlotTm && typeof _tbState === "object") _tbState.tmLinkWheel = true;
     if (typeof loadTensionMapFromSlot === "function") loadTensionMapFromSlot(slotToOpen, _projHasSlotTm);
@@ -29404,7 +29484,7 @@ function updateHubHelperCalc() {
   const btn = document.getElementById("hh_btn_apply");
   if (!box) return;
 
-  const curOldVal = parseFloat(((document.getElementById("hh_old") || {}).value || "").trim());
+  const curOldVal = parseDecNum(((document.getElementById("hh_old") || {}).value || "").trim());
   document.querySelectorAll("#hub_old_pills .old-pill[data-v], #hub_old_extra .old-pill[data-v]").forEach(b => {
     const pVal = parseFloat(b.getAttribute("data-v"));
     b.classList.toggle("active", !isNaN(curOldVal) && Math.abs(curOldVal - pVal) < 0.01);
@@ -29445,11 +29525,11 @@ function updateHubHelperCalc() {
   if (v.needT) parts.push("⚠ " + t("hub_help_need_t"));
   if (v.needD) parts.push("⚠ " + t("hub_help_need_d"));
 
-  const curTVal = parseFloat(((document.getElementById("hh_t") || {}).value || "").trim());
+  const curTVal = parseDecNum(((document.getElementById("hh_t") || {}).value || "").trim());
   document.querySelectorAll("#hh_t_pills_wrap .old-pill[data-tv]").forEach(b => {
     b.classList.toggle("active", !isNaN(curTVal) && Math.abs(curTVal - parseFloat(b.getAttribute("data-tv"))) < 0.02);
   });
-  const curDhVal = parseFloat(((document.getElementById("hh_dhole") || {}).value || "").trim());
+  const curDhVal = parseDecNum(((document.getElementById("hh_dhole") || {}).value || "").trim());
   document.querySelectorAll("#hh_dh_pills .old-pill[data-dhv]").forEach(b => {
     b.classList.toggle("active", !isNaN(curDhVal) && Math.abs(curDhVal - parseFloat(b.getAttribute("data-dhv"))) < 0.02);
   });
@@ -29494,7 +29574,6 @@ function applyHubMeasureHelper() {
     onGeneralChange("c6");
   }
 
-  const c22 = document.getElementById("c22");
   const prevHubGeo = {
     c21: document.getElementById("c21").value,
     d21: document.getElementById("d21").value,
@@ -29505,8 +29584,11 @@ function applyHubMeasureHelper() {
     c23b: document.getElementById("c23b") ? document.getElementById("c23b").value : "",
     d23b: document.getElementById("d23b") ? document.getElementById("d23b").value : ""
   };
-  if (c22.readOnly && (v.wl !== null || v.wr !== null || v.pcdL !== null || v.pcdR !== null || v.dhole !== null || v.offL !== null || v.offR !== null)) {
-    document.getElementById("c18").value = "Manuelle Eingabe";
+  const _c18El = document.getElementById("c18");
+  const _c19El = document.getElementById("c19");
+  const _noHubSelected = !!(_c18El && _c19El) && (!_c18El.value || !_c19El.value || _c19El.value === "- Keine passenden Modelle -");
+  if (_noHubSelected && hasAny) {
+    _c18El.value = "Manuelle Eingabe";
     onHubBrandChange();
     ["c21", "d21", "c22", "d22", "c23", "d23", "c23b", "d23b"].forEach(id => {
       const el = document.getElementById(id);
@@ -31782,9 +31864,9 @@ function matchInvHub(invItem, targetTitle, opts) {
     const wB = _HUB_AXLE_WIDTHS.filter(w => bLow.includes(" " + w + " "));
     if (wA.length > 0 && wB.length > 0 && !wA.some(w => wB.includes(w))) return false;
     const aCL = /\b(cl|dbcl|centerlock|center lock)\b/.test(aLow);
-    const a6B = /\b(6 bolt|6-bolt|dbis|is2000|is-?6|6b)\b/.test(aLow) || /\bIS\b/.test(aFull);
+    const a6B = /\b(6[\s-]*(?:bolt|loch|lock)|dbis|is2000|is-?6|6b)\b/.test(aLow) || /\bIS\b/.test(aFull);
     const bCL = /\b(cl|dbcl|centerlock|center lock)\b/.test(bLow);
-    const b6B = /\b(6 bolt|6-bolt|dbis|is2000|is-?6|6b)\b/.test(bLow) || /\bIS\b/.test(bFull);
+    const b6B = /\b(6[\s-]*(?:bolt|loch|lock)|dbis|is2000|is-?6|6b)\b/.test(bLow) || /\bIS\b/.test(bFull);
     if ((aCL && b6B && !bCL) || (a6B && bCL && !b6B)) return false;
   }
 
@@ -32261,7 +32343,7 @@ function restoreAutoSavedSession() {
       }
     }
     if (raw.rawTm && typeof _tbState === "object" && _tbState.tmLinkWheel === false) {
-      _TM_KEYS.forEach(k => { if (raw.rawTm[k] !== undefined) _tbState[k] = _cloneTmVal(raw.rawTm[k]); });
+      _applyTmSnapToLiveState(raw.rawTm, raw.rawTm.tmWheelType || activeWheelSlot);
     }
     return true;
   } catch (e) { return false; }
@@ -33288,21 +33370,25 @@ function printInventorySheet(mode) {
   document.body.classList.add("print-wheelset");
   setTimeout(() => {
     const _pt0 = Date.now();
+    let _done = false;
     const _rm = () => {
+      _done = true;
       window.removeEventListener("focus", onResume);
       window.removeEventListener("pointerdown", onResume);
       window.removeEventListener("afterprint", _rm);
     };
     const onResume = () => {
-      if (Date.now() - _pt0 < 900) return;
+      if (_done || Date.now() - _pt0 < 900) return;
       if (window.matchMedia && window.matchMedia("print").matches) return;
       _rm();
       cleanupAfterPrint();
     };
     window.addEventListener("afterprint", _rm, { once: true });
     window.print();
-    window.addEventListener("focus", onResume);
-    window.addEventListener("pointerdown", onResume);
+    if (!_done) {
+      window.addEventListener("focus", onResume);
+      window.addEventListener("pointerdown", onResume);
+    }
   }, 60);
 }
 
@@ -33805,7 +33891,8 @@ function loadInvPairToCalc(rimId, hubId) {
     const c7El = document.getElementById("c7");
     if (c7El && parseInt(c7El.value, 10) === parseInt(hubC7, 10) && !c7El.value.includes("_2to1")) {
       c7El.value = hubC7;
-      recalc();
+      if (typeof onGeneralChange === "function") onGeneralChange("c7");
+      else recalc();
     }
   }
   const r = (_workshopInv.rims || []).find(x => x.id === rimId);
@@ -36997,7 +37084,7 @@ function buildFullWheelCalcPageHtml(slot, snap, pageBreak) {
   const tensNRP = hasTensP ? Math.round(exactNRP) : null;
   const tensDispLP = hasTensP ? (_uP === "kgf" ? Math.round((exactNLP / 9.80665) * 10) / 10 : tensNLP) : null;
   const tensDispRP = hasTensP ? (_uP === "kgf" ? Math.round((exactNRP / 9.80665) * 10) / 10 : tensNRP) : null;
-  const fmtTUP = (nV) => (_uP === "kgf") ? ((nV / 9.80665).toFixed(1) + " kgf") : (Math.round(nV) + " N");
+  const fmtTUP = (nV) => (_uP === "kgf") ? (fmtDec(nV / 9.80665, 1) + " kgf") : (Math.round(nV) + " N");
   if (hasTensP && (tensNLP < weakThrP.minWarnN || tensNRP < weakThrP.minWarnN)) {
     const _minDisp = fmtTUP(Math.min(exactNLP, exactNRP));
     liveWarns.push(stripWarnPfxP(t("st_ok_warn_low_tension")).replace("{0} N", _minDisp).replace("{0}", _minDisp));
@@ -37435,21 +37522,25 @@ function printActiveVizSheet() {
   setDynamicPrintOrientation("portrait");
   setTimeout(() => {
     const _pt0 = Date.now();
+    let _done = false;
     const _rm = () => {
+      _done = true;
       window.removeEventListener("focus", onResume);
       window.removeEventListener("pointerdown", onResume);
       window.removeEventListener("afterprint", _rm);
     };
     const onResume = () => {
-      if (Date.now() - _pt0 < 900) return;
+      if (_done || Date.now() - _pt0 < 900) return;
       if (window.matchMedia && window.matchMedia("print").matches) return;
       _rm();
       cleanupAfterPrint();
     };
     window.addEventListener("afterprint", _rm, { once: true });
     window.print();
-    window.addEventListener("focus", onResume);
-    window.addEventListener("pointerdown", onResume);
+    if (!_done) {
+      window.addEventListener("focus", onResume);
+      window.addEventListener("pointerdown", onResume);
+    }
   }, 60);
 }
 
@@ -37695,7 +37786,12 @@ async function exportConfiguredPng() {
       }
     } else {
       const res = getSlotTensionDataForExport(wheels[0].slot, { allowUnlinked: true });
-      if (res) spiderEntries.push({ slot: wheels[0].slot, label: wheels[0].label, color: wheels[0].color, data: res.data, tmSnap: res.snap, wheelCalc: res.linked ? wheels[0].snap.calc : null, linked: res.linked });
+      if (res) {
+        const effSl = res.linked ? wheels[0].slot : ((res.snap && res.snap.tmWheelType) || wheels[0].slot);
+        const effLbl = res.linked ? wheels[0].label : (effSl === "VR" ? t("ws_vr") : t("ws_hr"));
+        const effCol = res.linked ? wheels[0].color : (effSl === "VR" ? "#1A6696" : "#D9534F");
+        spiderEntries.push({ slot: effSl, label: effLbl, color: effCol, data: res.data, tmSnap: res.snap, wheelCalc: res.linked ? wheels[0].snap.calc : null, linked: res.linked });
+      }
     }
   }
 
@@ -37785,7 +37881,7 @@ async function exportConfiguredPng() {
     ctx.fillText(w.label + " (" + hStr + ")", x + cw / 2, y + 19);
 
     const pngU = (tensionUnit === "kgf") ? "kgf" : "N";
-    const fmtPngForce = (nV) => (pngU === "kgf") ? (nV / 9.80665).toFixed(1) : String(Math.round(nV));
+    const fmtPngForce = (nV) => (pngU === "kgf") ? fmtDec(nV / 9.80665, 1) : String(Math.round(nV));
     const tensStr = (st.targetN && st.targetN > 0)
       ? ("L " + fmtPngForce(st.targetN * st.tensionFactorL) + " / R " + fmtPngForce(st.targetN * st.tensionFactorR) + " " + pngU + " (" + Math.round(st.tensionFactorL * 100) + "%/" + Math.round(st.tensionFactorR * 100) + "%)")
       : ("L " + st.ratioL + "% / R " + st.ratioR + "%");
@@ -37980,21 +38076,25 @@ function executeConfiguredPrint() {
   closeModal(null);
   setTimeout(() => {
     const _pt0 = Date.now();
+    let _done = false;
     const _rm = () => {
+      _done = true;
       window.removeEventListener("focus", onResume);
       window.removeEventListener("pointerdown", onResume);
       window.removeEventListener("afterprint", _rm);
     };
     const onResume = () => {
-      if (Date.now() - _pt0 < 900) return;
+      if (_done || Date.now() - _pt0 < 900) return;
       if (window.matchMedia && window.matchMedia("print").matches) return;
       _rm();
       cleanupAfterPrint();
     };
     window.addEventListener("afterprint", _rm, { once: true });
     window.print();
-    window.addEventListener("focus", onResume);
-    window.addEventListener("pointerdown", onResume);
+    if (!_done) {
+      window.addEventListener("focus", onResume);
+      window.addEventListener("pointerdown", onResume);
+    }
   }, 60);
 }
 
@@ -39746,25 +39846,57 @@ function saveActiveTensionMapToSlot(slot, force = false) {
   _slotTensionMaps[slot] = hasTensionMapValues(snap) ? snap : null;
 }
 
-function loadTensionMapFromSlot(slot, force = false) {
-  if (slot !== "VR" && slot !== "HR") return;
-  if (!force && typeof _tbState === "object" && _tbState.tmLinkWheel === false) return;
+function _resetTmTransientUiState() {
   _tbState.tmFocus = null;
   _tbState.tmXformUndo = null;
   if (typeof _tmSel !== "undefined" && _tmSel && typeof _tmSel.clear === "function") _tmSel.clear();
   if (typeof _tmUndoStack !== "undefined") { _tmUndoStack = []; _tmRedoStack = []; }
   if (typeof _tmEditPreSnap !== "undefined") _tmEditPreSnap = null;
   if (typeof _tmBatchBuf !== "undefined") { _tmBatchBuf = ""; _tmBatchPrePushed = false; }
+}
+
+function _applyTmSnapToLiveState(tmObj, fallbackSlot) {
+  _resetTmTransientUiState();
+  const _defT = (typeof getDefaultTensioMode === "function") ? getDefaultTensioMode() : "tm1";
+  const _defSysLim = String(Math.round(Math.min(
+    (typeof getDefaultRimLimitN === "function") ? getDefaultRimLimitN() : 1200,
+    (typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200
+  )));
+  const _defTgt = String((typeof getDefaultTargetTensionN === "function") ? getDefaultTargetTensionN() : 1140);
+  const _prefKeepKeys = new Set(["tmCertBuilder", "tmCertLat", "tmCertRad", "tmCertDish", "tmCertStress", "tmCertPass", "tmIntLimL", "tmIntLimR", "tmGaugeInfo", "tmViewMode"]);
+  const _liveDefaults = {
+    tmMode: _defT, tmDispUnit: "kgf", tmLimUnit: "N", tmWheelType: (fallbackSlot === "VR" ? "VR" : "HR"),
+    tmZttoKey: "2.0", tmZttoKeyR: "2.0", tmTm1Key: "2.0_round", tmTm1KeyR: "2.0_round",
+    tmMeterKeys: {}, tmMeterKeysR: {}, tmCustomIdx: 0, tmCustomIdxR: 0, tmDiffLR: false,
+    tmCountKey: "16_16", tmTargetN: _defTgt, tmLimitN: _defSysLim, tmLimNL: _defSysLim, tmLimNR: _defSysLim,
+    tmRimModel: "", tmLimSource: "unverified", tmLimDoc: "",
+    tmLatMm: "", tmRadMm: "", tmL: [], tmR: [],
+    tmBeforeL: [], tmBeforeR: [], tmBeforeMeta: null, tmShowBefore: true,
+    tmCertWheel: "", tmCertCustomer: ""
+  };
+  _TM_KEYS.forEach(k => {
+    if (tmObj && tmObj[k] !== undefined) {
+      _tbState[k] = _cloneTmVal(tmObj[k]);
+    } else if (!_prefKeepKeys.has(k)) {
+      _tbState[k] = _cloneTmVal(_liveDefaults[k]);
+    }
+  });
+  if (tmObj && tmObj.tmLimNL === undefined && tmObj.tmLimitN !== undefined) _tbState.tmLimNL = String(tmObj.tmLimitN);
+  if (tmObj && tmObj.tmLimNR === undefined && tmObj.tmLimitN !== undefined) _tbState.tmLimNR = String(tmObj.tmLimitN);
+  if (tmObj && tmObj.tmWheelType === undefined && (fallbackSlot === "VR" || fallbackSlot === "HR")) _tbState.tmWheelType = fallbackSlot;
+  if (!_tbState.tmLimUnit) _tbState.tmLimUnit = "N";
+  if (!_tbState.tmCoachCustom && typeof applyDefaultTmCoachTolForWheel === "function") {
+    applyDefaultTmCoachTolForWheel(_tbState.tmWheelType);
+  }
+}
+
+function loadTensionMapFromSlot(slot, force = false) {
+  if (slot !== "VR" && slot !== "HR") return;
+  if (!force && typeof _tbState === "object" && _tbState.tmLinkWheel === false) return;
+  _resetTmTransientUiState();
   const saved = _slotTensionMaps[slot];
   if (saved) {
-    _TM_KEYS.forEach(k => {
-      if (saved[k] !== undefined) _tbState[k] = _cloneTmVal(saved[k]);
-    });
-    // Backward compatibility with v2.20 saved projects
-    if (saved.tmLimNL === undefined && saved.tmLimitN !== undefined) _tbState.tmLimNL = String(saved.tmLimitN);
-    if (saved.tmLimNR === undefined && saved.tmLimitN !== undefined) _tbState.tmLimNR = String(saved.tmLimitN);
-    if (saved.tmWheelType === undefined) _tbState.tmWheelType = (slot === "VR" ? "VR" : "HR");
-    if (!_tbState.tmCoachCustom) applyDefaultTmCoachTolForWheel(_tbState.tmWheelType);
+    _applyTmSnapToLiveState(saved, slot);
   } else {
     _tbState.tmL = [];
     _tbState.tmR = [];
@@ -39802,10 +39934,16 @@ function clearSlotTensionMap(slot, force = false) {
   if (slot === "VR" || slot === "HR") _slotTensionMaps[slot] = null;
   if (!force && typeof _tbState === "object" && _tbState.tmLinkWheel === false) return;
   if (slot === activeWheelSlot || !activeWheelSlot || !slot) {
+    _resetTmTransientUiState();
     _tbState.tmL = []; _tbState.tmR = []; _tbState.tmBeforeL = []; _tbState.tmBeforeR = []; _tbState.tmBeforeMeta = null;
-    _tbState.tmLatMm = ""; _tbState.tmRadMm = ""; _tbState.tmFocus = null; _tbState.tmXformUndo = null;
-    if (typeof _tmSel !== "undefined" && _tmSel && typeof _tmSel.clear === "function") _tmSel.clear();
-    if (typeof _tmUndoStack !== "undefined") { _tmUndoStack = []; _tmRedoStack = []; }
+    _tbState.tmLatMm = ""; _tbState.tmRadMm = "";
+    _tbState.tmRimModel = ""; _tbState.tmLimSource = "unverified"; _tbState.tmLimDoc = "";
+    _tbState.tmCountKey = "16_16";
+    const _clrLim = String(Math.round(Math.min(
+      (typeof getDefaultRimLimitN === "function") ? getDefaultRimLimitN() : 1200,
+      (typeof getDefaultHubLimitN === "function") ? getDefaultHubLimitN() : 1200
+    )));
+    _tbState.tmLimitN = _clrLim; _tbState.tmLimNL = _clrLim; _tbState.tmLimNR = _clrLim;
   }
 }
 
@@ -39877,6 +40015,7 @@ function saveTbTmBeforeSnapshot() {
     tmDiffLR: _tbState.tmDiffLR, tmCountKey: _tbState.tmCountKey
   };
   _tbState.tmShowBefore = true;
+  if (typeof _popoutTmTouched !== "undefined") _popoutTmTouched = true;
   if (activeWheelSlot === "VR" || activeWheelSlot === "HR") saveActiveTensionMapToSlot(activeWheelSlot);
   scheduleSessionAutoSave();
   showToast(t("tm_before_saved"), "ok");
@@ -39888,6 +40027,7 @@ function clearTbTmBeforeSnapshot() {
   _tbState.tmBeforeL = [];
   _tbState.tmBeforeR = [];
   _tbState.tmBeforeMeta = null;
+  if (typeof _popoutTmTouched !== "undefined") _popoutTmTouched = true;
   if (activeWheelSlot === "VR" || activeWheelSlot === "HR") saveActiveTensionMapToSlot(activeWheelSlot);
   scheduleSessionAutoSave();
   renderTbTensionMap();
@@ -40550,6 +40690,18 @@ async function executeFactoryReset(selectedIds, isFullReset) {
           onNippleBrandChange(id === "c33" ? "L" : "R");
         }
       });
+      const _prevM = {};
+      ["c12", "c19", "c28", "d28", "c34", "d34"].forEach(id => {
+        const el = document.getElementById(id);
+        _prevM[id] = el ? el.value : "";
+      });
+      refreshAllDropdownsPreservingValues();
+      if (document.getElementById("c12") && document.getElementById("c12").value !== _prevM.c12) onRimModelChange();
+      if (document.getElementById("c19") && document.getElementById("c19").value !== _prevM.c19) onHubModelChange();
+      if (document.getElementById("c28") && document.getElementById("c28").value !== _prevM.c28) onSpokeModelChange("L");
+      if (document.getElementById("d28") && document.getElementById("d28").value !== _prevM.d28) onSpokeModelChange("R");
+      if (document.getElementById("c34") && document.getElementById("c34").value !== _prevM.c34) onNippleModelChange("L");
+      if (document.getElementById("d34") && document.getElementById("d34").value !== _prevM.d34) onNippleModelChange("R");
     }
   }
 
@@ -40571,7 +40723,9 @@ async function executeFactoryReset(selectedIds, isFullReset) {
     if (!has("session")) {
       ["c11", "c18", "c27", "d27", "c33", "d33"].forEach(id => {
         const el = document.getElementById(id);
-        if (el && prevVals[id] && prevVals[id] !== "Favoriten") el.value = prevVals[id];
+        if (!el) return;
+        if (prevVals[id] === "Favoriten") el.value = "";
+        else if (prevVals[id]) el.value = prevVals[id];
       });
       if (prevVals.c11 === "Favoriten") onRimBrandChange();
       if (prevVals.c18 === "Favoriten") onHubBrandChange();
@@ -40951,6 +41105,7 @@ function switchToolboxTool(tool) {
 }
 
 function renderWorkshopToolbox() {
+  if (_tbState && _tbState.tool === "map" && typeof _popoutTmTouched !== "undefined") _popoutTmTouched = true;
   const body = document.getElementById("modal_body");
   if (!body) return;
   const tool = _tbState.tool || "map";
@@ -41576,9 +41731,11 @@ function updateTbReRim() {
     const rOff = r.off || 0;
     const rStg = r.stg || 0;
     let wlEff = ctx.wl, wrEff = ctx.wr;
+    let offsetDir = "Symmetrisch";
     if (rOff > 0) {
       const effNL = ctx.spCnt.nL || 16, effNR = ctx.spCnt.nR || 16;
       const offsetToLeft = (Math.abs(effNL * ctx.wl - effNR * ctx.wr) > 0.5) ? ((effNL * ctx.wl) > (effNR * ctx.wr)) : (ctx.c5 === "Hinterrad");
+      offsetDir = offsetToLeft ? "Nach Links" : "Nach Rechts";
       if (offsetToLeft) { wlEff -= rOff; wrEff += rOff; }
       else { wlEff += rOff; wrEff -= rOff; }
     }
@@ -41595,7 +41752,7 @@ function updateTbReRim() {
         ? getInventoryStockQty("rim", fullName, null, "", { size: szFilter || (r.s || []), holes: holeMatchSpec })
         : 0;
       if (_tbState.rrOnlyInv && invQ <= 0) continue;
-      matches.push({ rim: r, fullName, exL: res.exL, exR: res.exR, dL, dR, maxAbs, invQ });
+      matches.push({ rim: r, fullName, exL: res.exL, exR: res.exR, dL, dR, maxAbs, invQ, offsetDir });
     }
   }
   matches.sort((a, b) => ((b.invQ > 0 ? 1 : 0) - (a.invQ > 0 ? 1 : 0)) || (a.maxAbs - b.maxAbs));
@@ -41652,6 +41809,13 @@ function applyTbReRim(idx) {
   const curKR = (ctxRr && ctxRr.p) ? (ctxRr.p.nipKR || 0) : 0;
   const hadNipTrick = (Math.abs(nipTrick) > 0.05) || (!!_tbState.rrNipExplicit && (Math.abs(curKL - nipTrick) > 0.05 || Math.abs(curKR - nipTrick) > 0.05));
   selectSearchItem("rim", m.rim);
+  if (m.rim.off > 0 && (m.offsetDir === "Nach Links" || m.offsetDir === "Nach Rechts")) {
+    const c15El = document.getElementById("c15");
+    if (c15El && c15El.value !== m.offsetDir) {
+      c15El.value = m.offsetDir;
+      recalc();
+    }
+  }
   finishCalcApplyModal();
   if (hadNipTrick) {
     showToast(t("tb_rr_applied_nip").replace("{0}", m.fullName).replace("{1}", fmtDec(nipTrick, 1, true)), "ok");
@@ -42041,7 +42205,7 @@ function renderTbTensionCorridor() {
       <div class="helper-subrow" id="tb_cor_lim_pills" style="margin-bottom:0;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
           <span class="helper-sublbl">${escapeHtml(t("tb_cor_limit"))}</span>
-          ${limPills.map(v => `<button type="button" class="old-pill" data-v="${v}" title="${(v / 9.80665).toFixed(1)} kgf" onclick="setTbCorLimit(${v})">${v} N</button>`).join("")}
+          ${limPills.map(v => `<button type="button" class="old-pill" data-v="${v}" title="${fmtDec(v / 9.80665, 1)} kgf" onclick="setTbCorLimit(${v})">${v} N</button>`).join("")}
           <button type="button" class="old-pill" onclick="optimizeTbCorTarget()">${escapeHtml(t("tb_cor_btn_opt"))}</button>
         </div>
         ${hasCurve ? `<label class="helper-toggle-chk"><input type="checkbox" id="tb_cor_diff_lr" ${_tbState.corDiffLR ? "checked" : ""} onchange="onTbCorDiffLRChange()"><span>${escapeHtml(t("tb_tm_lr_diff"))}</span></label>` : ""}
@@ -42142,7 +42306,7 @@ function optimizeTbCorTarget() {
   if (mainT) recalc();
   if (document.body.classList.contains("popout-mode") && typeof pushPopoutCalcStateToMain === "function") pushPopoutCalcStateToMain();
   updateTbTensionCorridor();
-  const _fmtCorU = (tensionUnit === "kgf") ? ((optN / 9.80665).toFixed(1) + " kgf") : (String(optN) + " N"); showToast(t("tb_cor_opt_ok").replace("{0} N", _fmtCorU).replace("{0}", _fmtCorU), "ok");
+  const _fmtCorU = (tensionUnit === "kgf") ? (fmtDec(optN / 9.80665, 1) + " kgf") : (String(optN) + " N"); showToast(t("tb_cor_opt_ok").replace("{0} N", _fmtCorU).replace("{0}", _fmtCorU), "ok");
 }
 
 function openCorridorInTensionMap() {
@@ -42375,7 +42539,7 @@ function updateTbTensionCorridor() {
   const fR = ctx.calc ? ctx.calc.tensionFactorR : 1.0;
   const nL = hasTgt ? (tgtN * fL) : 0;
   const nR = hasTgt ? (tgtN * fR) : 0;
-  const toKgf = n => (n / 9.80665).toFixed(1);
+  const toKgf = n => fmtDec(n / 9.80665, 1);
   const _corMeta = TENSIO_METERS[_tbState.corShowTensio];
   const tTag = _corMeta ? _corMeta.short : (_tbState.corShowTensio === "custom" ? t("tm_unit_raw") : "");
   const isKgfCor = (tensionUnit === "kgf");
@@ -42465,7 +42629,7 @@ function updateTbTensionCorridor() {
     </div>
     <div class="tb-legend-row">
       <span><span class="tb-swatch" style="background:#1A6696;"></span>${escapeHtml(t("sub_left"))}: ${hasTgt ? fmtCorU(nL) : "—"} &nbsp;&nbsp; <span class="tb-swatch" style="background:#D9534F;"></span>${escapeHtml(t("sub_right"))}: ${hasTgt ? fmtCorU(nR) : "—"}</span>
-      <span><span class="tb-swatch" style="background:#E67E22;"></span>${escapeHtml(t("tb_cor_bar_600").replace("600 N", fmtCorU(_corThr.minWarnN)).replace("600", fmtCorU(_corThr.minWarnN)))}${showHubLine ? ` &nbsp;&nbsp; <span class="tb-swatch" style="background:#8E44AD;"></span>${escapeHtml(t("ck_hub_max"))} ${fmtCorU(_corHubLimN)}` : ""} &nbsp;&nbsp; <span class="tb-swatch" style="background:#C0392B;"></span>${escapeHtml(repCorU(t("tb_cor_bar_lim"), 0, limN))}</span>
+      <span><span class="tb-swatch" style="background:#E67E22;"></span>${escapeHtml(t("tb_cor_bar_600").replace(/600\s*N|600/, fmtCorU(_corThr.minWarnN)))}${showHubLine ? ` &nbsp;&nbsp; <span class="tb-swatch" style="background:#8E44AD;"></span>${escapeHtml(t("ck_hub_max"))} ${fmtCorU(_corHubLimN)}` : ""} &nbsp;&nbsp; <span class="tb-swatch" style="background:#C0392B;"></span>${escapeHtml(repCorU(t("tb_cor_bar_lim"), 0, limN))}</span>
     </div>
     ${limHtml}${hubWarnHtml}${weakHtml}
   `;
@@ -43306,16 +43470,12 @@ function handleImportTmCsv(event) {
             const detR5 = rawR5 ? convertTensioReadingDetailed(rawR5, "R") : null;
             const misL5 = !!(Number.isFinite(kgL5) && (!detL5 || detL5.status !== "ok" || Math.abs(detL5.kgf - kgL5) / kgL5 > 0.12));
             const misR5 = !!(Number.isFinite(kgR5) && (!detR5 || detR5.status !== "ok" || Math.abs(detR5.kgf - kgR5) / kgR5 > 0.12));
-            if (misL5 || misR5) {
-              if (Number.isFinite(kgL5)) { lVal = inverseTensioFromN(kgL5 * TM_G_N, "L"); if (!lVal) oobSkipped++; }
-              if (Number.isFinite(kgR5)) { rVal = inverseTensioFromN(kgR5 * TM_G_N, "R"); if (!rVal) oobSkipped++; }
-            } else {
-              lVal = rawL5; rVal = rawR5;
-            }
+            if (misL5) { lVal = inverseTensioFromN(kgL5 * TM_G_N, "L"); if (!lVal) oobSkipped++; } else { lVal = rawL5; }
+            if (misR5) { rVal = inverseTensioFromN(kgR5 * TM_G_N, "R"); if (!rVal) oobSkipped++; } else { rVal = rawR5; }
           } else {
             lVal = rawL5; rVal = cleanRaw(cols[2]);
           }
-        } else if (cols.length === 4) {
+        } else if (cols.length === 4 || cols.length === 5) {
           const rawL4 = cleanRaw(cols[0]), kgL4 = parseFloat(cleanPos(cols[1]));
           const rawR4 = cleanRaw(cols[2]), kgR4 = parseFloat(cleanPos(cols[3]));
           const vL4 = parseFloat(rawL4), vR4 = parseFloat(rawR4);
@@ -43333,12 +43493,11 @@ function handleImportTmCsv(event) {
             const detR4 = rawR4 ? convertTensioReadingDetailed(rawR4, "R") : null;
             const misL4 = !!(Number.isFinite(kgL4) && (!detL4 || detL4.status !== "ok" || Math.abs(detL4.kgf - kgL4) / kgL4 > 0.12));
             const misR4 = !!(Number.isFinite(kgR4) && (!detR4 || detR4.status !== "ok" || Math.abs(detR4.kgf - kgR4) / kgR4 > 0.12));
-            if (misL4 || misR4) {
-              if (Number.isFinite(kgL4)) { lVal = inverseTensioFromN(kgL4 * TM_G_N, "L"); if (!lVal) oobSkipped++; }
-              if (Number.isFinite(kgR4)) { rVal = inverseTensioFromN(kgR4 * TM_G_N, "R"); if (!rVal) oobSkipped++; }
-            } else {
-              lVal = rawL4; rVal = rawR4;
-            }
+            if (misL4) { lVal = inverseTensioFromN(kgL4 * TM_G_N, "L"); if (!lVal) oobSkipped++; } else { lVal = rawL4; }
+            if (misR4) { rVal = inverseTensioFromN(kgR4 * TM_G_N, "R"); if (!rVal) oobSkipped++; } else { rVal = rawR4; }
+          } else if (/^\d+$/.test(cols[0]) && parseInt(cols[0], 10) >= 1 && parseInt(cols[0], 10) <= 99 && ((hasHeader && /^(?:#|nr\.?|no\.?|№|spoke|speiche|спиц)/i.test(String(hdrCols[0] || "").trim())) || parseInt(cols[0], 10) === seqIdx + 1)) {
+            targetIdx = parseInt(cols[0], 10) - 1;
+            lVal = cleanRaw(cols[1]); rVal = cleanRaw(cols[2]);
           } else {
             lVal = rawL4; rVal = cleanRaw(cols[1]);
           }
@@ -43374,6 +43533,7 @@ function handleImportTmCsv(event) {
       _tmSel.clear();
       _tbState.tmL = newL;
       _tbState.tmR = newR;
+      if (typeof _popoutTmTouched !== "undefined") _popoutTmTouched = true;
       if (typeof saveActiveTensionMapToSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) saveActiveTensionMapToSlot(activeWheelSlot);
       if (typeof scheduleSessionAutoSave === "function") scheduleSessionAutoSave();
       renderTbTensionMap();
@@ -43493,7 +43653,11 @@ function onTmCellPaste(ev, side, startIdx) {
 
   const multiColPairs = [];
   let pasteOobSkipped = 0;
-  if (numericRows.length >= 2) {
+  let usedTabularPaste = false;
+  const _pasteFirstRow = parsedRows.length ? parsedRows[0] : [];
+  const _pasteHasHdr = (rawLines.length >= 2 && _pasteFirstRow.length >= 2 && !_pasteFirstRow.some(c => cleanNum(c) !== null));
+  if (numericRows.length >= 2 || (numericRows.length === 1 && _pasteHasHdr)) {
+    usedTabularPaste = true;
     // Detect leading spoke-index column (# = strictly increasing 1..48 integers, avoiding false positives on TM-1 readings)
     let monoIdxSteps = 0, prevIdxNum = 0, idxIntCnt = 0;
     numericRows.forEach(r => {
@@ -43506,7 +43670,8 @@ function onTmCellPaste(ev, side, startIdx) {
         }
       }
     });
-    const hasIdxCol = (idxIntCnt >= Math.ceil(numericRows.length * 0.7) && monoIdxSteps >= Math.ceil(numericRows.length * 0.7));
+    const _hdrHasIdxCol = (_pasteHasHdr && /^(?:#|nr\.?|no\.?|№|spoke|speiche|спиц)/i.test(String(_pasteFirstRow[0] || "").trim()));
+    const hasIdxCol = (idxIntCnt >= Math.ceil(numericRows.length * 0.7) && (_hdrHasIdxCol || monoIdxSteps >= Math.ceil(numericRows.length * 0.7)));
     const dataRows = numericRows.map(r => hasIdxCol ? r.slice(1) : r);
     const maxDataCols = Math.max(...dataRows.map(r => r.length));
 
@@ -43666,7 +43831,7 @@ function onTmCellPaste(ev, side, startIdx) {
   if (typeof commitPendingTmInputUndo === "function") commitPendingTmInputUndo();
   const prePasteSnap = getTmGridSnap();
   let filled = 0;
-  if (multiColPairs.length >= 2) {
+  if (usedTabularPaste) {
     for (let r = 0; r < multiColPairs.length; r++) {
       const [vL, vR] = multiColPairs[r];
       if (vL !== null && setCell("L", startIdx + r, vL)) filled++;
@@ -44507,6 +44672,7 @@ function executeTmInlineConfirm() {
   _tbState.tmInlineConfirm = null;
   if (!c) { renderTmInlineConfirmBar(); return; }
   if (c.kind === "clear") {
+    if (typeof _popoutTmTouched !== "undefined") _popoutTmTouched = true;
     commitPendingTmInputUndo();
     pushTmUndo();
     _tbState.tmL = [];
@@ -44543,6 +44709,8 @@ function executeTmInlineConfirm() {
       if (delName && _tbState.tmGaugeInfo === delName) {
         _tbState.tmGaugeInfo = getTmDefaultGaugeLabel("custom");
       }
+      if (typeof saveActiveTensionMapToSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) saveActiveTensionMapToSlot(activeWheelSlot);
+      if (typeof scheduleSessionAutoSave === "function") scheduleSessionAutoSave();
     }
     renderTbTensionMap();
     return;
@@ -45613,6 +45781,8 @@ function saveTbTensioProfile() {
     _tbState.tmGaugeInfo = name;
   }
   _tbState.tmCalOpen = false;
+  if (typeof saveActiveTensionMapToSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) saveActiveTensionMapToSlot(activeWheelSlot);
+  if (typeof scheduleSessionAutoSave === "function") scheduleSessionAutoSave();
   showToast(t("tb_tm_cal_saved"), "ok");
   renderTbTensionMap();
 }
@@ -45645,6 +45815,7 @@ function getTmTargetPair(ctx, forceCalc = false) {
 }
 
 function clearTbTmGrid(confirmPos) {
+  if (typeof _popoutTmTouched !== "undefined") _popoutTmTouched = true;
   syncToolboxStateFromInputs();
   const hasExtraData = (_tbState.tmBeforeL && _tbState.tmBeforeL.some(Boolean))
     || (_tbState.tmBeforeR && _tbState.tmBeforeR.some(Boolean))
@@ -46812,21 +46983,25 @@ function printTensionCertificate() {
   document.body.classList.add("print-wheelset", "print-tm-landscape");
   setTimeout(() => {
     const _pt0 = Date.now();
+    let _done = false;
     const _rm = () => {
+      _done = true;
       window.removeEventListener("focus", onResume);
       window.removeEventListener("pointerdown", onResume);
       window.removeEventListener("afterprint", _rm);
     };
     const onResume = () => {
-      if (Date.now() - _pt0 < 900) return;
+      if (_done || Date.now() - _pt0 < 900) return;
       if (window.matchMedia && window.matchMedia("print").matches) return;
       _rm();
       cleanupAfterPrint();
     };
     window.addEventListener("afterprint", _rm, { once: true });
     window.print();
-    window.addEventListener("focus", onResume);
-    window.addEventListener("pointerdown", onResume);
+    if (!_done) {
+      window.addEventListener("focus", onResume);
+      window.addEventListener("pointerdown", onResume);
+    }
   }, 60);
 }
 
@@ -46967,21 +47142,25 @@ function printCombinedTensionCertificate() {
   document.body.classList.add("print-wheelset");
   setTimeout(() => {
     const _pt0 = Date.now();
+    let _done = false;
     const _rm = () => {
+      _done = true;
       window.removeEventListener("focus", onResume);
       window.removeEventListener("pointerdown", onResume);
       window.removeEventListener("afterprint", _rm);
     };
     const onResume = () => {
-      if (Date.now() - _pt0 < 900) return;
+      if (_done || Date.now() - _pt0 < 900) return;
       if (window.matchMedia && window.matchMedia("print").matches) return;
       _rm();
       cleanupAfterPrint();
     };
     window.addEventListener("afterprint", _rm, { once: true });
     window.print();
-    window.addEventListener("focus", onResume);
-    window.addEventListener("pointerdown", onResume);
+    if (!_done) {
+      window.addEventListener("focus", onResume);
+      window.addEventListener("pointerdown", onResume);
+    }
   }, 60);
 }
 
@@ -47174,7 +47353,7 @@ function updateTbDishHelper() {
     }
     const threadTxt = t("tb_dish_thread_lbl").replace("{0}", fmtDec(mm, 2)).replace("{1}", fmtDec(tr, 2));
     const _dfDisp = (tensionUnit === "kgf")
-      ? ((estDfN > 0 ? "+" : "") + (estDfN / 9.80665).toFixed(1) + " kgf")
+      ? (fmtDec(estDfN / 9.80665, 1, true) + " kgf")
       : ((estDfN > 0 ? "+" : "") + Math.round(estDfN) + " N");
     const dfLine = (typeof estDfN === "number" && Math.abs(estDfN) >= 5)
       ? ` · ${t("tb_dish_df_lbl").replace("{0} N", _dfDisp).replace("{0}", _dfDisp)}`
@@ -47218,7 +47397,7 @@ function updateTbDishHelper() {
   const m2Note = (m2Mult > 2.4)
     ? `<div class="erd-note tb-val-warn" style="font-weight:600;margin-top:6px;">${escapeHtml(t("tb_dish_m2_note").replace("{0}", fmtDec(m2Mult, 1)))}</div>`
     : "";
-  const m2DfN = (getSpokeMaterialProps(tightSp).eMPa * tightArea / Math.max(120, tightLen)) * Math.max(0, (m2Mult - 1) * tightMm * 0.55);
+  const m2DfN = kTight * Math.max(0, (m2Mult - 1) * tightMm * 0.55);
   const gaugeBanner = isGauge
     ? `<div class="hlp-inline-strip ok" style="margin:0 0 8px 0;"><span>📏 ${escapeHtml(t("tb_dish_gauge_eff").replace("{0}", fmtDec(shift, 2)))}</span></div>`
     : "";
@@ -47468,8 +47647,8 @@ function updateTbRimFit() {
       <div class="etrto-seg-opt" style="left:${pct(et.optMin).toFixed(1)}%;width:${(pct(et.optMax) - pct(et.optMin)).toFixed(1)}%;"></div>
     </div>
     <div class="tb-legend-row">
-      <span><span class="tb-swatch" style="background:#F9E79F;border:1px solid #D4AC0D;"></span>${escapeHtml(t("tb_rf_leg_safe"))}: ${et.min}–${et.max} mm (${(et.min / 25.4).toFixed(2)}"–${(et.max / 25.4).toFixed(2)}")</span>
-      <span class="tg-ok"><span class="tb-swatch" style="background:#58D68D;"></span>${escapeHtml(t("tb_rf_leg_opt"))}: ${et.optMin}–${et.optMax} mm (${(et.optMin / 25.4).toFixed(2)}"–${(et.optMax / 25.4).toFixed(2)}")</span>
+      <span><span class="tb-swatch" style="background:#F9E79F;border:1px solid #D4AC0D;"></span>${escapeHtml(t("tb_rf_leg_safe"))}: ${et.min}–${et.max} mm (${fmtDec(et.min / 25.4, 2)}"–${fmtDec(et.max / 25.4, 2)}")</span>
+      <span class="tg-ok"><span class="tb-swatch" style="background:#58D68D;"></span>${escapeHtml(t("tb_rf_leg_opt"))}: ${et.optMin}–${et.optMax} mm (${fmtDec(et.optMin / 25.4, 2)}"–${fmtDec(et.optMax / 25.4, 2)}")</span>
     </div>
     <div class="hlp-mini-bar">
       <label for="tb_rf_tirew" style="font-weight:700;">${escapeHtml(t("tb_rf_chk_lbl"))}</label>
@@ -47702,10 +47881,10 @@ function findSpokeByMixId(mixId, isSP, preferSapim) {
     "2.0/1.7": [/^(?:Competition Race 2\.0\/1\.6|D-Light 2\.0\/1\.65|Sprint 2\.0\/1\.7)(?:\s+Straightpull)?$/i, /2\.0\/1\.(?:65|6|7)/i],
     "2.0/1.5": [/^(?:Revolution 2\.0\/1\.5|Laser 2\.0\/1\.5)(?:\s+Straightpull)?$/i, /2\.0\/1\.5/i],
     "aero": [/^(?:Aerolite|CX-Ray)(?:\s+Straightpull)?$/i, /aerolite|cx-ray/i],
-    "2.34/1.8": [/^(?:Alpine III|E-Force)(?:\s+Straightpull)?/i, /alpine\s*(?:iii|3)|e-force|2\.34\/1\.8|2\.3\/1\.8/i],
-    "2.3/2.0": [/^(?:(?:DT\s+)?Hybrid [123]|Strong 2\.3\/2\.0)(?:\s+Straightpull)?/i, /strong|hybrid|2\.34\/2\.0|2\.3\/2\.0/i],
-    "2.34": [/^(?:Champion 2\.34|E?-?Leader 2\.34)(?:\s+Straightpull)?/i, /2\.34/i],
-    "2.6": [/^(?:Champion 2\.60?|Leader 2\.60?|E-Strong 2\.6\/2\.3)(?:\s*\(12G[^)]*\)|\s+Straightpull)?$/i, /\b2\.60?\b|\b12g\b/i]
+    "2.34/1.8": [/^(?:Alpine III|E-Force)(?:\s+Straightpull)?(?:\s*\([^)]*\))?$/i, /alpine\s*(?:iii|3)|e-force|2\.34\/1\.8|2\.3\/1\.8/i],
+    "2.3/2.0": [/^(?:(?:DT\s+)?Hybrid [12]|Strong 2\.3\/2\.0)(?:\s+Straightpull)?(?:\s*\(2\.34\/2\.0\))?$/i, /2\.34\/2\.0|2\.3\/2\.0|strong\s+2\.3/i],
+    "2.34": [/^(?:Champion 2\.34|E?-?Leader 2\.34)(?:\s+Straightpull)?(?:\s*\([^)]*\))?$/i, /\b2\.34\b(?!\/)/i],
+    "2.6": [/^(?:Champion 2\.60?|Leader 2\.60?|E-Strong 2\.6\/2\.3)(?:\s+Straightpull)?(?:\s*\(12G[^)]*\))?$/i, /\b2\.60?\b|\b12g\b/i]
   };
   const rList = rules[mixId] || rules["2.0/1.8"];
   const brand = preferSapim ? "Sapim" : "DT Swiss";
@@ -48078,7 +48257,7 @@ function updateTbTruingAssistant() {
             <td class="${r.tight ? "tg-ok" : "tg-warn"}">${escapeHtml(r.tight ? t("tb_tr_tight") : t("tb_tr_loose"))}</td>
             <td><b>${escapeHtml(fmtFracTurns8(r.turns))} ${escapeHtml(turnU)}</b> <span class="tb-muted-note">(${deg}°)</span></td>
             <td style="font-size:10.3px;font-weight:700;">${escapeHtml(dirTxt)}</td>
-            <td>${tensionUnit === "kgf" ? ((r.dN >= 0 ? "+" : "") + (r.dN / 9.80665).toFixed(1) + " kgf") : ((r.dN >= 0 ? "+" : "") + r.dN + " N")}</td>
+            <td>${tensionUnit === "kgf" ? (fmtDec(r.dN / 9.80665, 1, true) + " kgf") : ((r.dN >= 0 ? "+" : "") + r.dN + " N")}</td>
           </tr>`;
         }).join("")}
       </tbody>
@@ -48165,7 +48344,7 @@ function applyTbAdvisorTension(nVal) {
   recalc();
   if (typeof commitCalcHistoryNow === "function") commitCalcHistoryNow();
   if (document.body.classList.contains("popout-mode") && typeof pushPopoutCalcStateToMain === "function") pushPopoutCalcStateToMain();
-  const _fmtAdvU = (tensionUnit === "kgf") ? ((nVal / 9.80665).toFixed(1) + " kgf") : (Math.round(nVal) + " N"); showToast(t("tb_adv_applied").replace("{0} N", _fmtAdvU).replace("{0}", _fmtAdvU), "ok");
+  const _fmtAdvU = (tensionUnit === "kgf") ? (fmtDec(nVal / 9.80665, 1) + " kgf") : (Math.round(nVal) + " N"); showToast(t("tb_adv_applied").replace("{0} N", _fmtAdvU).replace("{0}", _fmtAdvU), "ok");
 }
 
 function openTbAdvisorInMix(weakId, strongId) {
@@ -48349,13 +48528,13 @@ function updateTbBuildAdvisor() {
     applyN = Math.round(capLim);
     const isHubBottleneck = effHubLim > 0 && (!effRimLim || effHubLim < effRimLim);
     const warnKey = isHubBottleneck ? "tb_adv_hub_lim_warn" : "tb_adv_lim_warn";
-    const _fmtAdvCap = (tensionUnit === "kgf") ? ((applyN / 9.80665).toFixed(1) + " kgf") : (applyN + " N");
+    const _fmtAdvCap = (tensionUnit === "kgf") ? (fmtDec(applyN / 9.80665, 1) + " kgf") : (applyN + " N");
     rimLimWarnHtml = `<div class="hlp-inline-strip warn" style="margin-top:0;margin-bottom:7px;">${escapeHtml(t(warnKey).replace("{0} N", _fmtAdvCap).replace("{0}", _fmtAdvCap))}</div>`;
   }
-  const _advDispVal = (tensionUnit === "kgf") ? ((applyN / 9.80665).toFixed(1) + " kgf") : (applyN + " N");
+  const _advDispVal = (tensionUnit === "kgf") ? (fmtDec(applyN / 9.80665, 1) + " kgf") : (applyN + " N");
   const tensSub = (tensionUnit === "kgf")
     ? ((isHeavyDutyN && applyN >= 1200)
-      ? t("tb_adv_max_sub_hd").replace(/~\{0\}\s*(?:kgf|кгс)/i, `~${applyN} N`).replace("{0}", String(applyN))
+      ? t("tb_adv_max_sub_hd").replace(/~\{0\}\s*(?:kgf|кгс)/i, `~${applyN} N`).replace("{0}", String(applyN)).replace(/1250\s*N/i, `${fmtDec(1250 / 9.80665, 1)} kgf`)
       : t("tb_adv_max_sub").replace(/~\{0\}\s*(?:kgf|кгс)/i, `~${applyN} N`).replace("{0}", String(applyN)))
     : ((isHeavyDutyN && applyN >= 1200)
       ? t("tb_adv_max_sub_hd").replace("{0}", String(Math.round(applyN / 9.80665)))
@@ -49000,16 +49179,16 @@ function updateTbAcousticPitch() {
       ? t("tb_pit_rev_ok")
       : (diffN > 0 ? t("tb_pit_rev_turn_t").replace("{0}", fmtFracTurns8(estTurns)) : t("tb_pit_rev_turn_l").replace("{0}", fmtFracTurns8(estTurns)));
     const fmtPitF = (nv) => (tensionUnit === "kgf")
-      ? `<b>${(nv / 9.80665).toFixed(1)} kgf</b> (${Math.round(nv)} N)`
-      : `<b>${Math.round(nv)} N</b> (${(nv / 9.80665).toFixed(1)} kgf)`;
+      ? `<b>${fmtDec(nv / 9.80665, 1)} kgf</b> (${Math.round(nv)} N)`
+      : `<b>${Math.round(nv)} N</b> (${fmtDec(nv / 9.80665, 1)} kgf)`;
     revHtml = `<div class="helper-chk-line ${cls}" style="margin-bottom:8px;">
       ${escapeHtml(t("tb_pit_rev_hdr"))}: <b>${Math.round(mHz)} Hz (${escapeHtml(hzToMusicalNote(mHz))})</b> → ${fmtPitF(calcN)} · Δ ${diffPct >= 0 ? "+" : ""}${diffPct}% · <b>${escapeHtml(turnAdvice)}</b>
     </div>`;
   }
 
   const fmtPitLbl = (nv) => (tensionUnit === "kgf")
-    ? `${(nv / 9.80665).toFixed(1)} kgf (${Math.round(nv)} N)`
-    : `${Math.round(nv)} N (${(nv / 9.80665).toFixed(1)} kgf)`;
+    ? `${fmtDec(nv / 9.80665, 1)} kgf (${Math.round(nv)} N)`
+    : `${Math.round(nv)} N (${fmtDec(nv / 9.80665, 1)} kgf)`;
   const steps = [600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400];
   host.innerHTML = `
     ${revHtml}
@@ -49053,8 +49232,8 @@ function updateTbAcousticPitch() {
               const fl = calcSpokeHz(nv, lenL, profL, inter, spObjL);
               const fr = calcSpokeHz(nv, lenR, profR, inter, spObjR);
               const forceCell = (tensionUnit === "kgf")
-                ? `<b>${(nv / 9.80665).toFixed(1)} kgf</b> <span class="tb-muted-note">(${nv} N)</span>`
-                : `<b>${nv} N</b> <span class="tb-muted-note">(${(nv / 9.80665).toFixed(1)} kgf)</span>`;
+                ? `<b>${fmtDec(nv / 9.80665, 1)} kgf</b> <span class="tb-muted-note">(${nv} N)</span>`
+                : `<b>${nv} N</b> <span class="tb-muted-note">(${fmtDec(nv / 9.80665, 1)} kgf)</span>`;
               return `<tr class="${hl ? "tb-hl" : ""}">
                 <td>${forceCell}</td>
                 <td>${Math.round(fl)} Hz · <b>${escapeHtml(hzToMusicalNote(fl))}</b> <button type="button" class="tb-tone-mini" onclick="playSpokeToneHz(${fl.toFixed(1)})">▶</button></td>
@@ -49138,7 +49317,7 @@ async function copyTbChecklistReport() {
   if (ctx.calc) {
     const _u2c = (typeof _ckState === "object" && _ckState.roundMode === "2mm");
     const _tgtStrC = ctx.hasTargetN
-      ? ((tensionUnit === "kgf") ? ((ctx.targetN / 9.80665).toFixed(1) + " kgf") : (Math.round(ctx.targetN) + " N"))
+      ? ((tensionUnit === "kgf") ? (fmtDec(ctx.targetN / 9.80665, 1) + " kgf") : (Math.round(ctx.targetN) + " N"))
       : "—";
     lines.push(`${ctx.rimTitle || "—"} + ${ctx.hubTitle || "—"} | L ${_u2c ? ctx.calc.r2L : ctx.calc.r1L} mm / R ${_u2c ? ctx.calc.r2R : ctx.calc.r1R} mm | ${_tgtStrC}`);
   }
@@ -49169,7 +49348,7 @@ function printTbChecklist() {
   const hubTxt = (ctx.hubTitle && ctx.hubTitle !== "—") ? ctx.hubTitle : "____________________";
   const _u2p = (typeof _ckState === "object" && _ckState.roundMode === "2mm");
   const lenTxt = ctx.calc ? `L ${_u2p ? ctx.calc.r2L : ctx.calc.r1L} mm (${ctx.spCnt.nL}×, ${ctx.crossL}×) · R ${_u2p ? ctx.calc.r2R : ctx.calc.r1R} mm (${ctx.spCnt.nR}×, ${ctx.crossR}×)` : "L ______ mm · R ______ mm";
-  const _fmtChkT = (nv) => (tensionUnit === "kgf") ? ((nv / 9.80665).toFixed(1) + " kgf") : (Math.round(nv) + " N");
+  const _fmtChkT = (nv) => (tensionUnit === "kgf") ? (fmtDec(nv / 9.80665, 1) + " kgf") : (Math.round(nv) + " N");
   const tensTxt = ctx.hasTargetN
     ? (ctx.calc ? `L ${_fmtChkT(ctx.targetN * ctx.calc.tensionFactorL)} · R ${_fmtChkT(ctx.targetN * ctx.calc.tensionFactorR)}` : _fmtChkT(ctx.targetN))
     : "—";
@@ -49230,21 +49409,25 @@ function printTbChecklist() {
   document.body.classList.add("print-wheelset");
   setTimeout(() => {
     const _pt0 = Date.now();
+    let _done = false;
     const _rm = () => {
+      _done = true;
       window.removeEventListener("focus", onResume);
       window.removeEventListener("pointerdown", onResume);
       window.removeEventListener("afterprint", _rm);
     };
     const onResume = () => {
-      if (Date.now() - _pt0 < 900) return;
+      if (_done || Date.now() - _pt0 < 900) return;
       if (window.matchMedia && window.matchMedia("print").matches) return;
       _rm();
       cleanupAfterPrint();
     };
     window.addEventListener("afterprint", _rm, { once: true });
     window.print();
-    window.addEventListener("focus", onResume);
-    window.addEventListener("pointerdown", onResume);
+    if (!_done) {
+      window.addEventListener("focus", onResume);
+      window.addEventListener("pointerdown", onResume);
+    }
   }, 60);
 }
 
@@ -49276,7 +49459,7 @@ function renderTbBuildChecklist() {
     const pct = Math.round((done / total) * 100);
     const _u2s = (typeof _ckState === "object" && _ckState.roundMode === "2mm");
     const _chkTgtStr = ctx.hasTargetN
-      ? ((tensionUnit === "kgf") ? ((ctx.targetN / 9.80665).toFixed(1) + " kgf") : (Math.round(ctx.targetN) + " N"))
+      ? ((tensionUnit === "kgf") ? (fmtDec(ctx.targetN / 9.80665, 1) + " kgf") : (Math.round(ctx.targetN) + " N"))
       : "—";
     const activeStrip = ctx.calc
       ? `<div class="tb-ctx-strip">${escapeHtml(slotShortLabel(slot))}: <b>${escapeHtml(ctx.rimTitle || "—")}</b> + <b>${escapeHtml(ctx.hubTitle || "—")}</b> · L ${_u2s ? ctx.calc.r2L : ctx.calc.r1L} mm / R ${_u2s ? ctx.calc.r2R : ctx.calc.r1R} mm · ${escapeHtml(_chkTgtStr)}</div>`
@@ -49580,10 +49763,15 @@ function getUndoRedoKeyAction(ev) {
 }
 
 const _TB_HELPER_SKIP_KEYS = new Set([
-  "tool","tmL","tmR","tmBeforeL","tmBeforeR","tmBeforeMeta","tmFocus","tmXformUndo","tmInlineConfirm","menuHidden",
+  "tool","menuHidden",
+  "tmL","tmR","tmBeforeL","tmBeforeR","tmBeforeMeta","tmShowBefore","tmFocus","tmXformUndo","tmInlineConfirm",
   "tmMode","tmCountKey","tmLimitN","tmLimNL","tmLimNR","tmTargetN","tmRimModel","tmDispUnit","tmLimUnit",
   "tmZttoKey","tmZttoKeyR","tmTm1Key","tmTm1KeyR","tmMeterKeys","tmMeterKeysR","tmCustomIdx","tmCustomIdxR",
-  "tmDiffLR","tmWheelType","tmLinkWheel","tmLimSource","tmLimDoc","tmIntLimL","tmIntLimR","tmLatMm","tmRadMm"
+  "tmDiffLR","tmWheelType","tmLinkWheel","tmLimSource","tmLimDoc","tmIntLimL","tmIntLimR","tmLatMm","tmRadMm",
+  "tmGaugeInfo","tmCalOpen","tmNavOrder","tmVoice","tmAudioMode","tmViewMode","tmPanel","tmOutputOpen",
+  "tmCertInclude","tmZoom","tmChartMode","tmAutoAdv","tmSideFilter","tmCoachTolL","tmCoachTolR","tmCoachCustom",
+  "tmStepMul","tmShowRings","tmCertWheel","tmCertCustomer","tmCertBuilder","tmCertLat","tmCertRad","tmCertDish",
+  "tmCertStress","tmCertPass"
 ]);
 
 function _getActiveHelperKind() {
@@ -49738,6 +49926,17 @@ function applyModalHelperSnap(snapStr) {
       }
       if (typeof renderWorkshopToolbox === "function") renderWorkshopToolbox();
       applyDomFields(true);
+      if (_tbState.tool === "corridor") {
+        const corLimNum = parseFloat(String(_tbState.corLimit || "").trim().replace(",", "."));
+        if (!isNaN(corLimNum) && corLimNum >= 500 && corLimNum <= 2500) {
+          if (typeof syncRimLimitEverywhere === "function") syncRimLimitEverywhere(corLimNum, "corridor");
+          if (typeof _ckState === "object" && !_ckState.manualTarget && typeof applyAuto95TargetForLimit === "function" && typeof getCockpitSystemLimitN === "function") {
+            applyAuto95TargetForLimit(getCockpitSystemLimitN(), { source: "corridor_auto", recalc: false });
+          }
+          if (typeof recalc === "function") recalc();
+          if (document.body.classList.contains("popout-mode") && typeof pushPopoutCalcStateToMain === "function") pushPopoutCalcStateToMain();
+        }
+      }
     } else if (kind === "erd" && state && typeof _erdHelperState === "object") {
       _erdHelperMode = state.mode;
       Object.assign(_erdHelperState, state.st);
@@ -49955,6 +50154,7 @@ function _getLivePopoutCount() {
 let _mainPopoutSyncTimer = null;
 
 let _popoutDidMutateCalc = false;
+let _popoutTmTouched = false;
 
 function _buildPopoutTransferPayload(fromRole, forceActive = false) {
   if (typeof saveActiveTensionMapToSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) {
@@ -50043,7 +50243,7 @@ function _applyPopoutTransferPayload(payload) {
   if (snapToApply) applyFormSnapshot(snapToApply);
   else recalc();
   if (payload.rawTm && typeof _tbState === "object" && _tbState.tmLinkWheel === false) {
-    _TM_KEYS.forEach(k => { if (payload.rawTm[k] !== undefined) _tbState[k] = _cloneTmVal(payload.rawTm[k]); });
+    _applyTmSnapToLiveState(payload.rawTm, payload.rawTm.tmWheelType || activeWheelSlot);
   } else if (typeof loadTensionMapFromSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) {
     loadTensionMapFromSlot(activeWheelSlot);
   }
@@ -50147,40 +50347,59 @@ function pushPopoutCalcStateToMain(fromUnload = false) {
           }
           localStorage.setItem(LS_POPOUT_SYNC_KEY, JSON.stringify(ordPl));
         } catch (e) {}
-      } else if ((spec === "toolbox:map" || (spec.startsWith("toolbox:") && typeof hasTensionMapValues === "function" && hasTensionMapValues(_tbState))) && typeof syncToolboxStateFromInputs === "function") {
+      } else if (spec.startsWith("toolbox:") && typeof syncToolboxStateFromInputs === "function") {
         syncToolboxStateFromInputs();
-        if (typeof saveTmCertPrefs === "function") saveTmCertPrefs();
-        const _tmLinkedClose = (typeof _tbState !== "object" || _tbState.tmLinkWheel !== false);
-        if (_tmLinkedClose && typeof saveActiveTensionMapToSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) {
-          saveActiveTensionMapToSlot(activeWheelSlot);
-          try {
-            const tmSnap = (typeof getSlotTensionMapCopy === "function") ? getSlotTensionMapCopy(activeWheelSlot) : null;
-            const patchPl = { v: 1, ts: Date.now(), seq: ++_popoutSyncSeqOut, from: "popout", kind: "tm_slot_patch", slot: activeWheelSlot, snap: tmSnap };
-            if (window.opener && !window.opener.closed && typeof window.opener.receivePopoutCalcSync === "function") {
-              window.opener.receivePopoutCalcSync(patchPl);
-            }
-            localStorage.setItem(LS_POPOUT_SYNC_KEY, JSON.stringify(patchPl));
-          } catch (e) {}
-        } else if (typeof captureActiveTensionMapSnapshot === "function") {
-          try {
-            const rawSnap = captureActiveTensionMapSnapshot();
-            const hasRawVals = (typeof hasTensionMapValues === "function") && hasTensionMapValues(rawSnap);
-            const rawPl = { v: 1, ts: Date.now(), seq: ++_popoutSyncSeqOut, from: "popout", kind: "tm_raw_patch", tmLinkWheel: _tmLinkedClose, rawTm: hasRawVals ? rawSnap : null, rawTmHasVals: hasRawVals };
-            if (window.opener && !window.opener.closed && typeof window.opener.receivePopoutCalcSync === "function") {
-              window.opener.receivePopoutCalcSync(rawPl);
-            }
-            localStorage.setItem(LS_POPOUT_SYNC_KEY, JSON.stringify(rawPl));
-            if (typeof isRememberSessionEnabled === "function" && isRememberSessionEnabled()) {
-              let sess = null;
-              try { sess = JSON.parse(localStorage.getItem(LS_SESSION_KEY) || "null"); } catch (e2) {}
-              if (!sess || sess.v !== 1) sess = { v: 1, ts: Date.now(), activeSlot: activeWheelSlot || "", VR: null, HR: null, tmVR: null, tmHR: null };
-              sess.ts = Date.now();
-              sess.tmLinkWheel = _tmLinkedClose;
-              sess.rawTm = hasRawVals ? rawSnap : null;
-              if (sess.VR || sess.HR || sess.tmVR || sess.tmHR || sess.rawTm) {
-                localStorage.setItem(LS_SESSION_KEY, JSON.stringify(sess));
+        const tbPassiveOut = (typeof _tbState === "object" && _tbState) ? (() => {
+          const out = {};
+          Object.keys(_tbState).forEach(k => {
+            if (typeof _TB_HELPER_SKIP_KEYS !== "undefined" && _TB_HELPER_SKIP_KEYS.has(k)) return;
+            out[k] = (typeof _tbState[k] === "object" && _tbState[k] !== null) ? JSON.parse(JSON.stringify(_tbState[k])) : _tbState[k];
+          });
+          return out;
+        })() : null;
+        const _shouldSyncTm = (spec === "toolbox:map" || _popoutTmTouched || (typeof hasTensionMapValues === "function" && hasTensionMapValues(_tbState)));
+        if (_shouldSyncTm) {
+          if (typeof saveTmCertPrefs === "function") saveTmCertPrefs();
+          const _tmLinkedClose = (typeof _tbState !== "object" || _tbState.tmLinkWheel !== false);
+          if (_tmLinkedClose && typeof saveActiveTensionMapToSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) {
+            saveActiveTensionMapToSlot(activeWheelSlot);
+            try {
+              const tmSnap = (typeof getSlotTensionMapCopy === "function") ? getSlotTensionMapCopy(activeWheelSlot) : null;
+              const patchPl = { v: 1, ts: Date.now(), seq: ++_popoutSyncSeqOut, from: "popout", kind: "tm_slot_patch", slot: activeWheelSlot, snap: tmSnap, tbPassive: tbPassiveOut };
+              if (window.opener && !window.opener.closed && typeof window.opener.receivePopoutCalcSync === "function") {
+                window.opener.receivePopoutCalcSync(patchPl);
               }
+              localStorage.setItem(LS_POPOUT_SYNC_KEY, JSON.stringify(patchPl));
+            } catch (e) {}
+          } else if (typeof captureActiveTensionMapSnapshot === "function") {
+            try {
+              const rawSnap = captureActiveTensionMapSnapshot();
+              const hasRawVals = (typeof hasTensionMapValues === "function") && hasTensionMapValues(rawSnap);
+              const rawPl = { v: 1, ts: Date.now(), seq: ++_popoutSyncSeqOut, from: "popout", kind: "tm_raw_patch", tmLinkWheel: _tmLinkedClose, rawTm: hasRawVals ? rawSnap : null, rawTmHasVals: hasRawVals, tbPassive: tbPassiveOut };
+              if (window.opener && !window.opener.closed && typeof window.opener.receivePopoutCalcSync === "function") {
+                window.opener.receivePopoutCalcSync(rawPl);
+              }
+              localStorage.setItem(LS_POPOUT_SYNC_KEY, JSON.stringify(rawPl));
+              if (typeof isRememberSessionEnabled === "function" && isRememberSessionEnabled()) {
+                let sess = null;
+                try { sess = JSON.parse(localStorage.getItem(LS_SESSION_KEY) || "null"); } catch (e2) {}
+                if (!sess || sess.v !== 1) sess = { v: 1, ts: Date.now(), activeSlot: activeWheelSlot || "", VR: null, HR: null, tmVR: null, tmHR: null };
+                sess.ts = Date.now();
+                sess.tmLinkWheel = _tmLinkedClose;
+                sess.rawTm = hasRawVals ? rawSnap : null;
+                if (sess.VR || sess.HR || sess.tmVR || sess.tmHR || sess.rawTm) {
+                  localStorage.setItem(LS_SESSION_KEY, JSON.stringify(sess));
+                }
+              }
+            } catch (e) {}
+          }
+        } else if (tbPassiveOut) {
+          try {
+            const pasPl = { v: 1, ts: Date.now(), seq: ++_popoutSyncSeqOut, from: "popout", kind: "tb_passive_patch", tbPassive: tbPassiveOut };
+            if (window.opener && !window.opener.closed && typeof window.opener.receivePopoutCalcSync === "function") {
+              window.opener.receivePopoutCalcSync(pasPl);
             }
+            localStorage.setItem(LS_POPOUT_SYNC_KEY, JSON.stringify(pasPl));
           } catch (e) {}
         }
       }
@@ -50212,7 +50431,19 @@ function receivePopoutCalcSync(payload) {
   _lastPopoutSyncTs = stamp;
   _lastPopoutSyncSeq = seq;
   try {
+    const _applyTbPassivePatch = (tp) => {
+      if (!tp || typeof tp !== "object" || typeof _tbState !== "object") return;
+      Object.keys(tp).forEach(k => {
+        if (typeof _TB_HELPER_SKIP_KEYS !== "undefined" && _TB_HELPER_SKIP_KEYS.has(k)) return;
+        _tbState[k] = (typeof tp[k] === "object" && tp[k] !== null) ? JSON.parse(JSON.stringify(tp[k])) : tp[k];
+      });
+    };
+    if (payload.kind === "tb_passive_patch") {
+      _applyTbPassivePatch(payload.tbPassive);
+      return;
+    }
     if (payload.kind === "tm_slot_patch" && (payload.slot === "VR" || payload.slot === "HR")) {
+      _applyTbPassivePatch(payload.tbPassive);
       const snapCopy = payload.snap ? JSON.parse(JSON.stringify(payload.snap)) : null;
       if (typeof _slotTensionMaps === "object" && _slotTensionMaps) {
         _slotTensionMaps[payload.slot] = snapCopy;
@@ -50236,11 +50467,13 @@ function receivePopoutCalcSync(payload) {
       return;
     }
     if (payload.kind === "tm_raw_patch") {
+      _applyTbPassivePatch(payload.tbPassive);
       if (typeof _tbState === "object") {
         if (payload.tmLinkWheel !== undefined) _tbState.tmLinkWheel = !!payload.tmLinkWheel;
         if (payload.rawTm && typeof payload.rawTm === "object") {
-          _TM_KEYS.forEach(k => { if (payload.rawTm[k] !== undefined) _tbState[k] = _cloneTmVal(payload.rawTm[k]); });
+          _applyTmSnapToLiveState(payload.rawTm, payload.rawTm.tmWheelType || activeWheelSlot);
         } else if (payload.rawTm === null) {
+          _resetTmTransientUiState();
           _tbState.tmL = []; _tbState.tmR = []; _tbState.tmBeforeL = []; _tbState.tmBeforeR = []; _tbState.tmBeforeMeta = null; _tbState.tmLatMm = ""; _tbState.tmRadMm = "";
         }
         if (typeof isTmMapActive === "function" && isTmMapActive() && typeof renderTbTensionMap === "function") {
@@ -50315,8 +50548,9 @@ function receiveDockBackFromPopout(spec, ts) {
             if (typeof _tbState === "object") _tbState.tmLinkWheel = (transfer.tmLinkWheel !== false);
             if (transfer.tmLinkWheel === false && typeof _tbState === "object") {
               if (transfer.rawTm) {
-                _TM_KEYS.forEach(k => { if (transfer.rawTm[k] !== undefined) _tbState[k] = _cloneTmVal(transfer.rawTm[k]); });
+                _applyTmSnapToLiveState(transfer.rawTm, transfer.rawTm.tmWheelType || activeWheelSlot);
               } else {
+                _resetTmTransientUiState();
                 _tbState.tmL = []; _tbState.tmR = []; _tbState.tmBeforeL = []; _tbState.tmBeforeR = []; _tbState.tmBeforeMeta = null; _tbState.tmLatMm = ""; _tbState.tmRadMm = "";
               }
             } else if (typeof loadTensionMapFromSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) {
@@ -50555,8 +50789,9 @@ window.addEventListener("storage", function(ev) {
           if (typeof _tbState === "object" && raw.tmLinkWheel === false) {
             _tbState.tmLinkWheel = false;
             if (raw.rawTm) {
-              _TM_KEYS.forEach(k => { if (raw.rawTm[k] !== undefined) _tbState[k] = _cloneTmVal(raw.rawTm[k]); });
+              _applyTmSnapToLiveState(raw.rawTm, raw.rawTm.tmWheelType || activeWheelSlot);
             } else {
+              _resetTmTransientUiState();
               _tbState.tmL = []; _tbState.tmR = []; _tbState.tmBeforeL = []; _tbState.tmBeforeR = []; _tbState.tmBeforeMeta = null; _tbState.tmLatMm = ""; _tbState.tmRadMm = "";
             }
           } else {
