@@ -10971,7 +10971,7 @@
 
 </style>
 </head>
-<body>
+<body class="dark-mode">
 <div class="app-container">
   <div class="ws-toolbar">
     <div class="ws-group ws-group-wheels">
@@ -10997,7 +10997,7 @@
     <tr>
       <td colspan="3" class="title-banner">
         <div class="theme-wrap">
-          <button type="button" class="theme-btn" id="btn_theme" onclick="toggleTheme()" title="Hell / Dunkel">🌙</button>
+          <button type="button" class="theme-btn" id="btn_theme" onclick="toggleTheme()" title="Hell / Dunkel">☀️</button>
           <button type="button" class="theme-btn" id="btn_tips" onclick="toggleTips()" title="Tipps &amp; rote Marker ein/aus">💡</button>
           <button type="button" class="theme-btn" id="btn_guides" onclick="openGuidesModal()" title="Anleitungen &amp; Tipps">📖</button>
           <span class="theme-sep" aria-hidden="true"></span>
@@ -12513,7 +12513,7 @@ const I18N = {
     "fr_cat_toolbox_t": "Werkzeug-Daten (Tensiometer, Zertifikat & Checkliste)",
     "fr_cat_toolbox_d": "Setzt eigene Tensiometer-Kalibrierkurven, gespeicherte Zertifikat-Vorgaben, die 12-Schritt-Aufbaucheckliste und das Werkzeug-Menü zurück.",
     "fr_cat_settings_t": "App-Einstellungen & Druck-Kopfzeile",
-    "fr_cat_settings_d": "Setzt Sprache (EN), Design (Hell), Tipps/Marker (An), Sitzung merken (An), Standardwerte (Einheit N, Rundung 1 mm, Felgenlimit 1200 N, Nabenlimit 1200 N, Zielspannung 1140 N, Tensiometer), Auftrags-/Druck-Kopfzeile sowie ausgeblendete Rückfragen auf Standard zurück.",
+    "fr_cat_settings_d": "Setzt Sprache (EN), Design (Dunkel), Tipps/Marker (An), Sitzung merken (An), Standardwerte (Einheit N, Rundung 1 mm, Felgenlimit 1200 N, Nabenlimit 1200 N, Zielspannung 1140 N, Tensiometer), Auftrags-/Druck-Kopfzeile sowie ausgeblendete Rückfragen auf Standard zurück.",
     "fr_confirm_title": "⚠️ Wirklich unwiderruflich zurücksetzen?",
     "fr_confirm_intro": "Folgende Bereiche werden jetzt dauerhaft gelöscht und können nicht wiederhergestellt werden:",
     "fr_confirm_critical": "Achtung: Auch deine eigene Datenbank, Projekte und/oder das Werkstatt-Lager sind ausgewählt und gehen ohne Backup dauerhaft verloren!",
@@ -14563,7 +14563,7 @@ const I18N = {
     "fr_cat_toolbox_t": "Workshop Tool Data (Tensiometer, Certificate & Checklist)",
     "fr_cat_toolbox_d": "Resets custom tensiometer calibration curves, saved PDF certificate defaults, the 12-step build checklist, and toolbox layout.",
     "fr_cat_settings_t": "App Settings & Print Header",
-    "fr_cat_settings_d": "Resets language (EN), theme (Light), tips/markers (On), remember session (On), defaults (unit N, rounding 1 mm, rim limit 1200 N, hub limit 1200 N, target 1140 N, tensiometer), order/print header fields, and dismissed confirmation prompts.",
+    "fr_cat_settings_d": "Resets language (EN), theme (Dark), tips/markers (On), remember session (On), defaults (unit N, rounding 1 mm, rim limit 1200 N, hub limit 1200 N, target 1140 N, tensiometer), order/print header fields, and dismissed confirmation prompts.",
     "fr_confirm_title": "⚠️ Permanently reset selected data?",
     "fr_confirm_intro": "The following categories will be permanently erased and cannot be recovered:",
     "fr_confirm_critical": "Warning: Your custom database, projects, and/or workshop inventory are selected and will be permanently lost without a backup!",
@@ -16613,7 +16613,7 @@ const I18N = {
     "fr_cat_toolbox_t": "Дані інструментів (тензометр, сертифікат і чек-лист)",
     "fr_cat_toolbox_d": "Скидає власні калібрувальні криві тензометра, збережені дані сертифіката PDF, чек-лист на 12 кроків і стан меню інструментів.",
     "fr_cat_settings_t": "Налаштування програми та шапка друку",
-    "fr_cat_settings_d": "Повертає мову (EN), світлу тему, підказки/маркери (Увімк.), збереження сесії (Увімк.), стандартні значення (одиниці N, округлення 1 мм, ліміт обода 1200 N, ліміт втулки 1200 N, ціль 1140 N, тензометр), шапку замовлення для друку та приховані запити підтвердження.",
+    "fr_cat_settings_d": "Повертає мову (EN), темну тему, підказки/маркери (Увімк.), збереження сесії (Увімк.), стандартні значення (одиниці N, округлення 1 мм, ліміт обода 1200 N, ліміт втулки 1200 N, ціль 1140 N, тензометр), шапку замовлення для друку та приховані запити підтвердження.",
     "fr_confirm_title": "⚠️ Точно безповоротно скинути?",
     "fr_confirm_intro": "Наступні розділи буде назавжди видалено без можливості відновлення:",
     "fr_confirm_critical": "Увага: обрано власну базу даних, проєкти та/або склад майстерні — без резервної копії ці дані буде втрачено назавжди!",
@@ -19359,7 +19359,7 @@ function exportCustomDB() {
   const tbMenuHiddenPref = (typeof _tbState === "object" && !!_tbState.menuHidden);
   const hasNonDefPrefs = (tensionUnit !== "N")
     || (currentLang && currentLang !== detectBrowserLang())
-    || document.body.classList.contains("dark-mode")
+    || !document.body.classList.contains("dark-mode")
     || document.body.classList.contains("tips-off")
     || isInvDelConfirmSkipped()
     || tbMenuHiddenPref;
@@ -23473,8 +23473,8 @@ function loadFromHash(silentOnEmpty = true) {
 // DARK MODE (Local Preference, Print always stays Light)
 // =========================================================================
 function initTheme() {
-  let dark = false;
-  try { dark = localStorage.getItem(LS_THEME_KEY) === "dark"; } catch (e) {}
+  let dark = true;
+  try { dark = localStorage.getItem(LS_THEME_KEY) !== "light"; } catch (e) {}
   applyTheme(dark, false);
 }
 
@@ -40233,7 +40233,7 @@ function _hasStoredSettingsData() {
   try {
     const _storedLang = localStorage.getItem(LS_LANG_KEY);
     if (_storedLang && _storedLang !== detectBrowserLang()) return true;
-    if (localStorage.getItem(LS_THEME_KEY) === "dark") return true;
+    if (localStorage.getItem(LS_THEME_KEY) === "light") return true;
     if (localStorage.getItem(LS_TIPS_KEY) === "off") return true;
     if (localStorage.getItem(LS_TENSION_UNIT_KEY) === "kgf") return true;
     if (localStorage.getItem(LS_PRINT_CFG_KEY)) return true;
@@ -40703,7 +40703,7 @@ async function executeFactoryReset(selectedIds, isFullReset) {
       date: "",
       note: ""
     };
-    applyTheme(false, false);
+    applyTheme(true, false);
     applyTips(true, false);
     if (typeof applyTensionUnitUI === "function") applyTensionUnitUI("N", !has("session"), false);
     const cTen = document.getElementById("c_tension");
@@ -50381,7 +50381,7 @@ window.addEventListener("storage", function(ev) {
       return;
     }
     if (ev.key === LS_THEME_KEY && document.body.classList.contains("popout-mode")) {
-      applyTheme(ev.newValue === "dark", false);
+      applyTheme(ev.newValue !== "light", false);
       return;
     }
     if (ev.key === LS_LANG_KEY && document.body.classList.contains("popout-mode")) {
