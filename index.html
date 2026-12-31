@@ -3855,6 +3855,38 @@
     .stk-pill.ok { background: #E8F8F0; color: #1E8449; border: 1px solid #A9DFBF; }
     .stk-pill.low { background: #FEF5E7; color: #B9770E; border: 1px solid #F5CBA7; }
     .stk-pill.none { background: #FDEDEC; color: #C0392B; border: 1px solid #F5B7B1; }
+    .chosen-len-line {
+      display: flex;
+      justify-content: center;
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+    .chosen-len-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 6px;
+      border-radius: 9px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: #FEF5E7;
+      color: #B9770E;
+      border: 1px solid #F5B041;
+      cursor: pointer;
+    }
+    body.dark-mode .chosen-len-pill {
+      background: #3D2B10;
+      color: #F8C471;
+      border-color: #B7791F;
+    }
+    @media print {
+      .chosen-len-pill {
+        background: #FEF5E7 !important;
+        color: #9A5B04 !important;
+        border: 1px solid #E67E22 !important;
+        font-size: 8.5px !important;
+      }
+    }
     body.dark-mode .stk-pill.ok { background: #143624; color: #7DCEA0; border-color: #1E6B40; }
     body.dark-mode .stk-pill.low { background: #3D2B10; color: #F8C471; border-color: #7E5109; }
     body.dark-mode .stk-pill.none { background: #3E1A1A; color: #F1948A; border-color: #78281F; }
@@ -12762,6 +12794,8 @@ const I18N = {
     "exp_len_calc": "Berechnet",
     "exp_len_r1": "1-mm-Raster",
     "exp_len_r2": "2-mm-Raster",
+    "exp_len_chosen": "Gewählt (Check)",
+    "chosen_len_tip": "Aus Speichen-Check gewählt (Klick zum Bearbeiten)",
     "exp_radial": "Radial (0x)",
     "tb_why_rev_erd": "Wofür wird dieses Werkzeug genutzt?\nErmittelt den realen ERD einer unbekannten oder nicht dokumentierten Felge aus einem bestehenden Laufrad — einfach durch Ausmessen einer ausgebauten Speiche.\n\nTypischer Einsatz: Reparatur ohne Felgen-Datenblatt, Kontrolle fragwürdiger Herstellerangaben (OEM) oder schnelle Neubestellung nach Felgenschaden.",
     "tb_why_rerim": "Wofür wird dieses Werkzeug genutzt?\nDurchsucht die Felgendatenbank nach Ersatzfelgen, die exakt zu deinen bereits vorhandenen Speichenlängen passen.\n\nTypischer Einsatz: Felge gerissen oder durchgebremst — neue Felge umspeichen, ohne neue Speichen kaufen zu müssen.",
@@ -14829,6 +14863,8 @@ const I18N = {
     "exp_len_calc": "Calculated",
     "exp_len_r1": "1 mm step",
     "exp_len_r2": "2 mm step",
+    "exp_len_chosen": "Selected (Check)",
+    "chosen_len_tip": "Selected via Spoke Check (click to edit)",
     "exp_radial": "Radial (0x)",
     "tb_why_rev_erd": "What is this tool for?\nBack-calculates the true ERD of an undocumented or OEM rim directly from a built wheel by measuring one removed spoke.\n\nWhen to use: Servicing wheels without rim specs, verifying questionable OEM ERD claims, or ordering replacements after rim damage.",
     "tb_why_rerim": "What is this tool for?\nSearches the rim catalog for drop-in replacement rims that match the exact lengths of your existing spokes.\n\nWhen to use: Replacing a cracked or worn rim while reusing the existing spoke set without re-buying spokes.",
@@ -16896,6 +16932,8 @@ const I18N = {
     "exp_len_calc": "Розрахункова",
     "exp_len_r1": "Крок 1 мм",
     "exp_len_r2": "Крок 2 мм",
+    "exp_len_chosen": "Обрано (Check)",
+    "chosen_len_tip": "Обрано у Перевірці спиць (клік — змінити)",
     "exp_radial": "радіально (0x)",
     "tb_why_rev_erd": "Навіщо потрібен цей інструмент?\nВизначає реальний ERD невідомого або OEM-обода безпосередньо із зібраного колеса за фактичною довжиною однієї викрученої спиці.\n\nКоли застосовувати: ремонт колеса без каталожних даних на обід, перевірка сумнівного заводського ERD або підбір заміни після пошкодження обода.",
     "tb_why_rerim": "Навіщо потрібен цей інструмент?\nШукає в базі ободи-замінники, які точно підходять під довжину ваших наявних спиць.\n\nКоли застосовувати: заміна тріснутого чи зношеного обода без купівлі нового комплекту спиць.",
@@ -17907,12 +17945,31 @@ function toggleSideLink(kind) {
   sideLinks[kind] = !sideLinks[kind];
   if (sideLinks[kind]) {
     if (kind === "hub") {
+      let hubGeoMutated = false;
       [["c21", "d21"], ["c22", "d22"], ["c23", "d23"], ["c23b", "d23b"]].forEach(([lId, rId]) => {
         const lEl = document.getElementById(lId), rEl = document.getElementById(rId);
         if (!lEl || !rEl) return;
-        if (lEl.value !== "") rEl.value = lEl.value;
-        else if (rEl.value !== "") lEl.value = rEl.value;
+        if (lEl.value !== "" && rEl.value !== lEl.value) { rEl.value = lEl.value; hubGeoMutated = true; }
+        else if (lEl.value === "" && rEl.value !== "") { lEl.value = rEl.value; hubGeoMutated = true; }
       });
+      if (hubGeoMutated) {
+        const c18H = document.getElementById("c18");
+        const c19H = document.getElementById("c19");
+        if (c18H && c19H && c18H.value && c18H.value !== "Manuelle Eingabe" && !(c18H.value === "Eigene Datenbank" && c19H.value === "+ Neues Modell hinzufügen...") && findHubByContext(c18H.value, c19H.value)) {
+          editingCustomHub = null;
+          c18H.value = "Manuelle Eingabe";
+          populateSelect("c19", getFilteredHubs(), "opt_choose", "hubs");
+          c19H.value = "(Bitte Werte unten eintragen)";
+          lastHubManual = true;
+          clearSearch("hub");
+          const bSv = document.getElementById("btn_save_hub"), bDl = document.getElementById("btn_del_hub"), bEd = document.getElementById("btn_edit_hub"), nR = document.getElementById("row_hub_note");
+          if (bSv) bSv.style.display = "inline-block";
+          if (bDl) bDl.style.display = "none";
+          if (bEd) bEd.style.display = "none";
+          if (nR) nR.style.display = "none";
+          updatePinButtons();
+        }
+      }
       ensureManualHubOnInput();
       recalc();
     } else if (kind === "spokes") {
@@ -18145,6 +18202,10 @@ function syncSpokesForBauart(targetBauart, showNotice = true) {
       populateSelect(mId, getFilteredSpokes(document.getElementById(bId).value), "opt_choose", "spokes");
     }
   });
+  if (typeof refreshNippleSelectForSide === "function") {
+    refreshNippleSelectForSide("L");
+    refreshNippleSelectForSide("R");
+  }
   if (showNotice && autoMapped) showToast(t("msg_sp_automap").replace("{0}", targetBauart), "ok");
 }
 
@@ -19129,7 +19190,7 @@ function onSearchInput(kind) {
       } else if (kind === "spoke") {
         meta.className = "search-item-meta " + (entry.fits ? "compat-ok" : "compat-no");
         const spTag = isStraightPullSpoke(it) ? "SP" : "J";
-        meta.textContent = (entry.fits ? "✓ " : "⇄ ") + spTag + " · " + fmtRawNum(it.w) + " g · Δ " + fmtDec(it.d, 1, true);
+        meta.textContent = (entry.fits ? "✓ " : "⇄ ") + spTag + " · " + fmtRawNum(it.w) + " " + (currentLang === "uk" ? "г" : "g") + " · Δ " + fmtDec(it.d, 1, true);
       } else {
         meta.className = "search-item-meta " + (entry.fits ? "compat-ok" : "compat-no");
         const mat = isAluNipple(it.m, it) ? "Alu" : "Brass";
@@ -20393,8 +20454,16 @@ function onGeneralChange(changedField = "") {
     const curW = document.getElementById("c5").value;
     const targetSlot = curW === "Vorderrad" ? "VR" : (curW === "Hinterrad" ? "HR" : "");
     if (!targetSlot) {
-      if (typeof saveActiveTensionMapToSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) {
-        saveActiveTensionMapToSlot(activeWheelSlot);
+      const prevSlotClr = activeWheelSlot;
+      if (prevSlotClr === "VR" || prevSlotClr === "HR") {
+        if (typeof saveActiveTensionMapToSlot === "function") saveActiveTensionMapToSlot(prevSlotClr);
+        const c5ElClr = document.getElementById("c5");
+        const prevC5Clr = prevSlotClr === "VR" ? "Vorderrad" : "Hinterrad";
+        if (c5ElClr) c5ElClr.value = prevC5Clr;
+        const prevSnapClr = captureFormSnapshot();
+        if (c5ElClr) c5ElClr.value = curW;
+        prevSnapClr.c5 = prevC5Clr;
+        wheelsetSlots[prevSlotClr] = hasSlotContent(prevSnapClr) ? prevSnapClr : null;
       }
       activeWheelSlot = "";
       updateWheelsetUI();
@@ -20735,14 +20804,18 @@ function onHubGeoInput(field = "", side = "") {
 }
 
 function onSpokeHoleChange(side) {
-  ensureManualHubOnInput();
-  if ((side === "L" || side === "R") && (document.getElementById("c6").value || "J-Bend") !== "Straight-Pull") {
+  if (sideLinks.hub && (side === "L" || side === "R")) {
+    const srcEl = document.getElementById(side === "L" ? "c23" : "d23");
+    const dstEl = document.getElementById(side === "L" ? "d23" : "c23");
+    if (srcEl && dstEl) dstEl.value = srcEl.value;
+  } else if ((side === "L" || side === "R") && (document.getElementById("c6").value || "J-Bend") !== "Straight-Pull") {
     const srcEl = document.getElementById(side === "L" ? "c23" : "d23");
     const dstEl = document.getElementById(side === "L" ? "d23" : "c23");
     if (srcEl && dstEl && srcEl.value !== "" && dstEl.value === "") {
       dstEl.value = srcEl.value;
     }
   }
+  ensureManualHubOnInput();
   recalc();
 }
 
@@ -21979,8 +22052,28 @@ function recalc() {
     d46El.title = buildDeltaTip(delta2R, nipLenR) + " · " + t("res_copy_tip");
     d46El.classList.add("res-copyable");
     if (Math.abs(d2RRound) > 0.80) d46El.classList.add("res-warn-delta");
+    const _effFitRec = (typeof _ckState === "object") ? (() => {
+      const sigR = exL.toFixed(2) + "|" + exR.toFixed(2);
+      if (_ckState.fitSig && _ckState.fitSig !== sigR) {
+        _ckState.fitTestL = null;
+        _ckState.fitTestR = null;
+        _ckState.fitSig = sigR;
+      }
+      return {
+        fitL: (_ckState.fitTestL !== null && _ckState.fitTestL !== undefined) ? _ckState.fitTestL : null,
+        fitR: (_ckState.fitTestR !== null && _ckState.fitTestR !== undefined) ? _ckState.fitTestR : null,
+        roundMode: _ckState.roundMode || "1mm"
+      };
+    })() : { fitL: null, fitR: null, roundMode: "1mm" };
     if (typeof renderInventoryResultBadges === "function") {
-      renderInventoryResultBadges({ spL, spR, r1L, r1R, r2L, r2R, nL, nR });
+      renderInventoryResultBadges({
+        spL, spR,
+        r1L: (_effFitRec.roundMode !== "2mm" && _effFitRec.fitL !== null) ? _effFitRec.fitL : r1L,
+        r1R: (_effFitRec.roundMode !== "2mm" && _effFitRec.fitR !== null) ? _effFitRec.fitR : r1R,
+        r2L: (_effFitRec.roundMode === "2mm" && _effFitRec.fitL !== null) ? _effFitRec.fitL : r2L,
+        r2R: (_effFitRec.roundMode === "2mm" && _effFitRec.fitR !== null) ? _effFitRec.fitR : r2R,
+        nL, nR
+      });
     }
 
     if (hasTargetN) {
@@ -22079,6 +22172,7 @@ function recalc() {
       dl: c21, dr: d21, wl: c22, wr: d22, aa22, ab22,
       sensErd, sensPcd
     };
+    if (typeof renderChosenSpokeLenBadges === "function") renderChosenSpokeLenBadges(window.lastCalcState);
     renderDishDiagram();
     syncCurrentSlotSnapshot();
   } else {
@@ -23484,9 +23578,14 @@ function formatExportCross(cL, cR) {
 function buildExportSpecText() {
   syncCurrentSlotSnapshot();
   const wheels = [];
-  if (wheelsetSlots.VR && wheelsetSlots.VR.calc && wheelsetSlots.VR.calc.ok) wheels.push({ slot: "VR", snap: wheelsetSlots.VR });
-  if (wheelsetSlots.HR && wheelsetSlots.HR.calc && wheelsetSlots.HR.calc.ok) wheels.push({ slot: "HR", snap: wheelsetSlots.HR });
-  if (wheels.length === 0 && window.lastCalcState && window.lastCalcState.ok) wheels.push({ slot: "GEN", snap: captureFormSnapshot() });
+  const _expFreeGen = (!activeWheelSlot && window.lastCalcState && window.lastCalcState.ok && ((document.getElementById("c5") || {}).value || "") === "");
+  if (_expFreeGen) {
+    wheels.push({ slot: "GEN", snap: captureFormSnapshot() });
+  } else {
+    if (wheelsetSlots.VR && wheelsetSlots.VR.calc && wheelsetSlots.VR.calc.ok) wheels.push({ slot: "VR", snap: wheelsetSlots.VR });
+    if (wheelsetSlots.HR && wheelsetSlots.HR.calc && wheelsetSlots.HR.calc.ok) wheels.push({ slot: "HR", snap: wheelsetSlots.HR });
+    if (wheels.length === 0 && window.lastCalcState && window.lastCalcState.ok) wheels.push({ slot: "GEN", snap: captureFormSnapshot() });
+  }
   if (wheels.length === 0) return "";
   const isSet = wheels.length === 2;
   const ew = calcOrderExtraWeight(wheels);
@@ -23512,6 +23611,12 @@ function buildExportSpecText() {
     const lenR2Str = isLenSym
       ? (st.r2L + " mm")
       : ("L " + st.r2L + " mm / R " + st.r2R + " mm");
+    const _effExp = getEffectiveSpokeLensForSnap(snap);
+    const lenChosenStr = (_effExp.isCustomL || _effExp.isCustomR)
+      ? ((Math.abs(_effExp.lenL - _effExp.lenR) < 0.01)
+        ? (fmtSpokeLenShort(_effExp.lenL) + " mm")
+        : ("L " + fmtSpokeLenShort(_effExp.lenL) + " mm / R " + fmtSpokeLenShort(_effExp.lenR) + " mm"))
+      : "";
 
     const patShort = (snap.c15b && snap.c15b !== "std") ? formatDrillPatternShort(snap.c15b) : "";
     const patStr = patShort ? (" · " + patShort) : "";
@@ -23535,7 +23640,7 @@ function buildExportSpecText() {
     const sizeStr = snap.c8 ? (snap.c8 + '"') : "—";
     const rimDisp = _cleanSnapTitle(meta.rimTitle, snap.c11, snap.c12, "—");
     const hubDisp = _cleanSnapTitle(meta.hubTitle, snap.c18, snap.c19, "—");
-    return { slot, wLbl: slot === "VR" ? t("ws_vr") : (slot === "HR" ? t("ws_hr") : t("lbl_wheel")), size: sizeStr, bauart: snap.c6, hTxt, rim: rimDisp, erd: fmtRawNum(snap.c13), offNum, off: fmtRawNum(snap.c14), hub: hubDisp, spStr, nipStr, crossTxt, lenExactStr, lenR1Str, lenR2Str, patStr, tensStr, wStr };
+    return { slot, wLbl: slot === "VR" ? t("ws_vr") : (slot === "HR" ? t("ws_hr") : t("lbl_wheel")), size: sizeStr, bauart: snap.c6, hTxt, rim: rimDisp, erd: fmtRawNum(snap.c13), offNum, off: fmtRawNum(snap.c14), hub: hubDisp, spStr, nipStr, crossTxt, lenExactStr, lenR1Str, lenR2Str, lenChosenStr, patStr, tensStr, wStr };
   };
 
   const out = [];
@@ -23553,6 +23658,7 @@ function buildExportSpecText() {
     out.push("  · " + t("exp_len_calc") + ": " + w.lenExactStr);
     out.push("  · " + t("exp_len_r1") + ": " + w.lenR1Str);
     out.push("  · " + t("exp_len_r2") + ": " + w.lenR2Str);
+    if (w.lenChosenStr) out.push("  · " + t("exp_len_chosen") + ": " + w.lenChosenStr);
     out.push("- " + t("exp_lbl_nipples") + ": " + w.nipStr);
     out.push("- " + t("exp_lbl_tens") + ": " + w.tensStr);
     out.push("- " + t("exp_lbl_weight") + ": " + w.wStr);
@@ -23568,9 +23674,14 @@ function buildListingDescriptionText() {
     saveActiveTensionMapToSlot(activeWheelSlot);
   }
   const wheels = [];
-  if (wheelsetSlots.VR && wheelsetSlots.VR.calc && wheelsetSlots.VR.calc.ok) wheels.push({ slot: "VR", snap: wheelsetSlots.VR });
-  if (wheelsetSlots.HR && wheelsetSlots.HR.calc && wheelsetSlots.HR.calc.ok) wheels.push({ slot: "HR", snap: wheelsetSlots.HR });
-  if (wheels.length === 0 && window.lastCalcState && window.lastCalcState.ok) wheels.push({ slot: "GEN", snap: captureFormSnapshot() });
+  const _lstFreeGen = (!activeWheelSlot && window.lastCalcState && window.lastCalcState.ok && ((document.getElementById("c5") || {}).value || "") === "");
+  if (_lstFreeGen) {
+    wheels.push({ slot: "GEN", snap: captureFormSnapshot() });
+  } else {
+    if (wheelsetSlots.VR && wheelsetSlots.VR.calc && wheelsetSlots.VR.calc.ok) wheels.push({ slot: "VR", snap: wheelsetSlots.VR });
+    if (wheelsetSlots.HR && wheelsetSlots.HR.calc && wheelsetSlots.HR.calc.ok) wheels.push({ slot: "HR", snap: wheelsetSlots.HR });
+    if (wheels.length === 0 && window.lastCalcState && window.lastCalcState.ok) wheels.push({ slot: "GEN", snap: captureFormSnapshot() });
+  }
   if (wheels.length === 0) return "";
   const isSet = wheels.length === 2;
   const ew = calcOrderExtraWeight(wheels);
@@ -23750,15 +23861,15 @@ function stripSnapForLink(snap) {
   if (!snap) return null;
   const out = {};
   ["c5","c6","c7","c8","c11","c12","c13","c14","c14b","c15","c15b","c15c","c18","c19","c21","d21","c22","d22","c23","d23","c23b","d23b","c27","d27","c28","d28","c29","d29","c33","d33","c34","d34","c35","ct","ctu"].forEach(k => {
-    if (snap[k] !== undefined && (snap[k] !== "" || k === "ct")) out[k] = snap[k];
+    if (snap[k] !== undefined && (snap[k] !== "" || k === "ct" || k === "c5")) out[k] = snap[k];
   });
   if (typeof snap._autoTarget === "boolean") out._autoTarget = snap._autoTarget;
   if (snap.cockpit && typeof snap.cockpit === "object") {
     const ck = {};
-    ["rimLimitN","hubLimitN","tensioMode","roundMode","wRim","wHub","wTotal","wIncValve","wIncTape"].forEach(k => {
+    ["rimLimitN","hubLimitN","tensioMode","roundMode","fitTestL","fitTestR","fitSig","wRim","wHub","wTotal","wIncValve","wIncTape"].forEach(k => {
       const v = snap.cockpit[k];
       if (typeof v === "boolean") { if (v) ck[k] = true; }
-      else if (v !== undefined && v !== "") ck[k] = v;
+      else if (v !== undefined && v !== null && v !== "") ck[k] = v;
     });
     if (Object.keys(ck).length) out.cockpit = ck;
   }
@@ -24000,7 +24111,7 @@ function toggleTensionUnit() {
 // =========================================================================
 // LIVE SVG DISH & OFFSET CROSS-SECTION DIAGRAM
 // =========================================================================
-function buildDishSvgMarkup(st, roundModeOverride = null, wheelSizeOverride = null) {
+function buildDishSvgMarkup(st, roundModeOverride = null, wheelSizeOverride = null, snapForChosen = null) {
   if (!st || !st.ok) return "";
   const colL = "#1A6696";
   const colR = "#D9534F";
@@ -24064,13 +24175,21 @@ function buildDishSvgMarkup(st, roundModeOverride = null, wheelSizeOverride = nu
     <rect x="${(xFlangeL - 3).toFixed(1)}" y="${(yAxle - hFlangeL).toFixed(1)}" width="6" height="${(hFlangeL * 2).toFixed(1)}" rx="1.5" fill="${colL}"/>
     <rect x="${(xFlangeR - 3).toFixed(1)}" y="${(yAxle - hFlangeR).toFixed(1)}" width="6" height="${(hFlangeR * 2).toFixed(1)}" rx="1.5" fill="${colR}"/>
 
-    <text x="16" y="34" font-size="11" font-weight="700" fill="${colL}">${escapeHtml(t("dish_left_lbl"))} (${st.nL} ${escapeHtml(t("unit_pcs"))})</text>
-    <text class="dish-fg" x="16" y="50" font-size="10.5" font-weight="700" fill="#2C3E50">${(roundModeOverride ? (roundModeOverride === "2mm") : (typeof _ckState === "object" && _ckState.roundMode === "2mm")) ? st.r2L : st.r1L} mm <tspan class="dish-muted-fill" fill="#7F8C8D" font-weight="600">(${fmtDec(st.exL, 1)})</tspan></text>
+    ${(() => {
+      const _efD = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(snapForChosen, roundModeOverride) : null;
+      const _u2D = roundModeOverride ? (roundModeOverride === "2mm") : (typeof _ckState === "object" && _ckState.roundMode === "2mm");
+      const _dLenL = _efD ? fmtSpokeLenShort(_efD.lenL) : String(_u2D ? st.r2L : st.r1L);
+      const _dLenR = _efD ? fmtSpokeLenShort(_efD.lenR) : String(_u2D ? st.r2R : st.r1R);
+      const _dPreL = (_efD && _efD.isCustomL) ? "✓ " : "";
+      const _dPreR = (_efD && _efD.isCustomR) ? "✓ " : "";
+      return `<text x="16" y="34" font-size="11" font-weight="700" fill="${colL}">${escapeHtml(t("dish_left_lbl"))} (${st.nL} ${escapeHtml(t("unit_pcs"))})</text>
+    <text class="dish-fg" x="16" y="50" font-size="10.5" font-weight="700" fill="#2C3E50">${_dPreL}${_dLenL} mm <tspan class="dish-muted-fill" fill="#7F8C8D" font-weight="600">(${fmtDec(st.exL, 1)})</tspan></text>
     <text class="dish-muted-fill" x="16" y="65" font-size="10" fill="#7F8C8D">WL ${fmtDec(st.wl, 1)} mm · ${fmtDec(st.angleLatL, 1)}°</text>
     <text class="${warnL ? "dish-warn-txt" : ""}" x="16" y="80" font-size="10" font-weight="700" fill="${warnL ? "#D35400" : colL}">${escapeHtml(tStrL)}</text>
 
     <text x="724" y="34" text-anchor="end" font-size="11" font-weight="700" fill="${colR}">${escapeHtml(t("dish_right_lbl"))} (${st.nR} ${escapeHtml(t("unit_pcs"))})</text>
-    <text class="dish-fg" x="724" y="50" text-anchor="end" font-size="10.5" font-weight="700" fill="#2C3E50">${(roundModeOverride ? (roundModeOverride === "2mm") : (typeof _ckState === "object" && _ckState.roundMode === "2mm")) ? st.r2R : st.r1R} mm <tspan class="dish-muted-fill" fill="#7F8C8D" font-weight="600">(${fmtDec(st.exR, 1)})</tspan></text>
+    <text class="dish-fg" x="724" y="50" text-anchor="end" font-size="10.5" font-weight="700" fill="#2C3E50">${_dPreR}${_dLenR} mm <tspan class="dish-muted-fill" fill="#7F8C8D" font-weight="600">(${fmtDec(st.exR, 1)})</tspan></text>`;
+    })()}
     <text class="dish-muted-fill" x="724" y="65" text-anchor="end" font-size="10" fill="#7F8C8D">WR ${fmtDec(st.wr, 1)} mm · ${fmtDec(st.angleLatR, 1)}°</text>
     <text class="${warnR ? "dish-warn-txt" : ""}" x="724" y="80" text-anchor="end" font-size="10" font-weight="700" fill="${warnR ? "#D35400" : colR}">${escapeHtml(tStrR)}</text>
   </svg>`;
@@ -24316,7 +24435,7 @@ function buildWeaveZoomSvg(crossCount, isSP) {
   </div>`;
 }
 
-function buildLacingSvgMarkup(st, forPrintOverview, roundModeOverride) {
+function buildLacingSvgMarkup(st, forPrintOverview, roundModeOverride, snapForChosen = null) {
   const W = 324, H = 312;
   const cx = 162, cy = 162;
   const rRimPx = 108;
@@ -24564,7 +24683,8 @@ function buildLacingSvgMarkup(st, forPrintOverview, roundModeOverride) {
 
   const sideName = (s) => (s === "L" ? t("lacing_side_l") : t("lacing_side_r"));
   const _lacUse2 = (roundModeOverride === "1mm" || roundModeOverride === "2mm") ? (roundModeOverride === "2mm") : (typeof _ckState === "object" && _ckState.roundMode === "2mm");
-  const sideLen = (s) => (s === "L" ? (_lacUse2 ? st.r2L : st.r1L) : (_lacUse2 ? st.r2R : st.r1R));
+  const _efLac = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(snapForChosen, roundModeOverride) : null;
+  const sideLen = (s) => _efLac ? fmtSpokeLenShort(s === "L" ? _efLac.lenL : _efLac.lenR) : String(s === "L" ? (_lacUse2 ? st.r2L : st.r1L) : (_lacUse2 ? st.r2R : st.r1R));
 
   // Pick highlighted focus spoke near 12 o'clock & exact crossed Red spokes
   let focusBlue = null;
@@ -25947,9 +26067,9 @@ function buildCockpitSummaryText(st, snap) {
   const snapCk = (snap && snap.cockpit && typeof snap.cockpit === "object") ? snap.cockpit : null;
   const effRound = (snapCk && (snapCk.roundMode === "1mm" || snapCk.roundMode === "2mm")) ? snapCk.roundMode : _ckState.roundMode;
   const effTensio = (snapCk && snapCk.tensioMode && typeof TENSIO_METERS === "object" && TENSIO_METERS[snapCk.tensioMode]) ? snapCk.tensioMode : _ckState.tensioMode;
-  const use2 = (effRound === "2mm");
-  const lenL = use2 ? st.r2L : st.r1L;
-  const lenR = use2 ? st.r2R : st.r1R;
+  const _effSum = getEffectiveSpokeLensForSnap(snap || null, effRound);
+  const lenL = fmtSpokeLenShort(_effSum.lenL);
+  const lenR = fmtSpokeLenShort(_effSum.lenR);
   const hasTgtSum = !!(st.targetN && st.targetN > 0);
   const baseN = hasTgtSum ? st.targetN : 0;
   const exactNL = baseN * st.tensionFactorL;
@@ -25995,6 +26115,68 @@ function setCockpitTensioMode(mode) {
   if (typeof scheduleCalcHistoryPush === "function") scheduleCalcHistoryPush(true);
 }
 
+function getEffectiveSpokeLensForSnap(snap, roundModeOverride) {
+  const st = (snap && snap.calc && snap.calc.ok) ? snap.calc : ((window.lastCalcState && window.lastCalcState.ok) ? window.lastCalcState : null);
+  if (!st) return { lenL: NaN, lenR: NaN, defL: NaN, defR: NaN, isCustomL: false, isCustomR: false, roundMode: "1mm" };
+  const ck = (snap && snap.cockpit && typeof snap.cockpit === "object")
+    ? snap.cockpit
+    : ((!snap && typeof _ckState === "object") ? _ckState : null);
+  const effRound = (roundModeOverride === "1mm" || roundModeOverride === "2mm")
+    ? roundModeOverride
+    : ((ck && (ck.roundMode === "1mm" || ck.roundMode === "2mm"))
+      ? ck.roundMode
+      : ((typeof _ckState === "object" && (_ckState.roundMode === "1mm" || _ckState.roundMode === "2mm")) ? _ckState.roundMode : "1mm"));
+  const use2 = (effRound === "2mm");
+  const defL = use2 ? st.r2L : st.r1L;
+  const defR = use2 ? st.r2R : st.r1R;
+  const exSig = (typeof st.exL === "number" && typeof st.exR === "number") ? (st.exL.toFixed(2) + "|" + st.exR.toFixed(2)) : "";
+  const sigOk = !!(ck && (!ck.fitSig || !exSig || ck.fitSig === exSig));
+  const fL = (sigOk && ck && ck.fitTestL !== null && ck.fitTestL !== undefined && ck.fitTestL !== "") ? Number(ck.fitTestL) : NaN;
+  const fR = (sigOk && ck && ck.fitTestR !== null && ck.fitTestR !== undefined && ck.fitTestR !== "") ? Number(ck.fitTestR) : NaN;
+  const isCustomL = (!isNaN(fL) && fL > 50 && fL < 450 && Math.abs(fL - defL) > 0.04);
+  const isCustomR = (!isNaN(fR) && fR > 50 && fR < 450 && Math.abs(fR - defR) > 0.04);
+  return {
+    lenL: isCustomL ? fL : defL,
+    lenR: isCustomR ? fR : defR,
+    defL, defR, isCustomL, isCustomR, roundMode: effRound
+  };
+}
+
+function fmtSpokeLenShort(v) {
+  const n = Number(v);
+  if (isNaN(n)) return "—";
+  return (Math.abs(n - Math.round(n)) < 0.01) ? String(Math.round(n)) : fmtDec(n, 1, false);
+}
+
+function renderChosenSpokeLenBadges(st) {
+  ["c45", "d45", "c46", "d46"].forEach(id => {
+    const c = document.getElementById(id);
+    if (c) { const old = c.querySelector(".chosen-len-line"); if (old) old.remove(); }
+  });
+  if (!st || !st.ok) return;
+  const eff = getEffectiveSpokeLensForSnap(null);
+  const addChosen = (cellId, lenVal, isCust) => {
+    if (!isCust) return;
+    const cell = document.getElementById(cellId);
+    if (!cell) return;
+    const div = document.createElement("div");
+    div.className = "chosen-len-line";
+    const pill = document.createElement("span");
+    pill.className = "chosen-len-pill";
+    pill.textContent = "✓ " + fmtSpokeLenShort(lenVal) + " mm";
+    pill.title = t("chosen_len_tip");
+    pill.onclick = (e) => { e.stopPropagation(); if (typeof openStockSpokeModal === "function") openStockSpokeModal("check"); };
+    div.appendChild(pill);
+    const stkLine = cell.querySelector(".stock-badge-line");
+    if (stkLine) cell.insertBefore(div, stkLine);
+    else cell.appendChild(div);
+  };
+  const tgtL = (eff.roundMode === "2mm") ? "c46" : "c45";
+  const tgtR = (eff.roundMode === "2mm") ? "d46" : "d45";
+  addChosen(tgtL, eff.lenL, eff.isCustomL);
+  addChosen(tgtR, eff.lenR, eff.isCustomR);
+}
+
 function syncCockpitFitToStockState(st) {
   if (!st || !st.ok || typeof _stockState !== "object") return;
   const use2 = (_ckState.roundMode === "2mm");
@@ -26012,6 +26194,7 @@ function setCockpitRoundMode(mode) {
   _ckState.fitTestR = null;
   if (typeof _orderState === "object") _orderState.roundMode = _ckState.roundMode;
   syncCockpitFitToStockState(window.lastCalcState);
+  if (typeof renderChosenSpokeLenBadges === "function") renderChosenSpokeLenBadges(window.lastCalcState);
   renderDishDiagram();
   if (typeof syncCurrentSlotSnapshot === "function") syncCurrentSlotSnapshot();
   if (typeof scheduleCalcHistoryPush === "function") scheduleCalcHistoryPush(true);
@@ -26022,6 +26205,9 @@ function resetCockpitFitTest() {
   _ckState.fitTestR = null;
   syncCockpitFitToStockState(window.lastCalcState);
   updateCockpitLiveFields();
+  if (typeof renderChosenSpokeLenBadges === "function") renderChosenSpokeLenBadges(window.lastCalcState);
+  if (typeof syncCurrentSlotSnapshot === "function") syncCurrentSlotSnapshot();
+  if (typeof scheduleCalcHistoryPush === "function") scheduleCalcHistoryPush(true);
 }
 
 function onCockpitRimLimitInput(val) {
@@ -26227,6 +26413,7 @@ function bindCockpitFitSliders() {
       else _ckState.fitTestL = snapped;
       syncCockpitFitToStockState(curSt);
       updateCockpitLiveFields();
+      if (typeof renderChosenSpokeLenBadges === "function") renderChosenSpokeLenBadges(curSt);
     };
     hit.addEventListener("pointerdown", (ev) => {
       if (ev.button !== undefined && ev.button !== 0) return;
@@ -26244,6 +26431,8 @@ function bindCockpitFitSliders() {
       if (!hit.classList.contains("dragging")) return;
       hit.classList.remove("dragging");
       try { hit.releasePointerCapture(ev.pointerId); } catch (e) {}
+      if (typeof syncCurrentSlotSnapshot === "function") syncCurrentSlotSnapshot();
+      if (typeof scheduleCalcHistoryPush === "function") scheduleCalcHistoryPush(true);
     };
     hit.addEventListener("pointerup", stopDrag);
     hit.addEventListener("pointercancel", stopDrag);
@@ -26252,6 +26441,9 @@ function bindCockpitFitSliders() {
       else _ckState.fitTestL = null;
       syncCockpitFitToStockState(window.lastCalcState);
       updateCockpitLiveFields();
+      if (typeof renderChosenSpokeLenBadges === "function") renderChosenSpokeLenBadges(window.lastCalcState);
+      if (typeof syncCurrentSlotSnapshot === "function") syncCurrentSlotSnapshot();
+      if (typeof scheduleCalcHistoryPush === "function") scheduleCalcHistoryPush(true);
     });
   });
 }
@@ -26634,10 +26826,11 @@ function buildCockpitMarkup(st, snap, forPrint) {
     _ckState.fitSig = curFitSig;
     syncCockpitFitToStockState(st);
   }
-  const hasCustomFitL = (!isPr && _ckState.fitTestL !== null && _ckState.fitTestL !== undefined && Math.abs(_ckState.fitTestL - defChL) > 0.04);
-  const hasCustomFitR = (!isPr && _ckState.fitTestR !== null && _ckState.fitTestR !== undefined && Math.abs(_ckState.fitTestR - defChR) > 0.04);
-  const chL = hasCustomFitL ? _ckState.fitTestL : defChL;
-  const chR = hasCustomFitR ? _ckState.fitTestR : defChR;
+  const _effFitCk = getEffectiveSpokeLensForSnap(isPr ? snap : null, effRound);
+  const hasCustomFitL = _effFitCk.isCustomL;
+  const hasCustomFitR = _effFitCk.isCustomR;
+  const chL = _effFitCk.lenL;
+  const chR = _effFitCk.lenR;
   const stretchL = (nL * chL) / (getSpokeMaterialProps(spL).eMPa * (profL.area || 2.66));
   const stretchR = (nR * chR) / (getSpokeMaterialProps(spR).eMPa * (profR.area || 2.66));
   const dFitL = chL - st.exL;
@@ -27138,11 +27331,19 @@ function captureFormSnapshot() {
       const wk = (typeof getCockpitOrderWeightKeys === "function") ? getCockpitOrderWeightKeys({ wheelPos: g("c5") }) : { rKey: "wRimR", hKey: "wHubR", tKey: "wTotalR", vKey: "wIncValveR", tpKey: "wIncTapeR" };
       const lim = (typeof getCockpitRimLimitN === "function") ? String(Math.round(getCockpitRimLimitN())) : ((typeof _ckState === "object" && _ckState.rimLimitN) ? String(_ckState.rimLimitN) : "1200");
       const hLim = (typeof getCockpitHubLimitN === "function") ? String(Math.round(getCockpitHubLimitN())) : ((typeof _ckState === "object" && _ckState.hubLimitN) ? String(_ckState.hubLimitN) : "1200");
+      const _stCap = (window.lastCalcState && window.lastCalcState.ok) ? window.lastCalcState : null;
+      const _exSigCap = _stCap ? (_stCap.exL.toFixed(2) + "|" + _stCap.exR.toFixed(2)) : "";
+      const _fitMatch = !!(typeof _ckState === "object" && _exSigCap && (!_ckState.fitSig || _ckState.fitSig === _exSigCap));
+      const _fLCap = (_fitMatch && _ckState.fitTestL !== null && _ckState.fitTestL !== undefined) ? _ckState.fitTestL : null;
+      const _fRCap = (_fitMatch && _ckState.fitTestR !== null && _ckState.fitTestR !== undefined) ? _ckState.fitTestR : null;
       return {
         rimLimitN: lim,
         hubLimitN: hLim,
         tensioMode: (typeof _ckState === "object" && _ckState.tensioMode) ? _ckState.tensioMode : "tm1",
         roundMode: (typeof _ckState === "object" && _ckState.roundMode) ? _ckState.roundMode : "1mm",
+        fitTestL: _fLCap,
+        fitTestR: _fRCap,
+        fitSig: (_fLCap !== null || _fRCap !== null) ? _exSigCap : "",
         wRim: (typeof _orderState === "object" && _orderState[wk.rKey]) ? String(_orderState[wk.rKey]) : "",
         wHub: (typeof _orderState === "object" && _orderState[wk.hKey]) ? String(_orderState[wk.hKey]) : "",
         wTotal: (typeof _orderState === "object" && _orderState[wk.tKey]) ? String(_orderState[wk.tKey]) : "",
@@ -27334,9 +27535,11 @@ function applyFormSnapshot(snap) {
   const finBSpL = resolvedSpL ? resolvedSpL.b : bSpL;
   const finBSpR = resolvedSpR ? resolvedSpR.b : bSpR;
   if (finBSpL) { document.getElementById("c27").value = finBSpL; populateSelect("c28", getFilteredSpokes(finBSpL), "opt_choose", "spokes"); }
+  else { document.getElementById("c27").value = ""; populateSelect("c28", [], "opt_choose", "spokes"); }
   if (finBSpR) { document.getElementById("d27").value = finBSpR; populateSelect("d28", getFilteredSpokes(finBSpR), "opt_choose", "spokes"); }
-  if (resolvedSpL) document.getElementById("c28").value = resolvedSpL.m; else if (snap.c28) document.getElementById("c28").value = snap.c28;
-  if (resolvedSpR) document.getElementById("d28").value = resolvedSpR.m; else if (snap.d28) document.getElementById("d28").value = snap.d28;
+  else { document.getElementById("d27").value = ""; populateSelect("d28", [], "opt_choose", "spokes"); }
+  if (resolvedSpL) document.getElementById("c28").value = resolvedSpL.m; else if (snap.c28) document.getElementById("c28").value = snap.c28; else document.getElementById("c28").value = "";
+  if (resolvedSpR) document.getElementById("d28").value = resolvedSpR.m; else if (snap.d28) document.getElementById("d28").value = snap.d28; else document.getElementById("d28").value = "";
   if (snap.c29 !== undefined) document.getElementById("c29").value = snap.c29;
   if (snap.d29 !== undefined) document.getElementById("d29").value = snap.d29;
 
@@ -27345,9 +27548,11 @@ function applyFormSnapshot(snap) {
   const bNipL = nipLObj ? nipLObj.b : (snap.c33 && snap.c33 !== "Favoriten" ? snap.c33 : "");
   const bNipR = nipRObj ? nipRObj.b : (snap.d33 && snap.d33 !== "Favoriten" ? snap.d33 : "");
   if (bNipL) { document.getElementById("c33").value = bNipL; populateSelect("c34", getFilteredNipples(bNipL, "L", snap.c34 || ""), "opt_choose", "nipples"); }
+  else { document.getElementById("c33").value = ""; populateSelect("c34", [], "opt_choose", "nipples"); }
   if (bNipR) { document.getElementById("d33").value = bNipR; populateSelect("d34", getFilteredNipples(bNipR, "R", snap.d34 || ""), "opt_choose", "nipples"); }
-  if (snap.c34) document.getElementById("c34").value = snap.c34;
-  if (snap.d34) document.getElementById("d34").value = snap.d34;
+  else { document.getElementById("d33").value = ""; populateSelect("d34", [], "opt_choose", "nipples"); }
+  if (snap.c34) document.getElementById("c34").value = snap.c34; else document.getElementById("c34").value = "";
+  if (snap.d34) document.getElementById("d34").value = snap.d34; else document.getElementById("d34").value = "";
 
   updateWasherUI();
   if (snap.c35 !== undefined && !document.getElementById("c35").disabled) {
@@ -27375,6 +27580,9 @@ function applyFormSnapshot(snap) {
         _ckState.roundMode = ck.roundMode;
         if (typeof _orderState === "object") _orderState.roundMode = ck.roundMode;
       }
+      _ckState.fitTestL = (ck.fitTestL !== null && ck.fitTestL !== undefined && ck.fitTestL !== "") ? Number(ck.fitTestL) : null;
+      _ckState.fitTestR = (ck.fitTestR !== null && ck.fitTestR !== undefined && ck.fitTestR !== "") ? Number(ck.fitTestR) : null;
+      _ckState.fitSig = (typeof ck.fitSig === "string") ? ck.fitSig : "";
       const finHubSig = (typeof getCockpitHubSig === "function") ? getCockpitHubSig() : "";
       const savedHubLim = parseFloat(String(ck.hubLimitN || "").replace(",", "."));
       if (!isNaN(savedHubLim) && savedHubLim >= 500 && savedHubLim <= 2500) {
@@ -27406,6 +27614,9 @@ function applyFormSnapshot(snap) {
         _orderState[wkAp.tpKey] = !!ck.wIncTape;
       }
     } else {
+      _ckState.fitTestL = null;
+      _ckState.fitTestR = null;
+      _ckState.fitSig = "";
       resetCkLimToDef();
       _ckState.lastHubSig = "";
       if (typeof getCockpitHubLimitN === "function") _ckState.hubLimitN = String(Math.round(getCockpitHubLimitN()));
@@ -27426,6 +27637,8 @@ function applyFormSnapshot(snap) {
   syncSideLinksFromForm();
   updatePinButtons();
   recalc();
+  if (typeof syncCockpitFitToStockState === "function") syncCockpitFitToStockState(window.lastCalcState);
+  if (typeof renderChosenSpokeLenBadges === "function") renderChosenSpokeLenBadges(window.lastCalcState);
 }
 
 function syncCurrentSlotSnapshot() {
@@ -27437,6 +27650,8 @@ function syncCurrentSlotSnapshot() {
   } else if (c5Val === "Hinterrad") {
     activeWheelSlot = "HR";
     wheelsetSlots.HR = hasSlotContent(snap) ? snap : null;
+  } else {
+    activeWheelSlot = "";
   }
   updateWheelsetUI();
   if (typeof scheduleSessionAutoSave === "function") scheduleSessionAutoSave();
@@ -27487,7 +27702,7 @@ function switchWheelSlot(targetSlot) {
       c23b: "", d23b: "",
       c29: is2to1 ? curSnap.d29 : curSnap.c29,
       d29: is2to1 ? curSnap.c29 : curSnap.d29,
-      cockpit: curSnap.cockpit ? Object.assign({}, curSnap.cockpit, { hubLimitN: "", wHub: "", wTotal: "", wIncValve: false, wIncTape: false }) : undefined,
+      cockpit: curSnap.cockpit ? Object.assign({}, curSnap.cockpit, { hubLimitN: "", fitTestL: null, fitTestR: null, fitSig: "", wHub: "", wTotal: "", wIncValve: false, wIncTape: false }) : undefined,
       calc: { ok: false }
     });
     applyFormSnapshot(base);
@@ -27519,7 +27734,7 @@ let _orderState = {
 
 function calcOrderCosts(agg) {
   const num = v => { const n = parseFloat(String(v === undefined || v === null ? "" : v).replace(",", ".")); return (!isNaN(n) && n > 0) ? n : 0; };
-  const hasHR = agg.wheels.some(w => w.slot === "HR");
+  const hasHR = agg.wheels.some(w => w.slot === "HR" || w.slot === "GEN");
   const hasVR = agg.wheels.some(w => w.slot === "VR");
   const cRimR = hasHR ? num(_orderState.pRimR) : 0;
   const cHubR = hasHR ? num(_orderState.pHubR) : 0;
@@ -27602,7 +27817,7 @@ function fillOrderPricesFromInventory(agg, bodyEl) {
     const pk = "rim||" + r.title + "||" + (r.size || "") + "||" + (r.holes || "");
     const p = findP("rim", r.title, null, { size: r.size, holes: r.holes }, pk);
     if (p > 0) {
-      if (r.uses.includes(t("order_wheel_hr"))) { _orderState.pRimR = fmtP(p); cnt++; }
+      if (r.uses.includes(t("order_wheel_hr")) || r.uses.includes(t("lbl_wheel"))) { _orderState.pRimR = fmtP(p); cnt++; }
       if (r.uses.includes(t("order_wheel_vr"))) { _orderState.pRimF = fmtP(p); cnt++; }
     }
   });
@@ -27610,8 +27825,8 @@ function fillOrderPricesFromInventory(agg, bodyEl) {
     const pk = "hub||" + h.title + "||" + (h.pos || "") + "||" + (h.holes || "");
     const p = findP("hub", h.title, null, { pos: h.pos, holes: h.holes }, pk);
     if (p > 0) {
-      if (h.pos === "HR") { _orderState.pHubR = fmtP(p); cnt++; }
-      else if (h.pos === "VR") { _orderState.pHubF = fmtP(p); cnt++; }
+      if (h.pos === "VR") { _orderState.pHubF = fmtP(p); cnt++; }
+      else { _orderState.pHubR = fmtP(p); cnt++; }
     }
   });
   for (const s of (agg.spokes || [])) {
@@ -27655,7 +27870,7 @@ function exportOrderCsv() {
   const rows = [[t("lbl_csv_cat"), t("lbl_csv_item"), t("lbl_csv_len"), t("lbl_csv_qty"), t("lbl_csv_use"), t("lbl_csv_unit"), t("lbl_csv_sum")]];
   (agg.rims || []).forEach(r => {
     const isVR = Array.isArray(r.uses) && r.uses.includes(t("order_wheel_vr"));
-    const isHR = Array.isArray(r.uses) && r.uses.includes(t("order_wheel_hr"));
+    const isHR = Array.isArray(r.uses) && (r.uses.includes(t("order_wheel_hr")) || r.uses.includes(t("lbl_wheel")));
     const pNum = v => { const n = parseFloat(String(v || "").replace(",", ".")); return (!isNaN(n) && n > 0) ? n : 0; };
     const pF = pNum(_orderState.pRimF), pR = pNum(_orderState.pRimR);
     const rowSum = (isVR && isHR) ? (cs.cRimF + cs.cRimR) : (r.orderQty * ((isHR && !isVR) ? pR : pF));
@@ -27709,10 +27924,15 @@ function clearOrderWeights(slot = "ALL") {
 function buildOrderAggregation(scopeSlot) {
   syncCurrentSlotSnapshot();
   const wheels = [];
-  if ((!scopeSlot || scopeSlot === "HR") && wheelsetSlots.HR && wheelsetSlots.HR.calc && wheelsetSlots.HR.calc.ok) wheels.push({ slot: "HR", snap: wheelsetSlots.HR });
-  if ((!scopeSlot || scopeSlot === "VR") && wheelsetSlots.VR && wheelsetSlots.VR.calc && wheelsetSlots.VR.calc.ok) wheels.push({ slot: "VR", snap: wheelsetSlots.VR });
-  if (wheels.length === 0 && !scopeSlot && window.lastCalcState && window.lastCalcState.ok) {
+  const _freeGenOk = (!activeWheelSlot && !scopeSlot && window.lastCalcState && window.lastCalcState.ok && ((document.getElementById("c5") || {}).value || "") === "");
+  if (_freeGenOk) {
     wheels.push({ slot: "GEN", snap: captureFormSnapshot() });
+  } else {
+    if ((!scopeSlot || scopeSlot === "HR") && wheelsetSlots.HR && wheelsetSlots.HR.calc && wheelsetSlots.HR.calc.ok) wheels.push({ slot: "HR", snap: wheelsetSlots.HR });
+    if ((!scopeSlot || scopeSlot === "VR") && wheelsetSlots.VR && wheelsetSlots.VR.calc && wheelsetSlots.VR.calc.ok) wheels.push({ slot: "VR", snap: wheelsetSlots.VR });
+    if (wheels.length === 0 && !scopeSlot && window.lastCalcState && window.lastCalcState.ok) {
+      wheels.push({ slot: "GEN", snap: captureFormSnapshot() });
+    }
   }
   if (wheels.length === 0) return null;
 
@@ -27752,8 +27972,9 @@ function buildOrderAggregation(scopeSlot) {
       hRec.uses.push(wTag);
     }
 
-    const lenL = _orderState.roundMode === "2mm" ? st.r2L : st.r1L;
-    const lenR = _orderState.roundMode === "2mm" ? st.r2R : st.r1R;
+    const _effOrd = getEffectiveSpokeLensForSnap(snap, _orderState.roundMode);
+    const lenL = _effOrd.lenL;
+    const lenR = _effOrd.lenR;
 
     const addSpoke = (brand, model, fallbackTitle, len, sideTag, qtySide) => {
       const spObj = resolveEffectiveSpoke(brand, model, !!st.isSP);
@@ -27905,7 +28126,7 @@ function buildOrderAggregation(scopeSlot) {
 
 function calcOrderExtraWeight(wheels) {
   const hasVR = wheels.some(w => w.slot === "VR");
-  const hasHR = wheels.some(w => w.slot === "HR");
+  const hasHR = wheels.some(w => w.slot === "HR" || w.slot === "GEN");
   const rf = hasVR ? Math.max(0, parseDecNum(_orderState.wRimF) || 0) : 0;
   const rr = hasHR ? Math.max(0, parseDecNum(_orderState.wRimR) || 0) : 0;
   const hf = hasVR ? Math.max(0, parseDecNum(_orderState.wHubF) || 0) : 0;
@@ -28153,7 +28374,7 @@ function renderOrderModalBody(bodyEl) {
     l.appendChild(inp);
     return l;
   };
-  if (agg.wheels.some(w => w.slot === "HR")) {
+  if (agg.wheels.some(w => w.slot === "HR" || w.slot === "GEN")) {
     wGrid.appendChild(makeWInput("order_w_rim_r", "wRimR"));
     wGrid.appendChild(makeWInput("order_w_hub_r", "wHubR"));
   }
@@ -28223,7 +28444,7 @@ function renderOrderModalBody(bodyEl) {
     l.appendChild(inp);
     return l;
   };
-  if (agg.wheels.some(w => w.slot === "HR")) {
+  if (agg.wheels.some(w => w.slot === "HR" || w.slot === "GEN")) {
     cGrid.appendChild(makePInput("order_p_rim_r", "pRimR", "any"));
     cGrid.appendChild(makePInput("order_p_hub_r", "pHubR", "any"));
   }
@@ -28343,19 +28564,20 @@ function openOrderListModal() {
       exItems.forEach(l => lines.push(l));
     }
     const ew = calcOrderExtraWeight(agg.wheels);
+    const _gUOrdTxt = (currentLang === "uk") ? "г" : "g";
     if (ew.extraW > 0 || ew.hasWeighed) {
       const parts = [];
-      if (ew.rr > 0) parts.push(t("order_w_rim_r") + ": " + Math.round(ew.rr) + " g");
-      if (ew.hr > 0) parts.push(t("order_w_hub_r") + ": " + Math.round(ew.hr) + " g");
-      if (ew.tr > 0) parts.push(t("ws_hr") + " " + t("ck_w_weighed_lbl") + ": " + Math.round(ew.tr) + " g" + (ew.extR ? (" (" + ew.extR + ")") : ""));
-      if (ew.rf > 0) parts.push(t("order_w_rim_f") + ": " + Math.round(ew.rf) + " g");
-      if (ew.hf > 0) parts.push(t("order_w_hub_f") + ": " + Math.round(ew.hf) + " g");
-      if (ew.tf > 0) parts.push(t("ws_vr") + " " + t("ck_w_weighed_lbl") + ": " + Math.round(ew.tf) + " g" + (ew.extF ? (" (" + ew.extF + ")") : ""));
+      if (ew.rr > 0) parts.push(t("order_w_rim_r") + ": " + Math.round(ew.rr) + " " + _gUOrdTxt);
+      if (ew.hr > 0) parts.push(t("order_w_hub_r") + ": " + Math.round(ew.hr) + " " + _gUOrdTxt);
+      if (ew.tr > 0) parts.push(t("ws_hr") + " " + t("ck_w_weighed_lbl") + ": " + Math.round(ew.tr) + " " + _gUOrdTxt + (ew.extR ? (" (" + ew.extR + ")") : ""));
+      if (ew.rf > 0) parts.push(t("order_w_rim_f") + ": " + Math.round(ew.rf) + " " + _gUOrdTxt);
+      if (ew.hf > 0) parts.push(t("order_w_hub_f") + ": " + Math.round(ew.hf) + " " + _gUOrdTxt);
+      if (ew.tf > 0) parts.push(t("ws_vr") + " " + t("ck_w_weighed_lbl") + ": " + Math.round(ew.tf) + " " + _gUOrdTxt + (ew.extF ? (" (" + ew.extF + ")") : ""));
       if (parts.length) lines.push(parts.join(" | "));
     }
-    let totLine = t("order_total_spokes") + " " + agg.totalSpokesQty + " | " + t("order_total_weight") + " ~" + Math.round(agg.totalWeight) + " g";
-    if (ew.allHaveWeight && ew.hasWeighed) totLine += " | " + t("order_full_wheel_w") + " " + (ew.allWeighed ? "" : "~") + ew.combinedTotalW + " g";
-    else if (ew.allHaveWeight && ew.extraW > 0) totLine += " | " + t("order_full_wheel_w") + " ~" + Math.round(agg.totalWeight + ew.extraW) + " g";
+    let totLine = t("order_total_spokes") + " " + agg.totalSpokesQty + " | " + t("order_total_weight") + " ~" + Math.round(agg.totalWeight) + " " + _gUOrdTxt;
+    if (ew.allHaveWeight && ew.hasWeighed) totLine += " | " + t("order_full_wheel_w") + " " + (ew.allWeighed ? "" : "~") + ew.combinedTotalW + " " + _gUOrdTxt;
+    else if (ew.allHaveWeight && ew.extraW > 0) totLine += " | " + t("order_full_wheel_w") + " ~" + Math.round(agg.totalWeight + ew.extraW) + " " + _gUOrdTxt;
     lines.push(totLine);
     const cs = calcOrderCosts(agg);
     if (cs.total > 0) {
@@ -28542,7 +28764,11 @@ async function saveCurrentProject(quickOverwrite = false) {
   }
   let hrData = hasHR ? wheelsetSlots.HR : null;
   let vrData = hasVR ? wheelsetSlots.VR : null;
-  if (!hrData && !vrData && hasAnyCur) {
+  if (!activeWheelSlot && hasAnyCur && !curSnap.c5) {
+    const fbSnap = Object.assign({}, curSnap, { c5: "Hinterrad" });
+    hrData = fbSnap;
+    vrData = null;
+  } else if (!hrData && !vrData && hasAnyCur) {
     const fbSnap = Object.assign({}, curSnap);
     if (fbSnap.c5 === "Vorderrad") {
       vrData = fbSnap;
@@ -28816,9 +29042,11 @@ function renderProjectsModalList(listHost, countEl, query) {
     if (p.data.VR && p.data.HR) {
       parts.push(t("proj_wheelset_tag"));
     } else if (p.data.HR) {
-      parts.push(t("order_wheel_hr") + ": " + (p.data.HR.calc && p.data.HR.calc.ok ? (p.data.HR.calc.r1L + "/" + p.data.HR.calc.r1R + " mm") : "-"));
+      const _efPrjH = (p.data.HR.calc && p.data.HR.calc.ok && typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(p.data.HR) : null;
+      parts.push(t("order_wheel_hr") + ": " + (_efPrjH ? ((_efPrjH.isCustomL || _efPrjH.isCustomR ? "✓ " : "") + fmtSpokeLenShort(_efPrjH.lenL) + "/" + fmtSpokeLenShort(_efPrjH.lenR) + " mm") : "-"));
     } else if (p.data.VR) {
-      parts.push(t("order_wheel_vr") + ": " + (p.data.VR.calc && p.data.VR.calc.ok ? (p.data.VR.calc.r1L + "/" + p.data.VR.calc.r1R + " mm") : "-"));
+      const _efPrjV = (p.data.VR.calc && p.data.VR.calc.ok && typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(p.data.VR) : null;
+      parts.push(t("order_wheel_vr") + ": " + (_efPrjV ? ((_efPrjV.isCustomL || _efPrjV.isCustomR ? "✓ " : "") + fmtSpokeLenShort(_efPrjV.lenL) + "/" + fmtSpokeLenShort(_efPrjV.lenR) + " mm") : "-"));
     }
     meta.textContent = parts.filter(Boolean).join(" · ");
     info.appendChild(nm);
@@ -29045,7 +29273,10 @@ function applyPreset(pr) {
     }
     const cTensEl = document.getElementById("c_tension");
     const prUnit = (ck.ctu === "N" || ck.ctu === "kgf") ? ck.ctu : "N";
-    if (ck.ct !== undefined && String(ck.ct).trim() !== "" && cTensEl) {
+    if (ck.autoTarget && typeof applyAuto95TargetForLimit === "function") {
+      const sysLimPr = (typeof getCockpitSystemLimitN === "function") ? getCockpitSystemLimitN() : (!isNaN(savedLim) ? savedLim : 1200);
+      applyAuto95TargetForLimit(sysLimPr, { source: "preset", recalc: false });
+    } else if (ck.ct !== undefined && String(ck.ct).trim() !== "" && cTensEl) {
       const rawT = parseFloat(String(ck.ct).replace(",", "."));
       const nValPr = (!isNaN(rawT) && rawT > 0) ? (prUnit === "kgf" ? rawT * 9.80665 : rawT) : NaN;
       cTensEl.value = !isNaN(nValPr)
@@ -29053,13 +29284,10 @@ function applyPreset(pr) {
         : String(ck.ct);
       cTensEl.classList.remove("invalid-red", "warn-orange");
       _tensionBaseN = !isNaN(nValPr) ? nValPr : null;
-      _ckState.manualTarget = !ck.autoTarget;
+      _ckState.manualTarget = true;
       if (!isNaN(nValPr) && nValPr > 0 && typeof syncTargetTensionEverywhere === "function") {
         syncTargetTensionEverywhere(nValPr, "preset");
       }
-    } else if (ck.autoTarget && typeof applyAuto95TargetForLimit === "function") {
-      const sysLimPr = (typeof getCockpitSystemLimitN === "function") ? getCockpitSystemLimitN() : (!isNaN(savedLim) ? savedLim : 1200);
-      applyAuto95TargetForLimit(sysLimPr, { source: "preset", recalc: false });
     } else if (ck.ct === "" && !ck.autoTarget && cTensEl) {
       if (typeof clearTargetTensionEverywhere === "function") clearTargetTensionEverywhere("preset");
       else { cTensEl.value = ""; _tensionBaseN = null; _ckState.manualTarget = true; }
@@ -30582,10 +30810,10 @@ function renderCustomDbManagerBody(bodyEl) {
     } else if (_dbMgrTab === "spokes") {
       const spTypeTag = isStraightPullSpoke(it) ? "SP" : "J-Bend";
       const spThTag = fmtSmartDec(getSpokeThreadGaugeMm(it));
-      meta.textContent = spTypeTag + " · " + fmtDec(it.d, 2, true) + " mm · " + fmtRawNum(it.w) + " g · Ø " + fmtRawNum(it.head || 2.0) + "/" + spThTag + " mm";
+      meta.textContent = spTypeTag + " · " + fmtDec(it.d, 2, true) + " mm · " + fmtRawNum(it.w) + " " + (currentLang === "uk" ? "г" : "g") + " · Ø " + fmtRawNum(it.head || 2.0) + "/" + spThTag + " mm";
     } else {
       const nThTag = fmtSmartDec(getNippleThreadGaugeMm(it, it.m));
-      meta.textContent = (it.len || 12) + " mm · Ø " + nThTag + " mm · k " + fmtDec(it.k, 2, true) + " mm · " + fmtRawNum(it.w) + " g · " + (it.mat === "alu" ? t("opt_mat_alu") : t("opt_mat_brass"));
+      meta.textContent = (it.len || 12) + " mm · Ø " + nThTag + " mm · k " + fmtDec(it.k, 2, true) + " mm · " + fmtRawNum(it.w) + " " + (currentLang === "uk" ? "г" : "g") + " · " + (it.mat === "alu" ? t("opt_mat_alu") : t("opt_mat_brass"));
     }
     info.appendChild(nm); info.appendChild(meta);
     if (it.note) {
@@ -30838,8 +31066,10 @@ function updateStockSpokeCalc() {
   _stockState.r = elR.value;
   syncStockShelfActivePills();
   if (typeof _ckState === "object") {
-    const nL = parseFloat(elL.value);
-    const nR = parseFloat(elR.value);
+    const prevFitL = _ckState.fitTestL;
+    const prevFitR = _ckState.fitTestR;
+    const nL = parseFloat(String(elL.value || "").replace(",", "."));
+    const nR = parseFloat(String(elR.value || "").replace(",", "."));
     const use2Ck = (_ckState.roundMode === "2mm");
     const dL = use2Ck ? st.r2L : st.r1L;
     const dR = use2Ck ? st.r2R : st.r1R;
@@ -30847,6 +31077,16 @@ function updateStockSpokeCalc() {
     _ckState.fitTestL = (!isNaN(nL) && nL > 50 && nL < 450 && Math.abs(nL - dL) > 0.04) ? nL : null;
     _ckState.fitTestR = (!isNaN(nR) && nR > 50 && nR < 450 && Math.abs(nR - dR) > 0.04) ? nR : null;
     if (typeof updateCockpitLiveFields === "function" && _activeVizTab === "cockpit") updateCockpitLiveFields();
+    if (typeof renderChosenSpokeLenBadges === "function") renderChosenSpokeLenBadges(st);
+    if (prevFitL !== _ckState.fitTestL || prevFitR !== _ckState.fitTestR) {
+      if (typeof renderDishDiagram === "function" && _activeVizTab !== "cockpit") renderDishDiagram();
+      if (typeof _popoutDidMutateCalc !== "undefined" && document.body.classList.contains("popout-mode")) {
+        _popoutDidMutateCalc = true;
+        if (typeof pushPopoutCalcStateToMain === "function") pushPopoutCalcStateToMain(false);
+      }
+      if (typeof syncCurrentSlotSnapshot === "function") syncCurrentSlotSnapshot();
+      if (typeof scheduleCalcHistoryPush === "function") scheduleCalcHistoryPush(false);
+    }
   }
 
   const vL = parseFloat(elL.value);
@@ -32442,8 +32682,9 @@ function getOtherSlotSpokeNeed(targetTitle, lenMm, is2mm) {
   if (!snap || !snap.calc || !snap.calc.ok) return 0;
   const spCnt = parseSpokeCount(snap.c7, snap.c5);
   const st = snap.calc;
-  const oLenL = is2mm ? st.r2L : st.r1L;
-  const oLenR = is2mm ? st.r2R : st.r1R;
+  const _efOth = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(snap, is2mm ? "2mm" : "1mm") : null;
+  const oLenL = _efOth ? _efOth.lenL : (is2mm ? st.r2L : st.r1L);
+  const oLenR = _efOth ? _efOth.lenR : (is2mm ? st.r2R : st.r1R);
   const meta = snap.meta || {};
   const spObjL = resolveEffectiveSpoke(snap.c27, snap.c28, !!(st && st.isSP));
   const spObjR = resolveEffectiveSpoke(snap.d27, snap.d28, !!(st && st.isSP));
@@ -35620,7 +35861,7 @@ function _buildInvCatalogEntry(tp, item, curWheelTag) {
     const hStr = Array.isArray(item.h) && item.h.length ? item.h.join("/") + "H" : "";
     meta = [item.pos ? slotShortLabel(item.pos) : "", item.type || "J-Bend", hStr].filter(Boolean).join(" · ");
   } else if (tp === "spoke") {
-    meta = [(isStraightPullSpoke(item) ? "SP" : "J-Bend"), fmtRawNum(item.w) + " g"].join(" · ");
+    meta = [(isStraightPullSpoke(item) ? "SP" : "J-Bend"), fmtRawNum(item.w) + " " + (currentLang === "uk" ? "г" : "g")].join(" · ");
   } else if (tp === "nipple") {
     const mat = isAluNipple(item.m, item) ? t("opt_mat_alu") : t("opt_mat_brass");
     meta = [mat, getNippleLengthMm(item.m, item) + " mm"].join(" · ");
@@ -36051,7 +36292,7 @@ function addInventoryItem(stayOnAdd) {
         if (dQ !== 0) {
           const newSnap = Object.assign({}, rec); delete newSnap.qty;
           const up = _normInvNum(rec.price, 0);
-          recordInventoryHistory(dQ > 0 ? "IN" : "OUT", rec.model, [{ kind: tp, id: rec.id, model: rec.model, meta: formatInvHistMeta(tp, rec), delta: dQ, unitPrice: up, snap: newSnap }], Math.abs(dQ) * up);
+          recordInventoryHistory(dQ > 0 ? "IN" : "OUT", rec.model, [{ kind: tp, id: rec.id, model: rec.model, meta: formatInvHistMeta(tp, rec), delta: dQ, unitPrice: up, snap: newSnap, prevSnap: { cond: _normInvCond(oldRecSnap.cond), price: oldRecP } }], Math.abs(dQ) * up);
         }
       }
       sortInventoryCategory(tp);
@@ -36408,7 +36649,15 @@ function deductCurrentBuildFromInventory(opts) {
     agg.invScopeUsed = opt.scopeSlot || (agg.wheels.length > 1 ? "wheelset" : (agg.wheels[0] ? agg.wheels[0].slot : "HR"));
     if (!Array.isArray(agg.extras)) agg.extras = [];
     const spAdd = opt.addSpares ? 2 : 0;
-    (agg.spokes || []).forEach(s => { s.effQty = s.qty + spAdd; });
+    (agg.spokes || []).forEach(s => {
+      s.defaultLen = s.len;
+      const bKey = s.title + "||" + s.len;
+      if (typeof _invNeedLenOverrides === "object" && _invNeedLenOverrides[bKey] !== undefined) {
+        s.len = _invNeedLenOverrides[bKey];
+        s.isOverridden = true;
+      }
+      s.effQty = s.qty + spAdd;
+    });
     (agg.nipples || []).forEach(n => { n.effQty = opt.addSpares ? n.needQty : n.qty; });
     (agg.washers || []).forEach(w => { w.effQty = opt.addSpares ? w.needQty : w.qty; });
   } else {
@@ -37552,7 +37801,7 @@ function buildFullWheelCalcPageHtml(slot, snap, pageBreak) {
   const d2ClsL = Math.abs(Math.round(st.delta2L * 100) / 100) > 0.80 ? "res-alt-val res-warn-delta" : "res-alt-val";
   const d2ClsR = Math.abs(Math.round(st.delta2R * 100) / 100) > 0.80 ? "res-alt-val res-warn-delta" : "res-alt-val";
   const _slotRm = (snap && snap.cockpit && (snap.cockpit.roundMode === "1mm" || snap.cockpit.roundMode === "2mm")) ? snap.cockpit.roundMode : null;
-  const dishSvg = _printCfg.includeDish ? buildDishSvgMarkup(st, _slotRm, snap.c8 || "") : "";
+  const dishSvg = _printCfg.includeDish ? buildDishSvgMarkup(st, _slotRm, snap.c8 || "", snap) : "";
 
   return '<div class="ws-ps-calc-page' + (pageBreak ? ' ws-ps-page-break' : '') + (hdrBlock ? ' has-hdr' : '') + (dishSvg ? ' has-dish' : '') + '">'
     + hdrBlock
@@ -37608,8 +37857,15 @@ function buildFullWheelCalcPageHtml(slot, snap, pageBreak) {
     + '<tr><td class="lbl">' + escapeHtml(t("lbl_res_nip")) + '</td><td class="val res-muted">' + fmtDec(st.kL, 2, true) + '</td><td class="val res-muted">' + fmtDec(st.kR, 2, true) + '</td></tr>'
     + '<tr><td class="lbl">' + escapeHtml(t("lbl_res_str")) + '</td><td class="val res-muted">' + fmtDec(st.dL, 2, true) + '</td><td class="val res-muted">' + fmtDec(st.dR, 2, true) + '</td></tr>'
     + '<tr><td class="lbl">' + escapeHtml(t("lbl_res_exact")) + '</td><td class="val res-exact">' + fmtDec(st.exL, 2) + '</td><td class="val res-exact">' + fmtDec(st.exR, 2) + '</td></tr>'
-    + '<tr><td class="lbl res-green-lbl">' + escapeHtml(t("lbl_res_1mm")) + '</td><td class="val res-green-val">' + st.r1L + ' mm <span class="delta-tag">(' + spc.nL + '×)</span></td><td class="val res-green-val">' + st.r1R + ' mm <span class="delta-tag">(' + spc.nR + '×)</span></td></tr>'
-    + '<tr><td class="lbl">' + escapeHtml(t("lbl_res_2mm")) + '</td><td class="val ' + d2ClsL + '">' + st.r2L + ' mm <span class="delta-tag">(' + fmtDec(st.delta2L, 2, true) + ')</span></td><td class="val ' + d2ClsR + '">' + st.r2R + ' mm <span class="delta-tag">(' + fmtDec(st.delta2R, 2, true) + ')</span></td></tr>'
+    + (() => {
+        const _efP = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(snap) : { isCustomL: false, isCustomR: false, roundMode: "1mm" };
+        const _b1L = (_efP.roundMode !== "2mm" && _efP.isCustomL) ? '<div class="chosen-len-line"><span class="chosen-len-pill">✓ ' + escapeHtml(fmtSpokeLenShort(_efP.lenL)) + ' mm</span></div>' : '';
+        const _b1R = (_efP.roundMode !== "2mm" && _efP.isCustomR) ? '<div class="chosen-len-line"><span class="chosen-len-pill">✓ ' + escapeHtml(fmtSpokeLenShort(_efP.lenR)) + ' mm</span></div>' : '';
+        const _b2L = (_efP.roundMode === "2mm" && _efP.isCustomL) ? '<div class="chosen-len-line"><span class="chosen-len-pill">✓ ' + escapeHtml(fmtSpokeLenShort(_efP.lenL)) + ' mm</span></div>' : '';
+        const _b2R = (_efP.roundMode === "2mm" && _efP.isCustomR) ? '<div class="chosen-len-line"><span class="chosen-len-pill">✓ ' + escapeHtml(fmtSpokeLenShort(_efP.lenR)) + ' mm</span></div>' : '';
+        return '<tr><td class="lbl res-green-lbl">' + escapeHtml(t("lbl_res_1mm")) + '</td><td class="val res-green-val">' + st.r1L + ' mm <span class="delta-tag">(' + spc.nL + '×)</span>' + _b1L + '</td><td class="val res-green-val">' + st.r1R + ' mm <span class="delta-tag">(' + spc.nR + '×)</span>' + _b1R + '</td></tr>'
+          + '<tr><td class="lbl">' + escapeHtml(t("lbl_res_2mm")) + '</td><td class="val ' + d2ClsL + '">' + st.r2L + ' mm <span class="delta-tag">(' + fmtDec(st.delta2L, 2, true) + ')</span>' + _b2L + '</td><td class="val ' + d2ClsR + '">' + st.r2R + ' mm <span class="delta-tag">(' + fmtDec(st.delta2R, 2, true) + ')</span>' + _b2R + '</td></tr>';
+      })()
     + '<tr><td class="lbl">' + escapeHtml(t("lbl_res_thread")) + '</td><td class="val thread-cell">' + mkGaugeHtml(st.delta1L, st.delta2L, snap.c34, snap.c33) + '</td><td class="val thread-cell">' + mkGaugeHtml(st.delta1R, st.delta2R, snap.d34, snap.d33) + '</td></tr>'
     + '<tr><td class="lbl"><div class="ratio-lbl-flex"><span>' + escapeHtml(t("lbl_res_ratio")) + '</span>' + (tensInStr ? ('<span class="tension-inline">' + escapeHtml(tensInStr) + '</span>') : '') + '</div></td><td class="val ' + c47ClsP + '">' + escapeHtml(c47Txt) + '</td><td class="val ' + d47ClsP + '">' + escapeHtml(d47Txt) + '</td></tr>'
     + '<tr><td class="lbl">' + escapeHtml(t("lbl_res_angle")) + '</td><td class="val ' + angClsL + '">' + fmtDec(st.angle3DL, 1) + '° (' + fmtDec(st.angleLatL, 1) + '°)</td><td class="val ' + angClsR + '">' + fmtDec(st.angle3DR, 1) + '° (' + fmtDec(st.angleLatR, 1) + '°)</td></tr>'
@@ -37858,10 +38114,12 @@ function buildWheelPrintSpecBarHtml(slot, snap) {
     + '<div><strong>' + escapeHtml(t("sec_hub")) + '</strong>' + escapeHtml(hubTxt) + ' · ' + escapeHtml(snap.c6 || "J-Bend") + '</div>'
     + '<div><strong>' + escapeHtml(t("sec_spokes")) + ' / ' + escapeHtml(t("sec_nipples")) + '</strong>' + escapeHtml(spTxt) + ' · ' + escapeHtml(nipTxt) + '</div>'
     + (() => {
-      const _use2 = (snap.cockpit && snap.cockpit.roundMode === "2mm") || (!snap.cockpit && typeof _ckState === "object" && _ckState.roundMode === "2mm");
-      const _lL = _use2 ? st.r2L : st.r1L;
-      const _lR = _use2 ? st.r2R : st.r1R;
-      return '<div><strong>' + escapeHtml(t(_use2 ? "lbl_res_2mm" : "lbl_res_1mm")) + '</strong><span class="ps-spec-hi">L ' + _lL + ' mm (' + spc.nL + '×/' + st.crossL + '×) · R ' + _lR + ' mm (' + spc.nR + '×/' + st.crossR + '×)</span></div>';
+      const _efBar = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(snap) : null;
+      const _use2 = _efBar ? (_efBar.roundMode === "2mm") : ((snap.cockpit && snap.cockpit.roundMode === "2mm") || (!snap.cockpit && typeof _ckState === "object" && _ckState.roundMode === "2mm"));
+      const _lL = _efBar ? fmtSpokeLenShort(_efBar.lenL) : String(_use2 ? st.r2L : st.r1L);
+      const _lR = _efBar ? fmtSpokeLenShort(_efBar.lenR) : String(_use2 ? st.r2R : st.r1R);
+      const _hasCBar = !!(_efBar && (_efBar.isCustomL || _efBar.isCustomR));
+      return '<div><strong>' + escapeHtml(t(_hasCBar ? "exp_len_chosen" : (_use2 ? "lbl_res_2mm" : "lbl_res_1mm"))) + '</strong><span class="ps-spec-hi">L ' + _lL + ' mm (' + spc.nL + '×/' + st.crossL + '×) · R ' + _lR + ' mm (' + spc.nR + '×/' + st.crossR + '×)</span></div>';
     })()
     + '</div>';
 }
@@ -37893,7 +38151,7 @@ function buildFullLacingPrintPageHtml(slot, snap, pageBreak, forceOverview) {
   const hdrInner = buildPrintOrderHeaderHtml();
   const hdrBlock = hdrInner ? ('<div class="print-order-header print-active">' + hdrInner + '</div>') : "";
   const _lacRmP = (snap.cockpit && (snap.cockpit.roundMode === "1mm" || snap.cockpit.roundMode === "2mm")) ? snap.cockpit.roundMode : null;
-  const lacHtml = buildLacingSvgMarkup(snap.calc, !!forceOverview, _lacRmP);
+  const lacHtml = buildLacingSvgMarkup(snap.calc, !!forceOverview, _lacRmP, snap);
   if (!lacHtml) return "";
   const hasLogo = !!_lacingShowLogo;
   return '<div class="ws-ps-calc-page ws-ps-lacing-page' + (pageBreak ? ' ws-ps-page-break' : '') + (hdrInner ? ' has-hdr' : '') + (hasLogo ? ' has-logo' : '') + '">'
@@ -38110,7 +38368,7 @@ function exportConfiguredHtmlFile() {
     + '.spacer-row td{height:5px;border:none;background:transparent;}'
     + '.status-ok{background:#D4EFDF!important;color:#1E8449!important;font-weight:700;}.status-warn,.warn-orange{background:#FDEBD0!important;color:#9A5B00!important;font-weight:700;}.status-err,.invalid-red{background:#FADBD8!important;color:#C0392B!important;font-weight:700;}'
     + '.res-muted{color:#7F8C8D;}.res-exact{color:#5D6D7E;font-weight:700;}.res-green-lbl{color:#1E8449!important;font-weight:700;}.res-green-val{color:#27AE60!important;font-size:12.5px;font-weight:700;}.res-alt-val{color:#34495E;font-weight:700;}.res-ratio-val{color:#D35400!important;font-weight:700;}.res-warn-delta{background:#FEF9E7!important;color:#B9770E!important;}.res-warn-angle-orange{background:#FDEBD0!important;color:#D35400!important;}.res-warn-angle{background:#FDEDEC!important;color:#C0392B!important;}'
-    + '.delta-tag{font-size:10px;color:#7F8C8D;font-weight:600;}.chk-sub-cell{font-size:10px;}.ratio-lbl-flex{display:flex;justify-content:space-between;align-items:center;gap:4px;}.tension-inline{font-size:10px;color:#5D6D7E;font-weight:700;}.weight-sum-badge{font-size:10px;color:#5D6D7E;margin-left:5px;}'
+    + '.delta-tag{font-size:10px;color:#7F8C8D;font-weight:600;}.chosen-len-line{display:flex;justify-content:center;margin-top:1.5px;line-height:1.1;}.chosen-len-pill{display:inline-flex;align-items:center;padding:0.5px 5px;border-radius:9px;font-size:8.5px;font-weight:800;background:#FEF5E7;color:#9A5B04;border:1px solid #E67E22;}.chk-sub-cell{font-size:10px;}.ratio-lbl-flex{display:flex;justify-content:space-between;align-items:center;gap:4px;}.tension-inline{font-size:10px;color:#5D6D7E;font-weight:700;}.weight-sum-badge{font-size:10px;color:#5D6D7E;margin-left:5px;}'
     + '.thread-cell{padding:2px 6px;}.tg-wrap{display:flex;flex-direction:column;gap:2px;}.tg-track{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#E74C3C 0%,#E74C3C 10%,#F5B041 10%,#F5B041 18%,#2ECC71 18%,#2ECC71 82%,#F5B041 82%,#F5B041 90%,#E74C3C 90%,#E74C3C 100%);}.tg-track-alu{background:linear-gradient(90deg,#E74C3C 0%,#E74C3C 18%,#2ECC71 18%,#2ECC71 82%,#F5B041 82%,#F5B041 90%,#E74C3C 90%,#E74C3C 100%);}.tg-zero{position:absolute;left:50%;top:-1px;bottom:-1px;width:1.5px;background:#1F2D3D;}.tg-pin1,.tg-pin2{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;}.tg-pin1{width:7px;height:7px;background:#1F2D3D;border:1px solid #FFF;}.tg-pin2{width:6px;height:6px;background:#FFF;border:1.5px solid #1A6696;}.tg-txt{font-size:9px;color:#34495E;}.tg-ok{color:#1E8449;font-weight:700;}.tg-warn{color:#B9770E;font-weight:700;}.tg-err{color:#C0392B;font-weight:700;}'
     + '.print-order-header{display:grid;grid-template-columns:repeat(4,1fr);gap:3px 10px;padding:6px 9px;background:#F4F6F7;border:1px solid #BDC3C7;border-radius:3px;font-size:10.5px;margin-bottom:8px;}.poh-item strong{color:#34495E!important;}.poh-note{grid-column:1/-1;border-top:1px dashed #CFD8DC;padding-top:3px;}'
     + '.dish-viz-wrap{margin-top:6px;padding:6px 8px;background:#F8F9F9;border:1px solid #D5D8DC;border-radius:2px;}.dish-viz-header{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#34495E;margin-bottom:3px;}.dish-viz-wrap svg{display:block;width:100%;max-height:110px;}.dish-fg{fill:#2C3E50;}.dish-muted-fill{fill:#7F8C8D;}.dish-muted-stroke{stroke:#7F8C8D;}.dish-hub-body{fill:#D5D8DC;stroke:#7F8C8D;}.dish-hub-axle{stroke:#7F8C8D;}.dish-rim-body{fill:#2C3E50;}.dish-warn-txt{fill:#D35400;}'
@@ -38303,7 +38561,12 @@ async function exportConfiguredPng() {
         return (nipLT === nipRT ? nipLT : (nipLT + " / " + nipRT));
       })()],
       [t("lbl_res_exact"), "L " + fmtDec(st.exL, 2) + " mm   ·   R " + fmtDec(st.exR, 2) + " mm"],
-      [t("lbl_res_1mm"), "L " + st.r1L + " mm (" + spc.nL + "×)   ·   R " + st.r1R + " mm (" + spc.nR + "×)", true],
+      (() => {
+        const _efPng = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(w.snap) : { isCustomL: false, isCustomR: false, lenL: st.r1L, lenR: st.r1R };
+        const _hasC = (_efPng.isCustomL || _efPng.isCustomR);
+        const _lPng = _hasC ? ("✓ L " + fmtSpokeLenShort(_efPng.lenL) + " mm (" + spc.nL + "×)   ·   R " + fmtSpokeLenShort(_efPng.lenR) + " mm (" + spc.nR + "×)") : ("L " + st.r1L + " mm (" + spc.nL + "×)   ·   R " + st.r1R + " mm (" + spc.nR + "×)");
+        return [_hasC ? t("exp_len_chosen") : t("lbl_res_1mm"), _lPng, true];
+      })(),
       [t("lbl_res_2mm"), "L " + st.r2L + " (" + fmtDec(st.delta2L, 2, true) + ")   ·   R " + st.r2R + " (" + fmtDec(st.delta2R, 2, true) + ")"],
       [t("lbl_res_ratio"), tensStr],
       [t("lbl_res_angle"), "L " + fmtDec(st.angle3DL, 1) + "° (" + fmtDec(st.angleLatL, 1) + "°)   ·   R " + fmtDec(st.angle3DR, 1) + "° (" + fmtDec(st.angleLatR, 1) + "°)"],
@@ -41259,7 +41522,11 @@ async function executeFactoryReset(selectedIds, isFullReset) {
     const _frKeepActiveWheel = (!has("session") && typeof hasActiveWheelInputs === "function" && hasActiveWheelInputs());
     if (typeof _ckState === "object") {
       _ckState.roundMode = "1mm";
+      _ckState.fitTestL = null;
+      _ckState.fitTestR = null;
       _ckState.tensioMode = "tm1";
+      if (typeof syncCockpitFitToStockState === "function") syncCockpitFitToStockState(window.lastCalcState);
+      if (typeof renderChosenSpokeLenBadges === "function") renderChosenSpokeLenBadges(window.lastCalcState);
       if (!_frKeepActiveWheel) {
         _ckState.rimLimitN = "1200";
         _ckState.lastRimSig = "";
@@ -41360,7 +41627,15 @@ function openWorkshopToolbox(tool) {
   const validTools = ["map", "corridor", "dish", "rimfit", "erd_help", "hub_help", "rev_erd", "rerim", "mix", "cutroll", "truing", "advisor", "bearings", "pitch", "checklist"];
   if (tool && validTools.includes(tool)) _tbState.tool = tool;
 
-  const wheelSig = [ctx.c5, ctx.c6, ctx.c7Raw, ctx.c8, ctx.c12, ctx.erd, ctx.c19, ctx.crossL, ctx.crossR, ctx.spL ? ctx.spL.m : "", ctx.spR ? ctx.spR.m : ""].join("|");
+  const _efTb = (ctx.calc && typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(null) : null;
+  const wheelSig = [
+    ctx.c5, ctx.c6, ctx.c7Raw, ctx.c8, ctx.c12, ctx.erd, ctx.off, ctx.stg, ctx.offDir,
+    ctx.c19, ctx.dl, ctx.dr, ctx.wl, ctx.wr, ctx.shL, ctx.shR, ctx.ftL, ctx.ftR,
+    ctx.crossL, ctx.crossR, ctx.spL ? ctx.spL.m : "", ctx.spR ? ctx.spR.m : "",
+    ctx.nipL ? ctx.nipL.m : "", ctx.nipR ? ctx.nipR.m : "", ctx.washerAdd,
+    ctx.calc ? ctx.calc.exL.toFixed(2) : "", ctx.calc ? ctx.calc.exR.toFixed(2) : "",
+    _efTb && _efTb.isCustomL ? _efTb.lenL : "", _efTb && _efTb.isCustomR ? _efTb.lenR : ""
+  ].join("|");
   const wheelChanged = (wheelSig !== _tbLastWheelSig);
   _tbLastWheelSig = wheelSig;
 
@@ -41368,8 +41643,10 @@ function openWorkshopToolbox(tool) {
     if (wheelChanged || !_tbState.crL) _tbState.crL = ctx.calc.exL.toFixed(1);
     if (wheelChanged || !_tbState.crR) _tbState.crR = ctx.calc.exR.toFixed(1);
     const _use2Tb = (typeof _ckState === "object" && _ckState.roundMode === "2mm");
-    if (wheelChanged || !_tbState.rrL) _tbState.rrL = String(_use2Tb ? ctx.calc.r2L : ctx.calc.r1L);
-    if (wheelChanged || !_tbState.rrR) _tbState.rrR = String(_use2Tb ? ctx.calc.r2R : ctx.calc.r1R);
+    const _rrDefL = _efTb ? _efTb.lenL : (_use2Tb ? ctx.calc.r2L : ctx.calc.r1L);
+    const _rrDefR = _efTb ? _efTb.lenR : (_use2Tb ? ctx.calc.r2R : ctx.calc.r1R);
+    if (wheelChanged || !_tbState.rrL) _tbState.rrL = String(_rrDefL);
+    if (wheelChanged || !_tbState.rrR) _tbState.rrR = String(_rrDefR);
     if (wheelChanged || !_tbState.dishAngL) _tbState.dishAngL = ctx.calc.angleLatL.toFixed(1);
     if (wheelChanged || !_tbState.dishAngR) _tbState.dishAngR = ctx.calc.angleLatR.toFixed(1);
     if (wheelChanged || !_tbState.pitLenL) _tbState.pitLenL = ctx.calc.exL.toFixed(1);
@@ -43604,7 +43881,8 @@ function transformTmSpokes(op) {
     tmMeterKeysR: Object.assign({}, _tbState.tmMeterKeysR || {}),
     tmCustomIdx: _tbState.tmCustomIdx, tmCustomIdxR: _tbState.tmCustomIdxR,
     tmLimNL: _tbState.tmLimNL, tmLimNR: _tbState.tmLimNR,
-    tmIntLimL: _tbState.tmIntLimL, tmIntLimR: _tbState.tmIntLimR
+    tmIntLimL: _tbState.tmIntLimL, tmIntLimR: _tbState.tmIntLimR,
+    tmCoachTolL: _tbState.tmCoachTolL, tmCoachTolR: _tbState.tmCoachTolR, tmCoachCustom: !!_tbState.tmCoachCustom
   };
   _tbState.tmFocus = null;
   if (typeof _tmSel !== "undefined" && _tmSel.clear) _tmSel.clear();
@@ -43667,7 +43945,11 @@ function transformTmSpokes(op) {
     }
     const tL = _tbState.tmLimNL; _tbState.tmLimNL = _tbState.tmLimNR; _tbState.tmLimNR = tL;
     const tI = _tbState.tmIntLimL; _tbState.tmIntLimL = _tbState.tmIntLimR; _tbState.tmIntLimR = tI;
+    if (_tbState.tmCoachCustom) {
+      const tC = _tbState.tmCoachTolL; _tbState.tmCoachTolL = _tbState.tmCoachTolR; _tbState.tmCoachTolR = tC;
+    }
   }
+  if (typeof _popoutTmTouched !== "undefined") _popoutTmTouched = true;
   if (typeof saveActiveTensionMapToSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) saveActiveTensionMapToSlot(activeWheelSlot);
   if (typeof scheduleSessionAutoSave === "function") scheduleSessionAutoSave();
   showToast(t("tm_xform_done"), "ok");
@@ -43700,6 +43982,10 @@ function undoTransformTmSpokes() {
   }
   if (u.tmIntLimL !== undefined) _tbState.tmIntLimL = u.tmIntLimL;
   if (u.tmIntLimR !== undefined) _tbState.tmIntLimR = u.tmIntLimR;
+  if (u.tmCoachTolL !== undefined) _tbState.tmCoachTolL = u.tmCoachTolL;
+  if (u.tmCoachTolR !== undefined) _tbState.tmCoachTolR = u.tmCoachTolR;
+  if (u.tmCoachCustom !== undefined) _tbState.tmCoachCustom = !!u.tmCoachCustom;
+  if (typeof _popoutTmTouched !== "undefined") _popoutTmTouched = true;
   _tbState.tmL = u.tmL.slice();
   _tbState.tmR = u.tmR.slice();
   _tbState.tmFocus = null;
@@ -45113,6 +45399,7 @@ function executeTmInlineConfirm() {
       if (delName && _tbState.tmGaugeInfo === delName) {
         _tbState.tmGaugeInfo = getTmDefaultGaugeLabel("custom");
       }
+      if (typeof _popoutTmTouched !== "undefined") _popoutTmTouched = true;
       if (typeof saveActiveTensionMapToSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) saveActiveTensionMapToSlot(activeWheelSlot);
       if (typeof scheduleSessionAutoSave === "function") scheduleSessionAutoSave();
     }
@@ -46187,6 +46474,7 @@ function saveTbTensioProfile() {
     _tbState.tmGaugeInfo = name;
   }
   _tbState.tmCalOpen = false;
+  if (typeof _popoutTmTouched !== "undefined") _popoutTmTouched = true;
   if (typeof saveActiveTensionMapToSlot === "function" && (activeWheelSlot === "VR" || activeWheelSlot === "HR")) saveActiveTensionMapToSlot(activeWheelSlot);
   if (typeof scheduleSessionAutoSave === "function") scheduleSessionAutoSave();
   showToast(t("tb_tm_cal_saved"), "ok");
@@ -47443,8 +47731,8 @@ function printCombinedTensionCertificate() {
     const spLT = meta.spLTitle || (snap && snap.c28 ? formatBrandModel(snap.c27 || "", snap.c28, null) : "");
     const spRT = meta.spRTitle || (snap && snap.d28 ? formatBrandModel(snap.d27 || "", snap.d28, null) : spLT);
     const spStr = spLT ? (spLT === spRT ? spLT : ("L: " + spLT + " / R: " + spRT)) : "—";
-    const _use2C = (snap && snap.cockpit && snap.cockpit.roundMode === "2mm") || (!(snap && snap.cockpit) && typeof _ckState === "object" && _ckState.roundMode === "2mm");
-    const lenStr = (snap && snap.calc && snap.calc.ok) ? (`L ${_use2C ? snap.calc.r2L : snap.calc.r1L} / R ${_use2C ? snap.calc.r2R : snap.calc.r1R} mm`) : "—";
+    const _efC = (snap && snap.calc && snap.calc.ok && typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(snap) : null;
+    const lenStr = _efC ? (`L ${fmtSpokeLenShort(_efC.lenL)} / R ${fmtSpokeLenShort(_efC.lenR)} mm`) : "—";
     const mkKpi = (lbl, cls, st, tot) => {
       if (!st) return `<div class="tm-ps-kpi ${cls}"><b>${escapeHtml(lbl)}</b><br>—</div>`;
       const avgLine = (dispU === "N")
@@ -48136,10 +48424,11 @@ function renderTbSpokeMix() {
   const fR = ctx.calc ? ctx.calc.tensionFactorR : 1.0;
   const weakIsLeft = (fL <= fR);
   const weakPct = Math.round(Math.min(fL, fR) * 100);
-  const weakN = Math.round(ctx.targetN * Math.min(fL, fR));
-  const strongN = Math.round(ctx.targetN * Math.max(fL, fR));
+  const weakNVal = ctx.targetN * Math.min(fL, fR);
+  const strongNVal = ctx.targetN * Math.max(fL, fR);
+  const fmtMixF = (nv) => (tensionUnit === "kgf") ? (fmtDec(nv / 9.80665, 1) + " kgf") : (Math.round(nv) + " N");
   const ctxBanner = ctx.calc
-    ? `<div class="tb-ctx-strip">${escapeHtml(t("tb_mix_ctx").replace("{0}", weakIsLeft ? t("sub_left") : t("sub_right")).replace("{1}", weakPct).replace("{2}", weakN).replace("{3}", weakIsLeft ? t("sub_right") : t("sub_left")).replace("{4}", strongN))}</div>`
+    ? `<div class="tb-ctx-strip">${escapeHtml(t("tb_mix_ctx").replace("{0}", weakIsLeft ? t("sub_left") : t("sub_right")).replace("{1}", weakPct).replace("{2} N", fmtMixF(weakNVal)).replace("{2}", fmtMixF(weakNVal)).replace("{3}", weakIsLeft ? t("sub_right") : t("sub_left")).replace("{4} N", fmtMixF(strongNVal)).replace("{4}", fmtMixF(strongNVal)))}</div>`
     : `<div class="tb-ctx-strip warn">${escapeHtml(t("tb_mix_demo_ctx"))}</div>`;
 
   host.innerHTML = `
@@ -49721,11 +50010,11 @@ async function copyTbChecklistReport() {
   const cur = all[slot] || {};
   const lines = [`=== ${t("tb_chk_print_title")} (${slotShortLabel(slot)}) ===`];
   if (ctx.calc) {
-    const _u2c = (typeof _ckState === "object" && _ckState.roundMode === "2mm");
+    const _efChkC = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(null) : { lenL: ctx.calc.r1L, lenR: ctx.calc.r1R };
     const _tgtStrC = ctx.hasTargetN
       ? ((tensionUnit === "kgf") ? (fmtDec(ctx.targetN / 9.80665, 1) + " kgf") : (Math.round(ctx.targetN) + " N"))
       : "—";
-    lines.push(`${ctx.rimTitle || "—"} + ${ctx.hubTitle || "—"} | L ${_u2c ? ctx.calc.r2L : ctx.calc.r1L} mm / R ${_u2c ? ctx.calc.r2R : ctx.calc.r1R} mm | ${_tgtStrC}`);
+    lines.push(`${ctx.rimTitle || "—"} + ${ctx.hubTitle || "—"} | L ${fmtSpokeLenShort(_efChkC.lenL)} mm / R ${fmtSpokeLenShort(_efChkC.lenR)} mm | ${_tgtStrC}`);
   }
   for (let i = 1; i <= 12; i++) {
     const k = "s" + i;
@@ -49753,7 +50042,8 @@ function printTbChecklist() {
   const rimTxt = (ctx.rimTitle && ctx.rimTitle !== "—") ? ctx.rimTitle : "____________________";
   const hubTxt = (ctx.hubTitle && ctx.hubTitle !== "—") ? ctx.hubTitle : "____________________";
   const _u2p = (typeof _ckState === "object" && _ckState.roundMode === "2mm");
-  const lenTxt = ctx.calc ? `L ${_u2p ? ctx.calc.r2L : ctx.calc.r1L} mm (${ctx.spCnt.nL}×, ${ctx.crossL}×) · R ${_u2p ? ctx.calc.r2R : ctx.calc.r1R} mm (${ctx.spCnt.nR}×, ${ctx.crossR}×)` : "L ______ mm · R ______ mm";
+  const _efChkP = (ctx.calc && typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(null) : null;
+  const lenTxt = _efChkP ? `L ${fmtSpokeLenShort(_efChkP.lenL)} mm (${ctx.spCnt.nL}×, ${ctx.crossL}×) · R ${fmtSpokeLenShort(_efChkP.lenR)} mm (${ctx.spCnt.nR}×, ${ctx.crossR}×)` : "L ______ mm · R ______ mm";
   const _fmtChkT = (nv) => (tensionUnit === "kgf") ? (fmtDec(nv / 9.80665, 1) + " kgf") : (Math.round(nv) + " N");
   const tensTxt = ctx.hasTargetN
     ? (ctx.calc ? `L ${_fmtChkT(ctx.targetN * ctx.calc.tensionFactorL)} · R ${_fmtChkT(ctx.targetN * ctx.calc.tensionFactorR)}` : _fmtChkT(ctx.targetN))
@@ -50361,6 +50651,8 @@ function applyModalHelperSnap(snapStr) {
         _ckState.roundMode = _orderState.roundMode;
         _ckState.fitTestL = null;
         _ckState.fitTestR = null;
+        if (typeof syncCockpitFitToStockState === "function") syncCockpitFitToStockState(window.lastCalcState);
+        if (typeof renderChosenSpokeLenBadges === "function") renderChosenSpokeLenBadges(window.lastCalcState);
       }
       if (typeof syncOrderWeightsToSlotsAndCockpit === "function") syncOrderWeightsToSlotsAndCockpit();
       if (typeof renderDishDiagram === "function") renderDishDiagram();
@@ -50683,12 +50975,14 @@ function flushAllStateBeforePopout(forceActive = false) {
     const payload = _buildPopoutTransferPayload(fromRole, forceActive);
     localStorage.setItem(LS_POPOUT_STATE_KEY, JSON.stringify(payload));
     if ((fromRole === "main" || !payload.passive) && typeof isRememberSessionEnabled === "function" && isRememberSessionEnabled()) {
+      const hasCurS = !!(payload.cur && typeof hasSlotContent === "function" && hasSlotContent(payload.cur) && !payload.activeSlot);
       const hasRawTm = !!(payload.rawTm && typeof hasTensionMapValues === "function" && hasTensionMapValues(payload.rawTm));
-      const hasAny = !!(payload.VR || payload.HR || payload.tmVR || payload.tmHR || hasRawTm);
+      const hasAny = !!(payload.VR || payload.HR || hasCurS || payload.tmVR || payload.tmHR || hasRawTm);
       if (hasAny) {
         localStorage.setItem(LS_SESSION_KEY, JSON.stringify({
           v: 1, ts: payload.ts,
           activeSlot: payload.activeSlot,
+          cur: hasCurS ? payload.cur : null,
           VR: payload.VR, HR: payload.HR,
           tmVR: payload.tmVR, tmHR: payload.tmHR,
           tmLinkWheel: payload.tmLinkWheel !== false,
@@ -50735,7 +51029,7 @@ let _popoutClosingPushed = false;
 function _isPassiveNonCalcPopout() {
   const h = window.location.hash || "";
   const spec = (_modalHeaderCfg && _modalHeaderCfg.popout) || (h.startsWith("#popout=") ? decodeURIComponent(h.slice(8)) : "");
-  return spec === "inventory" || spec === "order" || spec === "stock_check"
+  return spec === "inventory" || spec === "order"
     || (spec.startsWith("toolbox:") && spec !== "toolbox:erd_help" && spec !== "toolbox:hub_help" && spec !== "toolbox:rev_erd" && spec !== "toolbox:rerim");
 }
 
@@ -51399,16 +51693,16 @@ document.addEventListener("paste", function(ev) {
   const cellMap = {
     c44: st => fmtDec(st.exL, 2, false),
     d44: st => fmtDec(st.exR, 2, false),
-    c45: st => String(st.r1L),
-    d45: st => String(st.r1R),
-    c46: st => String(st.r2L),
-    d46: st => String(st.r2R)
+    c45: st => { const e = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(null) : null; return (e && e.roundMode !== "2mm" && e.isCustomL) ? fmtSpokeLenShort(e.lenL) : String(st.r1L); },
+    d45: st => { const e = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(null) : null; return (e && e.roundMode !== "2mm" && e.isCustomR) ? fmtSpokeLenShort(e.lenR) : String(st.r1R); },
+    c46: st => { const e = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(null) : null; return (e && e.roundMode === "2mm" && e.isCustomL) ? fmtSpokeLenShort(e.lenL) : String(st.r2L); },
+    d46: st => { const e = (typeof getEffectiveSpokeLensForSnap === "function") ? getEffectiveSpokeLensForSnap(null) : null; return (e && e.roundMode === "2mm" && e.isCustomR) ? fmtSpokeLenShort(e.lenR) : String(st.r2R); }
   };
   Object.keys(cellMap).forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener("click", async function(ev) {
-      if (ev.target && ev.target.closest(".stock-badge-line, .stk-pill, button")) return;
+      if (ev.target && ev.target.closest(".stock-badge-line, .stk-pill, .chosen-len-line, .chosen-len-pill, button")) return;
       const sel = window.getSelection ? String(window.getSelection()).trim() : "";
       if (sel) return;
       const st = window.lastCalcState;
